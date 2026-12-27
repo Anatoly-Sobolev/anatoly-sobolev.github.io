@@ -92,12 +92,12 @@
 .study-links a:last-child {border-bottom: 1px solid var(--line);}
 .applied-work {margin-top: 0; font-size: clamp(18px, 1.65vw, 26px);}
 .applied-work a {padding-block: 1.15em;}
-/* The two facing pages contain the progress diary and the actual drill. */
+/* Cover and source page for the sentence exercise. */
 .language-story {grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);}
 .book-lab {
   grid-column: 1;
   grid-row: 1;
-  background: #d7e3ed;
+  background: #e1e2ec;
   border-radius: var(--frame-radius);
   color: #16283a;
   overflow: hidden;
@@ -119,6 +119,7 @@
   box-shadow: -5px 9px 16px #28465c24;
   transition: transform .5s var(--ease);
 }
+.book-spread img:first-child {transform:rotate(-6deg) translateX(4%);z-index:1;}
 .book-spread img + img {
   transform-origin: left center;
   transform: rotateY(7deg);

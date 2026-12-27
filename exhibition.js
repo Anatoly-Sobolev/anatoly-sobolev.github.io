@@ -160,7 +160,6 @@ const experiments = {
   honour: campReturns,
   pilot: proposal,
   khlop: lineCheck,
-  english: gerund,
   hologramma: attribution,
   'hack-afisha': eventTime,
 };
@@ -168,7 +167,7 @@ const exampleActions = {
   labchik: 'Три сценария',
   'hack-in-home': 'Сравнить сценарии', aurora: 'Изменить нагрузку', karfogen: 'Рассмотреть деталь',
   optimization: 'Обменять маршруты', honour: 'Рассчитать добычу', khlop: 'Разобрать ход',
-  'hack-afisha':'Сверить время', hologramma:'Проследить путь истории', english:'Разобрать фразу',
+  'hack-afisha':'Сверить время', hologramma:'Проследить путь истории',
 };
 const noMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let chapter = '';
@@ -180,12 +179,13 @@ const instrument = $('.instrument');
 const toTop = reader.querySelector('[data-top]');
 const homeTop = home.querySelector('[data-top]');
 
-function renderReader(title, links = '') {
+function renderReader(title, links = '', label = 'Страницы события') {
   reader.hidden = false;
   reader.classList.toggle('hub-reader', !!links);
   readerTitle.hidden = !!links;
   readerTitle.textContent = title;
   tabs.hidden = !links;
+  tabs.setAttribute('aria-label', label);
   tabs.innerHTML = links;
   homeTop.hidden = true;
 }
@@ -195,6 +195,7 @@ function trackProgress() {
   const fraction = Math.min(1, Math.max(0, scrollY / (total || 1)));
   const show = total > 0 && scrollY > Math.min(120, total * .5);
   if (!reader.hidden) {
+    if (chapter === 'english') trackFluency();
     progress.style.transform = 'scaleX(' + fraction + ')';
     if (toTop.hidden === show) toTop.hidden = !show;
   } else if (homeTop.hidden === show) homeTop.hidden = !show;
@@ -254,6 +255,12 @@ function openReader(id) {
 
 function showChapter(w) {
   openReader(w.id);
+  document.title = w.name + ' — Анатолий Соболев';
+  if (w.id === 'english') {
+    showFluency(w);
+    startOfPage();
+    return;
+  }
   renderReader(w.name);
   const viewer = Boolean(productMedia[w.id]);
   const lab = w.id === 'labchik', war = w.id === 'aurora', plan = w.id === 'pilot';
@@ -263,7 +270,6 @@ function showChapter(w) {
   const evidence = links.map(external).join('');
   const facts = plan ? ['Стадия','Контекст','Процесс'] :
     [w.timeLabel || 'Период','Моя роль','Технологии'];
-  document.title = w.name + ' — Анатолий Соболев';
   story.innerHTML = `
     <article class="project-story" data-work="${w.id}">
       <div class="opener case-opening"><div class="wrap">
@@ -398,7 +404,7 @@ function enter(w, trigger) {
   const transition = document.startViewTransition(() => {
     from.style.viewTransitionName = '';
     navigate(w);
-    to = story.querySelector('.opener .projection, .opener .cover');
+    to = story.querySelector('.opener .projection, .opener .cover, .mef-cover');
     if (to) to.style.viewTransitionName = 'artwork';
   });
   transition.finished.finally(() => {
@@ -474,10 +480,13 @@ function syncRoute() {
     return;
   }
   if (key === 'plan' || key.startsWith('project/')) {
-    const w = findWork(key === 'plan' ? 'pilot' : key.slice(8));
+    const section = fluencySections.find(([id])=>key===fluencyRoute(id).slice(1));
+    const w = findWork(section ? 'english' : key === 'plan' ? 'pilot' : key.slice(8));
     if (w) {
       if (w.id !== chapter) showChapter(w);
-      restoreReading();
+      if (section && history.state?.readingAt == null) {
+        jumpFluency(section[0], false);
+      } else restoreReading();
       return;
     }
     history.replaceState({ missingWork: true }, '', '#catalog');

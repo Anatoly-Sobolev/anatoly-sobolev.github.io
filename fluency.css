@@ -1,0 +1,230 @@
+/* My English Fluency. The cover and facing pages are renders from the author's PDF. */
+.mef {
+  --paper: #e1e2ec;
+  --gutter: clamp(32px, 5.2vw, 92px);
+  --section: clamp(52px, 5.5vw, 102px);
+  --copy: clamp(17px, 1.32vw, 23px);
+  font-size: var(--ui);
+}
+.mef :is(h2,h3) {font-size:clamp(34px,3.55vw,64px);font-weight:550;letter-spacing:-.04em;line-height:1.07;text-wrap:balance;}
+.mef :is(p,blockquote) {text-wrap:pretty;}
+.mef p {font-size:var(--copy);line-height:1.48;}
+.mef p + p {margin-top:1em;}
+.mef-links {display:flex;align-items:center;gap:8px 1.6em;flex-wrap:wrap;}
+.mef .text-link {min-height:var(--hit);line-height:1.25;}
+.mef .text-link .icon {flex:none;}
+.mef-intro {
+  display:grid;
+  grid-template-columns:minmax(0, .96fr) minmax(0,1.04fr);
+  align-items:center;
+  gap:var(--gutter);
+  padding-block:clamp(32px, 3.65vw, 65px);
+}
+.mef-intro .headline h1 {font-size:clamp(52px,6.1vw,96px);line-height:.98;font-weight:580;margin-bottom:.38em;}
+.mef-intro .headline p {max-width:38ch;font-size:clamp(18px,1.52vw,25px);}
+.mef-intro .headline .mef-status {max-width:none;font-size:var(--ui);color:var(--dim);margin-top:1em;}
+.mef-intro .mef-links {margin-top:clamp(20px,2.1vw,42px);font-weight:520;}
+.mef-intro .cta:hover svg {transform:translate(2px,-2px);}
+.mef-cover {
+  position:relative;
+  display:grid;
+  place-items:center;
+  min-height:365px;
+  height:clamp(396px,min(36vw,57svh),660px);
+  background:linear-gradient(133deg,#d9dce6,#e9e9ee 65%,#dfddea);
+  border-radius:var(--frame-radius);
+  perspective:1450px;
+  isolation:isolate;
+  overflow:hidden;
+}
+.mef-volume {
+  display:block;
+  position:relative;
+  height:77%;
+  aspect-ratio:9/16;
+  transform:rotateX(17deg) rotateY(-19deg) rotateZ(9deg);
+  transform-style:preserve-3d;
+  background:#31235f;
+  border-radius:3px;
+  box-shadow:0 2px 2px #251b3b40, -5px 13px 10px #23193b40, -17px 30px 35px #23193b42;
+  transition:transform .75s var(--ease),box-shadow .75s var(--ease);
+}
+/* Paper edges run along the bottom and fore-edge of the book. */
+.mef-volume::after,.mef-volume::before {
+  content:"";
+  position:absolute;
+  background:repeating-linear-gradient(#f4f3ef 0,#e6e5e3 1.5px,#b6b3b8 2px);
+}
+.mef-volume::after {
+  inset:auto 2px 2px;
+  height:11px;
+  transform-origin:bottom;
+  transform:rotateX(-90deg);
+}
+.mef-volume::before {
+  inset:1px 2px 2px auto;
+  width:11px;
+  background:repeating-linear-gradient(90deg,#d6d3d9 0,#aba7af 1.5px,#a49ea9 2px);
+  transform-origin:right;
+  transform:rotateY(90deg);
+}
+.mef-front {position:absolute;inset:0;transform-origin:left;transform:translateZ(11px);transition:transform .65s var(--ease);}
+.mef-front img {height:100%;width:100%;border-radius:3px 4px 4px 3px;box-shadow:0 2px 4px #18143333;}
+.mef-front::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#20184566,transparent 1.2%,#fff2 2.4%,#120c4059 3.5%,#fff1 5%,transparent 18%);}
+.mef-peek {position:absolute;bottom:4%;right:4%;display:flex;align-items:center;gap:.45em;font-size:clamp(14px,1vw,18px);font-weight:510;}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .mef-cover:is(:hover,:focus-visible) .mef-volume {transform:translateY(-2%) rotateX(7deg) rotateY(-12deg) rotateZ(2deg);box-shadow:-3px 8px 7px #23193b40,-13px 35px 36px #23193b4a;}
+  .mef-cover:is(:hover,:focus-visible) .mef-front {transform:translateZ(11px) rotateY(-13deg);}
+}
+.mef-stats {
+  border-top:1px solid var(--ink);
+  display:flex;
+  align-items:stretch;
+  justify-content:space-between;
+  gap:18px;
+  padding:clamp(24px,2.2vw,44px) 0;
+  font-variant-numeric:tabular-nums;
+}
+.mef-stats > div:last-child {grid-column:auto;}
+.mef-stats div {display:flex;flex-direction:column-reverse;justify-content:end;gap:7px;}
+.mef-stats dt {font-size:clamp(15px,1.22vw,22px);line-height:1.25;}
+.mef-stats dd {margin:0;font-size:clamp(38px,3.9vw,66px);font-weight:530;line-height:1;letter-spacing:-.04em;}
+.mef summary {
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:1.1em 6px 1.1em 0;cursor:pointer;font-weight:510;list-style:none;
+}
+.mef summary::-webkit-details-marker {display:none;}
+.mef summary .icon {flex:none;transition:transform .3s var(--ease);}
+.mef summary:hover {color:var(--action);}
+.mef details[open] summary .icon {transform:rotate(45deg);}
+.mef-split,.mef-reader {display:grid;grid-template-columns:minmax(0, .87fr) minmax(0,1.13fr);column-gap:var(--gutter);}
+.mef-reach .mef-split {padding:1.1em 0 2em;}
+.mef-reach table {border-collapse:collapse;width:100%;font-size:var(--ui);font-variant-numeric:tabular-nums;}
+.mef-reach :is(th,td) {text-align:right;padding:0;border-bottom:1px solid var(--line);font-weight:440;}
+.mef-reach th:first-child {text-align:left;}
+.mef-reach thead th {font-size:.92em;color:var(--dim);padding-bottom:.75em;}
+.mef-reach tbody a {border:0;}
+.mef .mef-note {font-size:clamp(14px,1.02vw,17px);color:var(--dim);margin-top:1.15em;}
+.mef-section,.mef .mef-end {padding:var(--section) 0;border-top:1px solid var(--line);}
+.mef-section:focus {outline:0;}
+.mef-book > h2 {margin-bottom:.8em;}
+.mef-reader {grid-template-rows:auto 1fr;align-items:start;}
+.mef-index {grid-area:1/1;}
+.mef-preview {grid-area:1/2/3/3;}
+.mef-pages {margin-top:1.5em;border-top:1px solid var(--line);}
+.mef-pages button {min-height:var(--hit);font-size:var(--copy);width:100%;padding:.75em 0;line-height:1.26;display:flex;align-items:center;justify-content:space-between;gap:1em;border-bottom:1px solid var(--line);font-weight:500;}
+.mef-pages button span {font-size:.88em;font-variant-numeric:tabular-nums;}
+.mef-pages [aria-pressed=true],.mef-pages button:hover {color:var(--action);border-color:currentColor;}
+.mef-pages [aria-pressed=true] {font-weight:630;}
+.mef-reader .projection {aspect-ratio:1.28;border-radius:var(--frame-radius);background:#dcdfea;}
+.mef-reader .projection-media {filter:drop-shadow(0 11px 14px #2b264429);}
+.mef .mef-reader .projection-media {gap:0;}
+.mef .mef-reader .projection-media button {position:relative;}
+.mef .mef-reader .projection-media button img {filter:none;transform:none;}
+.mef-reader .projection-media button:after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 80%,#34314212 97%,#39354233);}
+.mef-reader .projection-media button + button:after {transform:scaleX(-1);}
+.mef-reader .viewer-bar a {margin-right:auto;}
+.mef-reader figcaption {margin:1.5em 0 0;min-height:9em;grid-area:2/1;}
+.mef-reader figcaption .mef-links {margin-top:.7em;}
+.mef-reader figcaption span {margin-top:.45em;}
+.mef-writing .mef-split {align-items:center;}
+.mef-article p {margin:1.2em 0 .85em;}
+.mef-writing .grammar {padding:clamp(22px,3vw,56px);background:var(--paper);}
+.mef-writing .lab-head {align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:clamp(28px,2.4vw,48px);}
+.mef-writing .lab-head h2 {font-size:clamp(18px,1.35vw,25px);letter-spacing:-.02em;}
+.mef-writing .grammar .exhibit-body {display:flex;flex-direction:column;align-items:start;gap:14px;min-height:8.5em;justify-content:center;}
+.mef-writing .grammar .exhibit-body div {font-size:clamp(30px,3.45vw,61px);letter-spacing:-.04em;}
+.mef-writing .grammar .exhibit-body p {font-size:var(--ui);max-width:48ch;}
+.mef-writing .grammar .exhibit-body em {color:#42317a;}
+.mef-writing .choices button {padding-inline:clamp(10px,1.4vw,22px);}
+.mef-library {border-block:1px solid var(--ink);margin-top:calc(var(--section)*.72);}
+.mef-library summary {font-size:clamp(19px,1.54vw,26px);}
+.mef-search {display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:1.5em;}
+.mef-search output {white-space:nowrap;color:var(--dim);}
+.mef-search label {width:min(35em,100%);min-width:0;}
+.mef-search input {width:100%;border:0;border-bottom:1px solid var(--ink);font:inherit;background:transparent;padding:.65em 0;color:var(--ink);border-radius:0;}
+.mef-search input::placeholder {color:var(--dim);}
+.mef-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter);}
+.mef-list a {padding:.78em 0;border-color:var(--line);justify-content:space-between;}
+.mef-list a[hidden] {display:none;}
+.mef-library > a {margin:1.4em 0;}
+.mef-writing {padding-bottom:0;}
+.mef-voices {border-top:0;}
+.mef-voices > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter);margin-top:2.2em;}
+.mef-voices figure {display:flex;flex-direction:column;justify-content:space-between;gap:1.4em;padding:2em 0 1.45em;border-top:1px solid var(--line);}
+.mef blockquote {margin:0;font-size:clamp(21px,1.92vw,34px);line-height:1.34;letter-spacing:-.03em;max-width:38ch;}
+.mef-voices figcaption {display:flex;flex-direction:column;align-items:flex-start;font-weight:540;}
+.mef-voices .text-link {border:0;font-size:max(14px,.9em);font-weight:420;color:var(--dim);}
+.mef-voices .text-link:hover {color:var(--action);}
+.mef-end .mef-links {margin-top:1em;}
+@media (max-width:1050px) {
+  .mef {--gutter:4vw;}
+  .mef-intro .mef-links {gap:8px 19px;}
+  .mef-intro .cta {padding-inline:1.12em;height:52px;gap:.7em;}
+  .mef-pages button {padding-block:.65em;}
+  .mef-links {gap:5px 16px;}
+  .mef-reader .projection {aspect-ratio:1.1;}
+  .mef-voices > div {column-gap:6vw;}
+}
+@media (max-width:780px) {
+  .mef-intro {gap:24px;padding-top:30px;}
+  .mef-intro .headline h1 {font-size:clamp(43px,6.6vw,52px);}
+  .mef-intro .headline p {font-size:17px;}
+  .mef-intro .headline .mef-status {font-size:15px;}
+  .mef-intro .mef-links {gap:8px 16px;}
+  .mef-stats {display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .mef-stats div {justify-content:end;}
+  .mef-stats dd {font-size:clamp(33px,6vw,42px);}
+  .mef .mef-split,.mef-reader {grid-template-columns:minmax(0,1fr);gap:24px;}
+  .mef-index,.mef-preview,.mef-reader figcaption {grid-area:auto;}
+  .mef-reader {grid-template-rows:auto;}
+  .mef-reader .projection {aspect-ratio:1.25;}
+  .mef-reader figcaption {margin:0;min-height:0;}
+  .mef-pages {display:grid;grid-template-columns:1fr 1fr;column-gap:20px;}
+  .mef-pages button {gap:.4em;font-size:16px;}
+  .mef-reader .viewer-bar {margin-top:10px;}
+  .mef-list {grid-template-columns:1fr;}
+  .mef-writing .grammar .exhibit-body {min-height:8.5em;}
+  .mef-writing .grammar .exhibit-body div {font-size:clamp(30px,8vw,52px);}
+  .mef-voices > div {grid-template-columns:1fr;gap:0;margin-top:1.5em;}
+  .mef-voices figure {padding:1.35em 0 .95em;gap:.9em;}
+  .mef-voices blockquote {max-width:none;}
+  .mef-voices figcaption {font-size:16px;}
+  .mef-writing .grammar .lab-head {flex-direction:column;}
+}
+@media (max-width:670px) {
+  .mef-intro {grid-template-columns:1fr;gap:20px;}
+  .mef-intro .headline {display:contents;}
+  .mef-intro .headline h1 {margin:0;font-size:clamp(46px,11.8vw,67px);grid-row:1;}
+  .mef-intro .headline p {max-width:unset;font-size:18px;}
+  .mef-intro .headline .mef-status {margin-top:-10px;font-size:15px;}
+  .mef-intro .mef-links {grid-row:3;margin-top:0;gap:18px;}
+  .mef-cover {grid-row:2;height:clamp(255px,min(75vw,39svh),370px);min-height:0;}
+  .mef-volume {height:72%;margin-bottom:14px;}
+  .mef-peek {font-size:13px;}
+  .mef .mef-voices h2,.mef .mef-section>h2,.mef-article h2 {font-size:clamp(30px,7vw,39px);}
+  .mef-stats {gap:22px 10px;}
+  .mef-stats div {justify-content:flex-start;flex-direction:column;gap:5px;}
+  .mef-stats dt {order:1;font-size:14px;}
+  .mef .mef-reach summary {gap:12px;}
+  .mef-pages {display:flex;flex-direction:column;margin-top:1em;}
+  .mef-pages button {min-height:46px;}
+  .mef-reader .projection {aspect-ratio:1.12;}
+  .mef-reader .projection-actions {inset:auto 6px 6px;}
+  .mef-writing .grammar {padding:1.3em 1em;}
+  .mef-writing .choices {align-self:stretch;}
+  .mef-writing .choices button {flex-grow:1;padding:5px 4px;line-height:1.15;}
+  .mef-search {align-items:start;flex-direction:column;gap:6px;margin-bottom:.6em;}
+  .mef-search input {font-size:16px;}
+  .mef-reach table {font-size:14px;}
+}
+@media (max-width:365px) {
+  .mef-stats dd {font-size:30px;}
+  .mef-links {font-size:14px;gap:8px 13px;}
+  .mef-intro .mef-links {gap:13px;}
+  .mef-search input::placeholder {font-size:14px;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .mef-reader .projection-media {animation:turn-paper .42s var(--ease);}
+  @keyframes turn-paper {from {transform:perspective(900px) rotateY(-7deg);opacity:.72;}}
+}

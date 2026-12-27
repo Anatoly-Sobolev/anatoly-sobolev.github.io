@@ -6,7 +6,7 @@
 [data-product="hack-in-home"] { --matte:#dcdbee; }
 [data-product="optimization"] { --matte:#d5dfd4; }
 [data-product="hack-afisha"] { --matte:#dedaf4; }
-[data-product="english"] { --matte:#d7e3ed; }
+[data-product="english"] { --matte:#e1e2ec; }
 [data-product="hologramma"] { --matte:#26273c; }
 [data-product="khlop"] { --matte:#badef7; }
 .case-cover, .projection { background:var(--matte); }
@@ -17,8 +17,7 @@
 }
 .case-cover:is([data-product="aurora"],[data-product="honour"]) img {width:100%;height:100%;filter:none;}
 .case-cover.duo img {width:auto;max-width:45%;height:88%;border-radius:1.6cqw;}
-.case-cover[data-product="english"] {gap:.6%;}
-.case-cover[data-product="english"] img {border-radius:0;}
+.case-cover[data-product="english"] img {width:auto;height:82%;transform:rotate(-8deg);border-radius:1px;box-shadow:-2px 3px #fff,-3px 4px #514387;}
 @media (hover:hover) {
   :is(a,.field-work):hover > .case-cover img {transform:scale(1.035);}
   .viewer button:hover {border-color:currentColor;}

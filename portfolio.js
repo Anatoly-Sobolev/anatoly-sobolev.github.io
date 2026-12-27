@@ -5,6 +5,32 @@ const references = [];
 
 const referenceSamples = [];
 
+// Public counters captured on 27 December 2026. Posts exclude YouTube videos.
+const fluencySources = {
+  book: 'https://drive.google.com/file/d/1H_apxGHpt6S0pO7EcjZ2ZIZWA9kLA1hx/view',
+  course: 'https://www.youtube.com/playlist?list=PLiqX4tYzc8uiswAaNNO7h-XXxjDxcLDQl',
+  articles: 'https://vk.ru/@club174696336',
+  reviews: 'https://vk.ru/topic-174696336_40179615?offset=0',
+  gerund: 'https://pikabu.ru/story/zachem_na_samom_dele_nuzhen_gerundiy_7819875',
+  channels: [
+    ['Telegram', 'https://t.me/myEnglishfluency', 3312, 134],
+    ['Пикабу', 'https://pikabu.ru/@Toly.Leto', 2242, 44],
+    ['ВКонтакте', 'https://vk.ru/myenglishfluency', 2088, 115],
+    ['YouTube', 'https://www.youtube.com/channel/UCUQJPqUhuRLLo5lgyLq7P8Q/videos', 1160, null],
+    ['Instagram', 'https://www.instagram.com/my_english_fluency/', 243, 53],
+  ],
+  videos: 12,
+};
+
+const fluencyLinks = [
+  [fluencySources.book, 'Читать книгу'],
+  [fluencySources.course, 'Видеокурс для начинающих'],
+  [fluencySources.articles, 'Все статьи во ВКонтакте'],
+  [fluencySources.reviews, 'Отзывы читателей'],
+  [fluencySources.gerund, 'Разбор герундия'],
+  ...fluencySources.channels.map(([name, url]) => [url, name]),
+];
+
 const works = [
   {
     id: 'labchik',
@@ -213,24 +239,13 @@ const works = [
     id: 'english',
     name: 'My English Fluency',
     category: ['Образование'],
-    time: 'До 2026 года',
-    intro: 'Книга по английскому языку и Telegram-канал с аудиторией свыше трёх тысяч подписчиков.',
-    status: 'Книга и канал об английском языке',
-    lead: 'Я написал книгу с упражнениями по английскому языку и создал Telegram-канал с разборами грамматики. На канал подписались больше трёх тысяч человек.',
-    role: 'Автор проекта',
+    time: 'Проект завершён',
+    intro: 'Моя книга, видеокурс и статьи об английском. Около 15 тысяч подписок на пике проекта.',
+    status: 'Образовательный проект',
+    lead: 'Я написал книгу «Первые шаги в английском» для тех, кто учится самостоятельно. К ней записал восемь видеоуроков, а в статьях разбирал грамматику на примерах из живой речи.',
+    role: 'Автор книги, статей и видеокурса',
     tools: 'Книга, статьи, видео',
-    chapter: 'Практика на коротких фразах',
-    body: [
-      'В каждом упражнении читатель меняет один элемент фразы. Так можно проследить, как меняется порядок слов при переходе от утверждения к вопросу.',
-      'В книге есть дневник для самостоятельных занятий. Читатель отмечает, какие конструкции уже отработал и сколько раз их повторил.',
-      'Открытые материалы',
-      'Книга доступна бесплатно. К ней я подготовил видео и опубликовал разборы грамматики в Telegram, ВКонтакте и на Пикабу.',
-    ],
-    links: [
-      ['https://pikabu.ru/story/zachem_na_samom_dele_nuzhen_gerundiy_7819875', 'Пример разбора'],
-      ['https://drive.google.com/file/d/1H_apxGHpt6S0pO7EcjZ2ZIZWA9kLA1hx/view', 'Книга'],
-      ['https://t.me/myEnglishfluency', 'Канал проекта'],
-    ],
+    links: [...fluencyLinks],
   },
 ];
 const pilot = {

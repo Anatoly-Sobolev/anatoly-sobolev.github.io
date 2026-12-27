@@ -93,11 +93,16 @@ const productMedia = {
     ],
   },
   english: {
-    credit: 'Страницы My English Fluency', cover: [0,2], paired: true,
+    credit: 'My English Fluency', paired: true, spreads: true,
     frames: [
-      ['book-grammar', 'Формы глагола to be · стр. 43', 'Утверждение, отрицание и вопрос стоят рядом. Читатель видит, где меняется порядок слов.'],
-      ['book-diary', 'Дневник прогресса · стр. 68', 'В дневнике читатель отмечает, какие конструкции уже повторил и сколько раз.'],
-      ['book-drill', 'Упражнение I am here · стр. 69', 'Упражнение начинается с короткой фразы I am here. Дальше нужно изменить лицо, время и форму высказывания.'],
+      ['book-sounds.jpg', 'Зачем учить транскрипцию · стр. 6', 'С помощью транскрипции можно проверить произношение незнакомого слова по словарю.'],
+      ['book-consonants.jpg', 'Согласные звуки · стр. 7', 'На примере звука [k] я показываю, как родной язык влияет на произношение.'],
+      ['book-articles.jpg', 'Артикли · стр. 32', 'В английском одно слово может выступать и существительным, и глаголом.'],
+      ['book-indefinite.jpg', 'Неопределённый артикль · стр. 33', 'Сравните a drink и to drink. Слово то же, а роль в предложении меняется.'],
+      ['book-negative.jpg', 'Отрицание · стр. 42', 'Чтобы разобраться в отрицании, предлагаю перенести русскую фразу в прошедшее время.'],
+      ['book-grammar', 'Глагол to be · стр. 43', 'Три столбца показывают, как меняется порядок слов в вопросе, утверждении и отрицании.'],
+      ['book-diary', 'Дневник прогресса · стр. 68', 'Читатель отмечает, какие конструкции удалось произнести без ошибок и в заданное время.'],
+      ['book-drill', 'Упражнение I am here · стр. 69', 'Одну и ту же фразу нужно произнести с разными местоимениями, а затем поменять время.'],
     ],
   },
 };
@@ -111,6 +116,7 @@ function frameImage(frame, eager=false) {
 }
 function cover(id, frame) {
   if (id === 'labchik' && frame == null) return '<div class="cover case-cover" data-product="labchik" aria-hidden="true"><img src="assets/labchik.svg" alt="" loading="lazy" decoding="async"></div>';
+  if (id === 'english' && frame == null) return '<div class="cover case-cover" data-product="english" aria-hidden="true"><img src="assets/cases/book-cover.jpg" alt="" loading="lazy" decoding="async"></div>';
   const item = productMedia[id];
   const frames = frame == null ? item.cover || [0] : [frame].flat();
   return `<div class="cover case-cover${frames.length>1?' duo':''}${frame != null ? ' frame-preview' : ''}" data-product="${id}" aria-hidden="true">${frames.map(i=>frameImage(item.frames[i])).join('')}</div>`;
@@ -155,7 +161,7 @@ function videoFrame(file, name, poster) {
     <source src="assets/cases/${file}.webm" type="video/webm"></video>`;
 }
 function mountViewer(id, root = document.querySelector('#story .viewer')) {
-  const {frames,credit,paired} = productMedia[id];
+  const {frames,credit,paired,spreads} = productMedia[id];
   const stage = root.querySelector('.projection');
   const thumbs = root.querySelectorAll('[data-frame]');
   let index = 0;
@@ -194,7 +200,8 @@ function mountViewer(id, root = document.querySelector('#story .viewer')) {
     if (movie) play(detail);
   }
   function shift(delta,expanded=false) {
-    select(index+delta);
+    // The closed reader turns spreads. The full-screen view advances one page at a time.
+    select(spreads && !expanded ? index-index%2 + 2*delta : index+delta);
     if (expanded) {
       enlarge(false);
       detail.querySelector(`[data-skip="${delta}"]`).focus({preventScroll:true});
@@ -205,18 +212,18 @@ function mountViewer(id, root = document.querySelector('#story .viewer')) {
     const frame = frames[index], [key,title,note,clip] = frame;
     const previewClip = id === 'aurora' && index === 0;
     const duo = !!paired && key!=='owner';
-    const other = key === 'book-grammar' ? 2 :
-      frames[index+1] && frames[index+1][0]!=='owner' ? index+1 : index-1;
+    const first = spreads ? index-index%2 : index;
+    const other = frames[first+1] && frames[first+1][0]!=='owner' ? first+1 : first-1;
     stage.classList.toggle('duo',duo);
     const still = i=>`<button type="button" data-zoom="${i}" aria-label="Увеличить. ${frames[i][1]}">${frameImage(frames[i],true)}</button>`;
-    stage.innerHTML = `<div class="projection-media">${still(index)}${duo?still(other):''}</div>
+    stage.innerHTML = `<div class="projection-media">${still(first)}${duo?still(other):''}</div>
       <div class="projection-actions">
         ${clip || previewClip ? `<button type="button" class="play-clip"><i aria-hidden="true"></i>${previewClip ? 'Смотреть обучение' : 'Смотреть видео'}</button>` : ''}
         <button type="button" class="round expand" aria-label="Увеличить текущий кадр">${svg('plus')}</button>
       </div>`;
     stage.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
       const i=+b.dataset.zoom;
-      if (i!==index) { thumbs[i].focus({preventScroll:true}); select(i); }
+      if (i!==index) { thumbs[spreads ? Math.floor(i/2) : i].focus({preventScroll:true}); select(i); }
       enlarge();
     });
     stage.querySelector('.expand').onclick=()=>enlarge();
@@ -228,17 +235,21 @@ function mountViewer(id, root = document.querySelector('#story .viewer')) {
       }
       enlarge(true);
     };
-    thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    thumbs.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.frame===first)));
+    if (spreads) {
+      root.querySelector('figcaption').innerHTML = fluencyCaption(first/2);
+      return;
+    }
     root.querySelector('figcaption').innerHTML=`<strong>${title}</strong><span>${note}</span><small>${credit}</small>`;
   }
-  thumbs.forEach((btn,i)=>btn.onclick=()=>select(i));
+  thumbs.forEach(btn=>btn.onclick=()=>select(+btn.dataset.frame));
   root.querySelectorAll('[data-skip]').forEach(b=>b.onclick=()=>shift(+b.dataset.skip));
   function keys(event,expanded) {
     if (event.target.closest('video,.actual') || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key!=='ArrowLeft' && event.key!=='ArrowRight') return;
     event.preventDefault();
     shift(event.key==='ArrowRight'?1:-1,expanded);
-    if (!expanded) thumbs[index].focus({preventScroll:true});
+    if (!expanded) thumbs[spreads ? Math.floor(index/2) : index].focus({preventScroll:true});
   }
   root.onkeydown=e=>keys(e,false);
 
