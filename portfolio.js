@@ -478,6 +478,34 @@ const photos = [
     description: 'Омск. Открытие регионального чемпионата по разработке игр.',
     link: 'https://t.me/studentlabs/1284',
   },
+  {
+    file: 'jam-final',
+    title: 'Участники финала GameJam',
+    date: 'Декабрь 2026',
+    description: 'Общий кадр с финала и награждения. Фото: ИТ-Лаборатория «Проектим».',
+    link: 'https://t.me/studentlabs/1286?single',
+  },
+  {
+    file: 'big-demo-talk',
+    title: 'Выступление на Большом демо',
+    date: 'Декабрь 2026',
+    description: 'Выступаю как исполнительный директор ИТ-Лаборатории «Проектим». Фото: ИТ-Лаборатория «Проектим».',
+    link: 'https://t.me/studentlabs/1290?single',
+  },
+  {
+    file: 'big-demo-stands',
+    title: 'Стендовые защиты на Большом демо',
+    date: 'Декабрь 2026',
+    description: 'Участники показывают проекты за стендами. Фото: ИТ-Лаборатория «Проектим».',
+    link: 'https://t.me/studentlabs/1292?single',
+  },
+  {
+    file: 'tochka-defense',
+    title: 'Защита проектов на финале «Точки Входа»',
+    date: '20 декабря 2026',
+    description: 'Участники показывают проекты экспертной комиссии в ОмГУ. Фото: ИТ-Лаборатория «Проектим».',
+    link: 'https://t.me/studentlabs/1300?single',
+  },
 ];
 const clock = document.getElementById('clock');
 const formatter = new Intl.DateTimeFormat('ru-RU', {
