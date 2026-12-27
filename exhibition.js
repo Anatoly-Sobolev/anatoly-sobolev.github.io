@@ -364,7 +364,7 @@ function showIndex(toStart = false) {
   else restore(homePosition);
   trackProgress();
 }
-function archiveJump(section) {
+function jumpToSection(section) {
   const block = document.getElementById(section);
   block.scrollIntoView({ behavior: 'instant' });
   block.querySelector('h2').focus({ preventScroll: true });
@@ -390,7 +390,7 @@ function showSheet(id, section) {
   else if (returning) restore(libraryPosition);
   else {
     startOfPage();
-    if (section === 'photos' || section === 'coverage') archiveJump(section);
+    if (['photos', 'coverage', 'study-it'].includes(section)) jumpToSection(section);
   }
 }
 function enter(w, trigger) {
@@ -437,8 +437,8 @@ function leave() {
       syncRoute();
       return;
     }
-    if (!chapter && shelf === 'grades') {
-      history.replaceState(null, '', '#education');
+    if (!chapter && ['grades','omgtu'].includes(shelf)) {
+      history.replaceState(null, '', shelf === 'omgtu' ? '#study-it' : '#education');
       syncRoute();
       return;
     }
@@ -494,7 +494,8 @@ function syncRoute() {
     $('#missing-work').hidden = false;
     return;
   }
-  const id = ['photos', 'coverage', 'achievements'].includes(key) ? 'archive' : key;
+  const id = ['photos', 'coverage', 'achievements'].includes(key) ? 'archive'
+    : key === 'study-it' ? 'education' : key;
   if (sheets.some((el) => el.id === id)) {
     if (chapter || shelf !== id) showSheet(id, key);
     return;
@@ -533,10 +534,10 @@ document.addEventListener('click', (event) => {
     showIndex(true);
     return;
   }
-  if (link.closest('.archive-shortcuts')) {
+  if (link.matches('.study-shortcut') || link.closest('.archive-shortcuts')) {
     event.preventDefault();
     history.replaceState(history.state, '', link.hash);
-    archiveJump(key);
+    jumpToSection(key);
     return;
   }
   if (key.startsWith('event/')) {
@@ -553,7 +554,7 @@ document.addEventListener('click', (event) => {
     event.preventDefault();
     if (key === 'catalog') showAllProjects();
     link.focus({ preventScroll: true });
-    if (shelf === 'grades' && key === 'education' && history.state?.from === key) {
+    if (['grades','omgtu'].includes(shelf) && key === 'education' && history.state?.from === key) {
       history.back();
       return;
     }

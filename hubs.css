@@ -31,6 +31,14 @@
 }
 .report-page {overflow-wrap:anywhere;--room:clamp(36px,4vw,82px);--subtitle:clamp(27px,2.4vw,46px);}
 .report-page .report-hero {padding-block:var(--room);}
+[data-report="hack-in-home"] .report-heading .field-role {
+  color:var(--action);font-size:clamp(16px,1.42vw,24px);font-weight:575;
+  text-wrap:balance;line-height:1.28;
+}
+[data-report="hack-in-home"] .report-heading .feature-date {
+  display:block;margin-top:.38em;color:var(--dim);font-size:var(--ui);font-weight:420;
+}
+[data-report="hack-in-home"] .report-heading .feature-date::before {content:none;}
 .report-hero.report-brief {display:block;}
 @media (min-width:861px) {
   .report-brief .report-lead {

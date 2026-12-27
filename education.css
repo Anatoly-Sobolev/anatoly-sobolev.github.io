@@ -90,8 +90,63 @@
 }
 .study-links a {padding-block: .9em;}
 .study-links a:last-child {border-bottom: 1px solid var(--line);}
-.applied-work {margin-top: 0; font-size: clamp(18px, 1.65vw, 26px);}
-.applied-work a {padding-block: 1.15em;}
+/* The two universities have different assessment systems. Hours belong to this record only. */
+#study-it {scroll-margin-top:var(--bar-height,var(--reader));}
+.record-link.study-shortcut {margin-top:1em;}
+.study .study-shortcut .icon {transform:rotate(90deg);}
+.study .study-shortcut:hover .icon {transform:translateY(4px) rotate(90deg);}
+.omgtu-link {margin:0 0 1.65em;border-top:0;padding:0;}
+.study .program-info,.study-breakdown .text-link {margin-top:1.05em;min-height:var(--hit);font-size:var(--ui);}
+.it-summary caption,.it-term h2,.study-breakdown figcaption {
+  font-size:clamp(22px,1.9vw,33px);font-weight:550;letter-spacing:-.03em;
+  line-height:1.17;text-align:left;text-wrap:balance;
+}
+.it-summary caption {padding-bottom:.5em;}
+.study-breakdown {min-width:0;}
+.cycle-total {font-size:clamp(16px,1.27vw,22px);margin-top:1.25em;display:flex;align-items:center;gap:.8em;line-height:1.25;}
+.cycle-total strong,.it-result strong {font-size:clamp(46px,4.6vw,78px);font-weight:575;letter-spacing:-.04em;line-height:1;}
+.cycle-line {display:flex;height:clamp(19px,1.85vw,33px);background:var(--orange);margin-top:1.25em;}
+.cycle-line span {width:calc(68 / 313 * 100%);background:var(--ink);border-right:3px solid var(--bg);}
+.study-breakdown dl {display:flex;justify-content:space-between;margin-top:.7em;}
+.study-breakdown dl div:last-child {text-align:right;}
+.study-breakdown dt {color:var(--dim);font-size:var(--ui);}
+.study-breakdown dd {font-size:clamp(20px,1.66vw,28px);font-weight:545;font-variant-numeric:tabular-nums;}
+.study-breakdown p {font-size:var(--story-copy);margin:1em 0 0;max-width:48ch;text-wrap:pretty;}
+.study .study-takeaway {display:flex;align-items:center;justify-content:space-between;gap:2em;}
+.study-takeaway p {font-size:clamp(24px,2.4vw,40px);font-weight:485;letter-spacing:-.032em;line-height:1.26;max-width:40ch;text-wrap:pretty;}
+.study-takeaway .cta {font-size:var(--ui);font-weight:510;}
+.study-takeaway .cta:hover svg {transform:translate(3px,-3px);}
+#omgtu .grade-title {margin-bottom:0;}
+#omgtu .grade-title h1 {margin-bottom:.32em;}
+.study-case p a {font-weight:500;text-decoration:underline;text-decoration-color:#999a9a;text-underline-offset:.2em;}
+.it-result>div {display:flex;align-items:center;gap:1em;font-size:var(--ui);font-weight:535;margin-bottom:1em;}
+#it-records {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5.5vw,100px);padding-block:clamp(30px,3.8vw,64px);}
+.it-term {min-width:0;}
+.it-term h2 {margin-bottom:.75em;}
+:is(.it-summary,.it-marks,.it-passes) {table-layout:fixed;font-size:clamp(16px,1.2vw,20px);}
+:is(.it-summary,.it-marks,.it-passes) :is(td,th):nth-child(2) {width:4em;}
+:is(.it-summary,.it-marks,.it-passes) :is(td,th):nth-child(3) {width:4.7em;}
+.it-passes :is(td,th):nth-child(3) {width:5.7em;}
+.it-marks .assessment-type th[scope="rowgroup"] {text-align:left;padding-block:1.4em .5em;border:0;color:var(--action);font-size:1em;font-weight:530;}
+.it-term .assessment-type:hover {background:transparent;}
+.it-term summary {display:flex;justify-content:space-between;align-items:center;gap:.6em;min-height:var(--hit);padding:1.12em 0;font-size:clamp(16px,1.22vw,21px);line-height:1.28;font-weight:540;cursor:pointer;list-style:none;}
+.it-term summary::-webkit-details-marker {display:none;}
+.it-term summary:hover {color:var(--action);}
+.it-term summary svg {flex:none;margin-right:6px;transition:transform .24s var(--ease);}
+.it-term details[open] summary svg {transform:rotate(45deg);}
+@media (max-width: 930px) {
+  #it-records {grid-template-columns:1fr;}
+  .study .study-takeaway {align-items:start;flex-direction:column;gap:1.3em;}
+}
+@media (max-width: 540px) {
+  .it-summary caption {font-size:21px;}
+  :is(.it-summary,.it-marks) :is(td,th):nth-child(2) {width:3.3em;}
+  :is(.it-summary,.it-marks) :is(td,th):nth-child(3) {width:4em;}
+  .it-passes :is(td,th):nth-child(2) {width:3.1em;}
+  .study-breakdown .text-link,.study .program-info {font-size:16px;}
+  .cycle-total strong,.it-result strong {font-size:44px;}
+}
+
 /* Cover and source page for the sentence exercise. */
 .language-story {grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);}
 .book-lab {

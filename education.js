@@ -61,7 +61,94 @@ const transcript = [
   ['Физическая культура', null, null],
 ];
 
+// First year, 2025/26. Hours and grades are separate from the university's rating points.
+// Two assessments of the same subject in different semesters are separate records.
+const omgtuYear = [
+  {
+    exams: [
+      ['Физика', 144, 5],
+      ['Алгоритмы и структуры данных', 108, 5],
+    ],
+    graded: [
+      ['Основы российской государственности', 72, 5],
+      ['Основы командной разработки', 72, 5],
+    ],
+    passes: [
+      ['Основы проектной деятельности', 72],
+      ['Документация программного обеспечения', 108],
+      ['Иностранный язык', 72],
+      ['Введение в разработку программного обеспечения', 108],
+      ['Математика', 108],
+      ['Физическая культура и спорт', 72],
+      ['Профессиональная карьера в области информационных технологий', 108],
+    ],
+  },
+  {
+    exams: [
+      ['Объектно-ориентированное программирование', 108, 5],
+      ['Математика', 144, 5],
+    ],
+    graded: [
+      ['Введение в разработку программного обеспечения', 72, 5],
+      ['Основы проектной деятельности', 72, 5],
+      ['Учебная практика (ознакомительная практика)', 216, 5],
+    ],
+    passes: [
+      ['Анализ и управление требованиями', 72],
+      ['Арифметические и логические основы вычислительных систем', 72],
+      ['Инженерия тестирования', 72],
+      ['Практика речевой деятельности', 72],
+      ['Физическая культура и спорт (элективная дисциплина)', 82],
+      ['Дизайн интерфейсов и пользовательского опыта', 72],
+      ['Иностранный язык', 72],
+    ],
+  },
+];
+
+function prepareOmgtu() {
+  const graded = omgtuYear.flatMap(term => [...term.exams, ...term.graded]);
+  const average = graded.reduce((sum, [, , mark]) => sum + mark, 0) / graded.length;
+  document.querySelectorAll('[data-omgtu-average]').forEach(node => {
+    node.textContent = average.toFixed(1).replace('.', ',');
+  });
+  const rows = list => list.map(([name, hours, mark]) => `<tr>
+    <th scope="row">${name}</th><td>${hours}</td><td>${mark ? '<strong>'+mark+'</strong>' : 'Зачтено'}</td>
+  </tr>`).join('');
+  const keyCourses = [
+    'Алгоритмы и структуры данных',
+    'Объектно-ориентированное программирование',
+    'Основы командной разработки',
+    'Введение в разработку программного обеспечения',
+  ];
+  document.getElementById('it-subjects').innerHTML = rows(keyCourses.map(name => graded.find(course=>course[0]===name)));
+  document.getElementById('it-records').innerHTML = omgtuYear.map(({exams,graded,passes},i) => {
+    const title = i ? 'Второй семестр' : 'Первый семестр';
+    const group = (name,list) => `<tbody>
+      <tr class="assessment-type"><th scope="rowgroup" colspan="3">${name}</th></tr>
+      ${rows(list)}
+    </tbody>`;
+    return `<section class="it-term">
+      <h2>${title}</h2>
+      <table class="academic-table it-marks">
+        <caption class="sr">${title} · Оценки</caption>
+        <thead><tr><th scope="col">Дисциплина</th><th scope="col">Часы</th><th scope="col">Оценка</th></tr></thead>
+        ${group('Экзамены',exams)}
+        ${group('Дифференцированные зачёты',graded)}
+      </table>
+      <details>
+        <summary>Зачёты без оценки (${passes.length}) ${svg('plus')}</summary>
+        <table class="academic-table it-passes">
+          <caption class="sr">${title} · Зачёты без оценки</caption>
+          <thead><tr><th scope="col">Дисциплина</th><th scope="col">Часы</th><th scope="col">Результат</th></tr></thead>
+          <tbody>${rows(passes)}</tbody>
+        </table>
+      </details>
+    </section>`;
+  }).join('');
+}
+
 function prepareEducation() {
+  prepareOmgtu();
   const subjects = new Map();
   const marks = [];
   const result = grade => grade === null ? 'Зачтено' : 'Отлично';
