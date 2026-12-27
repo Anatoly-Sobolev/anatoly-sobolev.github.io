@@ -1,0 +1,256 @@
+/* A short autobiography, with the working material at reading size. */
+.study, .grade-page {
+  --story-space: clamp(42px, 5.2vw, 88px);
+  --story-copy: clamp(17px, 1.4vw, 23px);
+  padding-block: var(--story-space);
+}
+.learning-intro, .study-row, .grade-title {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
+  column-gap: clamp(44px, 6vw, 105px);
+  align-items: center;
+}
+.learning-intro .survey {width: 100%; max-width: 650px; justify-self: center;}
+.lesson-copy h1, .lesson-copy h2, .grade-title h1, .practice-page .field-intro h1 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.practice-page .field-intro h1 {
+  font-size: min(4.8vw, 82px);
+  overflow-wrap: normal;
+}
+.study h2, .study-onward {
+  font-size: clamp(34px, 3.55vw, 61px);
+  font-weight: 580;
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+.lesson-copy p, .grade-title p {
+  font-size: var(--story-copy);
+  line-height: 1.48;
+  color: #393b3e;
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+.lesson-copy p {margin-top: 1.1em;}
+.lesson-copy p + p {margin-top: .75em;}
+.lesson-copy b {font-weight: 600;}
+.study-row {
+  border-top: 1px solid var(--line);
+  padding-block: var(--story-space);
+}
+.learning-intro {padding-bottom: var(--story-space);}
+.record-link, .study-onward, .study-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--hit);
+  gap: 1em;
+  border-top: 1px solid var(--line);
+}
+.record-link {
+  margin-top: clamp(24px, 2.45vw, 40px);
+  padding-block: 1.35em .4em;
+  font-size: clamp(16px, 1.24vw, 21px);
+  font-weight: 520;
+  line-height: 1.25;
+}
+.record-link strong {
+  font-size: clamp(53px, 5.2vw, 85px);
+  letter-spacing: -.04em;
+  line-height: 1;
+  font-weight: 575;
+}
+.record-link span {flex: 1;}
+.record-link small {
+  display: block;
+  margin-top: .32em;
+  color: var(--action);
+  font-size: max(.88em, 14px);
+}
+.record-link .icon {width: 1.6em; height: 1.6em;}
+.study a .icon {transition: transform .24s var(--ease);}
+.study a:hover, .grade-page a:hover {color: var(--action);}
+.study a:hover .icon {transform: translateX(4px);}
+.study-onward {padding-top: .8em; gap: .55em;}
+.study-onward .icon {width: 1em; height: 1em; stroke-width: 1.3;}
+.study-links {
+  margin-top: 1.6em;
+  font-weight: 520;
+  font-size: clamp(16px, 1.24vw, 21px);
+  line-height: 1.25;
+}
+.study-links a {padding-block: .9em;}
+.study-links a:last-child {border-bottom: 1px solid var(--line);}
+.applied-work {margin-top: 0; font-size: clamp(18px, 1.65vw, 26px);}
+.applied-work a {padding-block: 1.15em;}
+.study-next {display: inline-block; font-weight: 550; margin-top: 14px; padding-block: .65em; color: var(--action);}
+.study-next .icon {display: inline-block; vertical-align: middle; margin-left: .55em;}
+/* The two facing pages contain the progress diary and the actual drill. */
+.language-story {grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);}
+.book-lab {
+  grid-column: 1;
+  grid-row: 1;
+  background: #d7e3ed;
+  border-radius: var(--frame-radius);
+  color: #16283a;
+  overflow: hidden;
+}
+.book-spread {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: clamp(20px, 2.75vw, 48px) 1em 0;
+  perspective: 1300px;
+}
+.book-spread img {
+  width: min(41%, 245px);
+  height: auto;
+  transform-origin: right center;
+  transform: rotateY(-7deg);
+  box-shadow: -5px 9px 16px #28465c24;
+  transition: transform .5s var(--ease);
+}
+.book-spread img + img {
+  transform-origin: left center;
+  transform: rotateY(7deg);
+  box-shadow: 5px 9px 16px #28465c24;
+}
+.book-spread:is(:hover,:focus-visible) img {transform: rotateY(0);}
+.book-spread .round {position: absolute; right: 4%; bottom: 4%; background: white; color: var(--ink);}
+.book-example {text-align: center; padding: 1.6em 12px 1.25em;}
+#phrase {display: block; font-size: clamp(30px, 3.05vw, 52px); line-height: 1.2; letter-spacing: -.035em; font-weight: 515;}
+#phrase b {font-weight: 580; color: #164c80;}
+#phrase-mode, #grade-filter {display: flex; align-items: center; justify-content: center; gap: clamp(10px, 1vw, 20px);}
+#phrase-mode {margin-top: 5px;}
+#phrase-mode button, #grade-filter button {
+  min-height: var(--hit);
+  font-size: clamp(15px, 1.16vw, 19px);
+  font-weight: 510;
+  border-bottom: 2px solid transparent;
+}
+#phrase-mode button[aria-pressed=true] {border-color: currentColor;}
+#grade-filter button[aria-pressed=true] {border-color: var(--orange);}
+#phrase-mode button:hover {color: #164c80;}
+#grade-filter button:hover {color: var(--action);}
+@media (prefers-reduced-motion:no-preference) {
+  #phrase b {display: inline-block; animation: word-place .36s var(--ease);}
+  @keyframes word-place {from {transform:translateY(.16em);opacity:.55;}}
+}
+/* Entrance exam totals share a single baseline and add up to the final score. */
+.exam h3 {font-size: clamp(19px, 1.65vw, 26px); font-weight: 550; margin: 0 0 1.2em; letter-spacing: -.03em;}
+.exam dl {font-size: clamp(18px, 1.6vw, 26px); line-height: 1.2; font-variant-numeric: tabular-nums;}
+.exam dl > div {display: flex; align-items: baseline; justify-content: space-between; padding-block: .7em; border-top: 1px solid var(--line);}
+.exam dd {font-size: 1.35em; font-weight: 545; letter-spacing: -.03em;}
+.exam .exam-total {padding-bottom: 0; border-top: 1px solid var(--ink); font-weight: 550;}
+.exam .exam-total dd {font-size: 2.6em; font-weight: 590; line-height: 1; letter-spacing: -.04em;}
+/* The summary combines subjects. Only the transcript keeps each original entry. */
+.academic-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(16px, 1.28vw, 21px);
+  line-height: 1.35;
+}
+.academic-table :is(td,th) {padding: .87em .55em; border-bottom: 1px solid var(--line);}
+.academic-table th {font-weight: 450;}
+.academic-table :is(td,th):first-child {padding-left: 0;}
+.academic-table :is(td,th):last-child {padding-right: 0; text-align: right;}
+.academic-table :is(td,th):nth-last-child(2) {text-align: center; white-space: nowrap;}
+.academic-table thead th {font-size: .88em; color: var(--dim); font-weight: 500;}
+.academic-table abbr {text-decoration: none;}
+.academic-table tbody tr:hover {background: #ebebe8;}
+.subject-summary {font-size: clamp(15px, 1.13vw, 19px);}
+.subject-summary span {display: inline-block; font-weight: 565;}
+.subject-summary span + span {margin-left: .25em;}
+.subject-summary span.pass {color: var(--dim); font-size: .92em; font-weight: 425;}
+.subject-summary td:last-child {width: 8em;}
+.study-note {margin-top: 1em; font-size: clamp(14px, 1.05vw, 17px); line-height: 1.48; color: var(--dim);}
+.grade-title {margin-bottom: clamp(32px, 4vw, 66px);}
+.grade-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px clamp(25px, 4vw, 75px);
+  border-top: 1px solid var(--line);
+  padding-top: 1.4em;
+}
+.grade-tools label {display:flex; align-items:center; gap:12px; width:min(35%,420px); border-bottom:1px solid var(--ink);}
+#grade-search {
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-size: max(16px, var(--ui));
+  color: var(--ink);
+  height: var(--hit);
+  border: none;
+  background: none;
+  border-radius: 0;
+  caret-color: var(--action);
+}
+#grade-search::placeholder {color:var(--dim);opacity:1;}
+#grade-count {margin-left: auto; font-size: var(--ui); color: var(--dim); font-variant-numeric: tabular-nums;}
+.full-transcript {margin-block: 1.35em 2em;}
+.full-transcript thead th {
+  position: sticky;
+  top: var(--bar-height, var(--reader));
+  background: var(--bg);
+  border-bottom-color: var(--ink);
+  z-index: 1;
+}
+.full-transcript :is(th,td):first-child {width: 6%; color: var(--dim); font-size: .88em;}
+.full-transcript :is(th,td):nth-child(3) {width: 13%;}
+.full-transcript :is(th,td):last-child {width: 16%; white-space: nowrap;}
+.full-transcript td:last-child {color: var(--dim);}
+.full-transcript td strong {font-weight: 575; color: var(--ink);}
+#no-grades {margin: 0 auto 2.5em; text-align: center;}
+#no-grades button {min-height: var(--hit); font-weight: 550; color: var(--action);}
+@media (max-width: 1050px) {
+  .learning-intro, .study-row, .grade-title {column-gap: 4.5%;}
+  .academic-table :is(td,th) {padding-inline: .33em;}
+}
+@media (max-width: 850px) {
+  .learning-intro, .study-row, .grade-title {grid-template-columns: minmax(0,1fr); gap: 28px;}
+  .study .survey, .book-lab {max-width: 590px;}
+  .practice-page .field-intro h1 {font-size: min(8.65vw, 58px);}
+  .study h1, .grade-page h1 {font-size: clamp(37px, 9.3vw, 64px);}
+  .study h2, .study-onward {font-size: clamp(30px, 7.3vw, 46px);}
+  .study-row {align-items: start;}
+  .lesson-copy p, .grade-title p {max-width: 60ch;}
+  .book-lab {grid-area: auto; justify-self: center; width: 100%;}
+  .grade-tools label {width: 100%; max-width: 520px;}
+  .grade-tools {gap: 10px 24px;}
+  .academic-table :is(td,th) {padding-block: 1em;}
+  .record-link {max-width: 540px;}
+  .study-extract {min-width: 0;}
+}
+@media (max-width: 540px) {
+  .study, .grade-page {--story-space: 36px;}
+  .academic-table {font-size: 15px;}
+  .academic-table th[scope="row"] {hyphens: auto; overflow-wrap: anywhere;}
+  .academic-table :is(td,th) {padding-inline: .23em;}
+  .academic-table thead th {font-size: 13px;}
+  .subject-summary td:last-child {width: 6.8em; white-space: nowrap;}
+  .subject-summary span + span {margin-left: .06em;}
+  .full-transcript :is(th,td):first-child {width: 2em;}
+  .grade-tools {gap: 8px 14px; padding-top: .8em;}
+  #grade-filter {gap: 14px;}
+  #grade-count {font-size: 13px;}
+  .book-example {padding: 20px 8px 12px;}
+  #phrase-mode button {font-size: 14px;}
+  .book-spread .round {width: 40px; height: 40px;}
+}
+@media (max-width: 385px) {
+  .record-link {gap: .68em; font-size: 15px;}
+  .record-link strong {font-size: 44px;}
+  .academic-table {font-size: 14px;}
+  .full-transcript :is(th,td):first-child {width: 1.65em;}
+  #grade-count {margin: 0; width: 100%;}
+  #phrase-mode {gap: 8px;}
+  #phrase-mode button {font-size: 13px;}
+  .study-onward {font-size: 27px;}
+}

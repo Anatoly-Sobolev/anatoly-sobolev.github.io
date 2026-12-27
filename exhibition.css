@@ -67,7 +67,6 @@
   background: var(--orange);
   height: 2px;
 }
-.facet-tab,
 .facet .text-link {
   display: inline-flex;
   align-items: center;
@@ -92,13 +91,15 @@
 }
 .facet h3 {
   margin: 0 0 0 -0.03em;
-  font-size: clamp(43px, 4.6vw, 82px);
+  font-size: min(3.62vw, 61px);
   font-weight: 585;
   letter-spacing: -0.04em;
   line-height: 1.05;
   max-width: 100%;
 }
 .facet-tab {
+  text-align: left;
+  letter-spacing: inherit;
   min-height: 44px;
   color: #68696b;
   transition: color 0.25s;
@@ -114,8 +115,7 @@
   background: var(--orange);
   border-radius: 100%;
   margin-left: 0.06em;
-  align-self: end;
-  margin-bottom: 0.13em;
+  vertical-align: baseline;
   transform: scale(0);
   transition: transform 0.28s var(--ease);
 }
@@ -128,6 +128,19 @@
   max-width: 38ch;
   color: #424347;
   text-wrap: pretty;
+}
+.facet-grade {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.55;
+  flex: 0 0 clamp(72px, 6vw, 112px);
+  font-size: clamp(25px, 2.25vw, 38px);
+  letter-spacing: -.04em;
+  font-weight: 580;
+  line-height: 1;
+  background: #212524;
+  color: #fff;
+  border-radius: 8px;
 }
 .facet .text-link {
   font-size: clamp(15px, 1.19vw, 20px);
@@ -189,7 +202,7 @@
     padding: 27px 0;
   }
   .facet h3 {
-    font-size: clamp(36px, 8.6vw, 53px);
+    font-size: min(8.7vw, 53px);
   }
   .facet p {
     max-width: 50ch;
@@ -223,8 +236,27 @@
   }
 }
 @media (max-width: 850px) {
-  /* The menu opens the first module with its controls. The model scrolls away normally. */
-  #experience { scroll-margin-top: min(320px, 42svh); }
+  .instrument {position: static;}
+}
+@media (max-width: 850px) and (min-height: 570px) {
+  /* Keep the part being discussed visible until the projects reach the device. */
+  .instrument {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: var(--bg);
+    box-shadow: 0 10px 0 var(--bg);
+  }
+  #experience, .facet {scroll-margin-top: calc(min(320px, 42svh) + 10px);}
+  .facets {margin-top: 16px;}
+  .facet .field-link {max-width: calc(100% - 14px);}
+  #home:has(.instrument.open) .beside-model {
+    top: calc(min(320px, 42svh) - var(--hit));
+    bottom: auto;
+  }
+}
+@media (max-width: 350px) and (min-height: 570px) {
+  .instrument.open .model-controls {margin-right: 24px;}
 }
 /* Work selection */
 #projects {
@@ -254,7 +286,6 @@
   border-radius: 8px;
   aspect-ratio: 1.65;
 }
-.field,
 .prose,
 .analysis,
 .minimum {
@@ -265,8 +296,7 @@
 .prose p,
 .experiment p,
 .experiment label,
-.proposal li,
-.course p {
+.proposal li {
   font-size: clamp(17px, 1.54vw, 24px);
   line-height: 1.48;
   letter-spacing: -0.023em;
@@ -281,11 +311,6 @@
 .propose {
   margin-top: 2em;
   font-size: clamp(16px, 1.28vw, 22px);
-}
-.field {
-  align-items: center;
-  grid-template-columns: 42% 1fr;
-  gap: 9%;
 }
 /* Professional references share the typography and gutters of the project index. */
 #references .reference-heading {
@@ -466,57 +491,6 @@
     border-top: 1px solid var(--line);
   }
 }
-.section.education {
-  border-top: none;
-  background: #e8e9e5;
-  padding-inline: var(--gap);
-}
-.education .field {
-  width: min(100%, 1520px);
-}
-.course {
-  border-top: 1px solid #c0c2be;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: baseline;
-  gap: 13px 20px;
-  padding: clamp(18px, 2vw, 36px) 0;
-}
-.course:last-child {
-  padding-bottom: 0;
-}
-.course h2 {
-  font-size: clamp(21px, 1.85vw, 31px);
-  font-weight: 550;
-  letter-spacing: -0.041em;
-  line-height: 1.2;
-}
-.course > span {
-  color: var(--dim);
-  font-size: clamp(15px, 1.2vw, 20px);
-}
-.course p {
-  grid-column: 1/-1;
-  color: #424446;
-  font-size: clamp(16px, 1.25vw, 21px);
-}
-.grade {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-top: 4px;
-}
-.grade strong {
-  font-size: clamp(42px, 4.5vw, 72px);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-weight: 560;
-  color: var(--ink);
-}
-.grade span {
-  font-size: clamp(14px, 1.08vw, 18px);
-  line-height: 1.36;
-}
 .survey canvas {
   display: block;
   width: 100%;
@@ -556,7 +530,6 @@ input[type='range'] {
   padding-top: 0;
 }
 @media (max-width: 850px) {
-  .field,
   .prose,
   .analysis,
   .minimum {
@@ -564,20 +537,11 @@ input[type='range'] {
     gap: 30px;
   }
 
-  .course {
-    max-width: 630px;
-  }
   .survey {
     max-width: 620px;
   }
 }
 @media (max-width: 650px) {
-  .course {
-    gap: 10px;
-  }
-  .course h2 {
-    font-size: clamp(18px, 4.55vw, 24px);
-  }
   .survey figcaption {
     font-size: 17px;
   }
@@ -1638,19 +1602,11 @@ footer .location span {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-#archive,
-#education {
+#archive {
   padding-bottom: 0;
 }
 #archive #achievements {
   padding-top: 0;
-}
-#education .prose {
-  margin-top: clamp(45px, 5vw, 95px);
-  border-top: 1px solid var(--line);
-}
-#education .training h1 {
-  margin-bottom: 0.55em;
 }
 #missing-work, #missing-event {
   margin: 0 0 25px;
@@ -1704,9 +1660,6 @@ footer .location span {
   #catalog .compact {
     width: 100%;
   }
-  #education .prose {
-    padding-top: 40px;
-  }
   footer {
     justify-content: space-between;
   }
@@ -1748,9 +1701,6 @@ footer .location span {
   footer .text-link {
     margin-left: 0;
     font-size: 14px;
-  }
-  #education .field {
-    gap: 32px;
   }
   #archive .section-head h1 {
     font-size: 38px;

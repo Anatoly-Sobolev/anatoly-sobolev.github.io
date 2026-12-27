@@ -668,7 +668,6 @@ h1 span {
     display: none;
   }
   .instrument {
-    position: static;
     height: min(320px, 42svh);
     grid-template-rows: minmax(0, 1fr) auto;
     row-gap: 8px;

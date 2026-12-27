@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <meta name="site-assets" content="4ec08ee788c925979852" />
+    <meta name="site-assets" content="8af91051b0bcba06a5a2" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f5f5f3" />
@@ -21,23 +21,25 @@
     <meta property="og:image:alt" content="Анатолий Соболев" />
     <link rel="icon" href="assets/as.svg" />
     <link rel="preload" href="assets/as-set0.webp" as="image" />
-    <link rel="stylesheet" href="site.css?v=cd6f22310a44" />
-    <link rel="stylesheet" href="exhibition.css?v=38510f0a8128" />
-    <link rel="stylesheet" href="journal.css?v=80487b73bd18" />
+    <link rel="stylesheet" href="site.css?v=4c80afdecec0" />
+    <link rel="stylesheet" href="exhibition.css?v=d68921559c7f" />
+    <link rel="stylesheet" href="journal.css?v=7674c1b5a084" />
     <link rel="stylesheet" href="hubs.css?v=93324c003947" />
     <link rel="stylesheet" href="cases.css?v=0114e47d9baa" />
     <link rel="stylesheet" href="engineering.css?v=b65764a9c62d" />
     <link rel="stylesheet" href="project-stories.css?v=cd0839fec6c3" />
+    <link rel="stylesheet" href="education.css?v=a20f0c848e47" />
     <script defer src="portfolio.js?v=4a287f9c41e2"></script>
     <script defer src="brand/feed.js?v=14da640915cf"></script>
     <script defer src="events.js?v=4f3a971b5174"></script>
     <script defer src="cases.js?v=71edbeb18f94"></script>
-    <script defer src="journal.js?v=82dad0bd6589"></script>
+    <script defer src="journal.js?v=f6422a5fc777"></script>
     <script defer src="hubs.js?v=89a182291a25"></script>
     <script defer src="roller.js?v=a578f23fbc5c"></script>
     <script defer src="engineering.js?v=c34687eb7d6e"></script>
-    <script defer src="exhibition.js?v=609e178e43c6"></script>
-    <script defer src="vendor/module.js?v=11145c015208"></script>
+    <script defer src="education.js?v=ade4ece3d6f4"></script>
+    <script defer src="exhibition.js?v=a885e22946d0"></script>
+    <script defer src="vendor/module.js?v=b1af321b40df"></script>
   </head>
   <body id="top">
     <a class="skip" href="#projects">К проектам</a>
@@ -122,7 +124,7 @@
               </nav>
             </div>
             <div class="scroll-invite" aria-hidden="true">
-              <i></i><span>Листайте, чтобы увидеть мой опыт</span>
+              <i></i><span>Прокрутите, чтобы разобрать модель</span>
             </div>
           </div>
           <div class="instrument" aria-label="Интерактивная модель AS-01" role="group">
@@ -130,7 +132,7 @@
               id="stage"
               tabindex="0"
               role="group"
-              aria-label="Модель AS-01. Используйте стрелки для вращения, Enter для разборки и Home для возврата. При прокрутке корпус раскрывается. Выберите модуль, чтобы перейти к примеру."
+              aria-label="Модель AS-01. Используйте стрелки для вращения, Enter для разборки и Home для возврата. При прокрутке модель раскрывается от основания к верхнему модулю. Выберите модуль, чтобы перейти к примеру."
               aria-describedby="hint"
             >
               <div class="shadow"></div>
@@ -143,23 +145,17 @@
                 height="900"
               />
               <canvas width="640" height="640" aria-hidden="true"></canvas>
-              <button class="pin pin-1" data-layer="0" aria-label="Инженерия" aria-pressed="false">
-                <i></i
-                ><span
-                  ><svg class="icon" aria-hidden="true"><use href="#plus" /></svg></span
-                ><b>Инженерия</b>
+              <button class="pin pin-3" data-layer="0" aria-label="Фундаментальные знания" aria-pressed="false" aria-controls="foundation">
+                <i></i><span><svg class="icon" aria-hidden="true"><use href="#plus" /></svg></span>
+                <b>Знания</b>
               </button>
-              <button class="pin pin-2" data-layer="1" aria-label="Управление" aria-pressed="false">
-                <i></i
-                ><span
-                  ><svg class="icon" aria-hidden="true"><use href="#plus" /></svg></span
-                ><b>Управление</b>
+              <button class="pin pin-2" data-layer="1" aria-label="Технические навыки" aria-pressed="false" aria-controls="engineering">
+                <i></i><span><svg class="icon" aria-hidden="true"><use href="#plus" /></svg></span>
+                <b>Навыки</b>
               </button>
-              <button class="pin pin-3" data-layer="2" aria-label="События" aria-pressed="false">
-                <i></i
-                ><span
-                  ><svg class="icon" aria-hidden="true"><use href="#plus" /></svg></span
-                ><b>События</b>
+              <button class="pin pin-1" data-layer="2" aria-label="Управленческий опыт" aria-pressed="false" aria-controls="leadership">
+                <i></i><span><svg class="icon" aria-hidden="true"><use href="#plus" /></svg></span>
+                <b>Управление</b>
               </button>
             </div>
             <div class="model-controls">
@@ -184,60 +180,39 @@
 
           <div class="facets" id="experience">
             <h2 class="sr">Опыт</h2>
-            <article class="facet" id="engineering" data-step="0">
+            <article class="facet" id="foundation" data-step="0">
               <h3>
-                <button
-                  class="facet-tab"
-                  type="button"
-                  data-layer="0"
-                  aria-pressed="false"
-                  aria-label="Инженерия — показать модуль"
-                >
-                  Инженерия<i aria-hidden="true"></i>
-                </button>
+                <button class="facet-tab" type="button" data-layer="0" aria-pressed="false"
+                  aria-label="Фундаментальные знания — показать модуль">Фундаментальные<br /> знания<i aria-hidden="true"></i></button>
               </h3>
-              <p>В «Проектиме» я внедряю Лабчика. Это ИИ-агент, который помогает вести задачи и CRM. На примере одной задачи покажу, что я доверил агенту и что проверяет код.</p>
+              <p>В ОмГАУ я изучал инженерную геодезию. Потом написал книгу по английскому, сдал ЕГЭ на 248 баллов и поступил на программную инженерию в ОмГТУ.</p>
+              <a href="#education" class="field-link">
+                <span class="sr">Средний балл в ОмГАУ</span><span class="facet-grade" data-average></span>
+                <span>Путь в ИТ и оценки в ОмГАУ</span>
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </a>
+            </article>
+            <article class="facet" id="engineering" data-step="1">
+              <h3>
+                <button class="facet-tab" type="button" data-layer="1" aria-pressed="false"
+                  aria-label="Технические навыки — показать модуль">Технические<br /> навыки<i aria-hidden="true"></i></button>
+              </h3>
+              <p>В «Проектиме» я связал ИИ-агента с задачами и CRM. Лабчик понимает, о какой работе идёт речь в чате. А как он узнаёт, что её действительно приняли?</p>
               <a href="#practice" class="field-link">
                 <img src="assets/labchik/working.webp" alt="" loading="lazy" />
-                <span>Агентная разработка и алгоритмы</span>
+                <span>Как я проектирую системы</span>
                 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
               </a>
             </article>
-            <article class="facet" id="leadership" data-step="1">
+            <article class="facet" id="leadership" data-step="2">
               <h3>
-                <button
-                  class="facet-tab"
-                  type="button"
-                  data-layer="1"
-                  aria-pressed="false"
-                  aria-label="Управление — показать модуль"
-                >
-                  Управление<i aria-hidden="true"></i>
-                </button>
+                <button class="facet-tab" type="button" data-layer="2" aria-pressed="false"
+                  aria-label="Управленческий опыт — показать модуль">Управленческий<br /> опыт<i aria-hidden="true"></i></button>
               </h3>
-              <p>Как тимлид Warcraft II я разделил работу над логикой и интерфейсом. Команда перенесла 28 миссий на ОС «Аврора» и вышла в финал «ДемоФеста».</p>
+              <p>В «Проектиме» я начинал разработчиком. Как тимлид вёл команду из шести человек, которая перенесла Warcraft II на ОС «Аврора». Сейчас я исполнительный директор лаборатории.</p>
               <a href="#teams" class="field-link">
                 <img src="assets/cases/war-menu.webp" alt="" loading="lazy" />
-                <span>Управление разработкой</span>
-                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
-              </a>
-            </article>
-            <article class="facet" id="media-layer" data-step="2">
-              <h3>
-                <button
-                  class="facet-tab"
-                  type="button"
-                  data-layer="2"
-                  aria-pressed="false"
-                  aria-label="События — показать модуль"
-                >
-                  События<i aria-hidden="true"></i>
-                </button>
-              </h3>
-              <p>На пленарном заседании в СибАДИ я представил опыт ИТ-лаборатории «Проектим»: показал, что успели сделать восемь команд за восемь недель. В четырёх из них код писал один разработчик с ИИ-агентами.</p>
-              <a href="#event/sibadi" class="field-link">
-                <img src="assets/sibadi-stage.jpg" alt="" loading="lazy" />
-                <span>Пленарный доклад в СибАДИ</span>
+                <span>Как я руковожу командами</span>
                 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
               </a>
             </article>
@@ -254,7 +229,7 @@
           <div id="featured-work"></div>
         </section>
         <section class="section wrap" id="events" aria-labelledby="media-title">
-          <span id="media" aria-hidden="true"></span>
+          <span id="media" aria-hidden="true"></span><span id="media-layer" aria-hidden="true"></span>
           <div class="section-head">
             <h2 id="media-title">События</h2>
             <a class="text-link" href="#archive">Все события и публикации
@@ -277,7 +252,7 @@
             </p>
             <nav class="profile-index" aria-label="Подробнее обо мне">
               <a href="#education"
-                >Мой путь и образование <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+                >Образование и оценки <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
               ></a>
               <a href="#archive"
                 >Достижения и фотографии <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
@@ -362,62 +337,132 @@
             >Посмотреть сценарий <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></span
         ></a>
       </section>
-      <section id="education" class="section library-page education" hidden>
-        <div class="wrap field">
-          <div class="training">
-            <h1 tabindex="-1">Инженерная <br />школа</h1>
-            <div class="course">
-              <h2>Инженерная геодезия</h2>
-              <span>ОмГАУ</span>
-              <p>
-                В геодезии я учился переходить от полевых измерений к чертежу и проверять точность расчётов.
-                Учился на отлично. На пятом курсе ушёл, программу не завершил.
-              </p>
-              <p class="grade">
-                <strong>5,0</strong><span>Средний балл в ОмГАУ<br />по справке с оценками</span>
-              </p>
-            </div>
-            <div class="course">
-              <h2>Программная инженерия</h2>
-              <span>ОмГТУ</span>
-              <p>
-                Сейчас учусь в ОмГТУ. Методы оптимизации из университетского курса пригодились дважды. Сначала
-                я собрал учебный практикум, затем применил их в задаче об автоматизации на хакатоне.
-              </p>
-            </div>
+      <section id="education" class="library-page wrap study" hidden>
+        <div class="learning-intro">
+          <div class="lesson-copy">
+            <h1 tabindex="-1">От геодезии до&nbsp;ИИ</h1>
+            <p>Преподаватели в ОмГАУ говорили нам, что геодезия — раздел математики. Вот измерил я расстояние между двумя точками. Измерил ещё раз. Получилось немного другое число. В журнал я запишу оба. А какое взять для расчёта?</p>
+            <p>На инженерной геодезии я учился обрабатывать измерения и оценивать погрешность. На пятом курсе ушёл из университета, учёбу в ОмГАУ не закончил.</p>
+            <a class="record-link" href="#grades">
+              <strong data-average></strong>
+              <span>Средний балл в ОмГАУ<small>Открыть все оценки</small></span>
+              <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
           </div>
           <figure class="survey">
-            <canvas
-              width="1120"
-              height="1000"
-              role="img"
-              aria-label="Учебная модель рельефа с горизонталями и линией разреза"
-            ></canvas>
+            <canvas width="1120" height="1000" role="img"
+              aria-label="Учебная модель рельефа. На карте отмечена линия АБ, под ней профиль высот."></canvas>
             <figcaption>
               <label for="transect">Разрез рельефа</label><output for="transect" id="elevation"></output>
             </figcaption>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value="44"
-              id="transect"
-              aria-label="Положение разреза рельефа"
-            />
-            <small>Учебный рельеф · Передвигайте линию разреза</small>
+            <input type="range" min="0" max="100" value="44" id="transect" aria-label="Положение разреза рельефа" />
+            <small>Передвиньте линию АБ и сравните высоты на учебной карте.</small>
           </figure>
         </div>
-        <div class="wrap prose">
-          <h2>Работа в командах</h2>
-          <div>
-            <p>
-              Мне интересно, что происходит между постановкой задачи и защитой. В одной команде я разбирался,
-              как поделить разработку игры между шестью людьми. В другой — как за одну ночь связать расчёты и
-              интерфейс, чтобы утром аналитик уже мог попробовать прототип.
-            </p>
-            <p>Выступаю на конференциях, пишу о разработке и оцениваю школьные игровые проекты.</p>
+
+        <section class="study-row study-results">
+          <div class="lesson-copy">
+            <h2>Что я изучал в&nbsp;ОмГАУ</h2>
+            <p>У нас был отдельный предмет по математической обработке измерений. Если мерить в одинаковых условиях с одной и той же точностью, можно взять среднее. А если точность разная? Тогда у каждого измерения свой вес.</p>
+            <p>В справке <b data-mark-count></b> оценок, все «отлично». Ещё <b data-pass-count></b> зачётов. В средний балл они не входят.</p>
           </div>
+          <div class="study-extract">
+            <table class="academic-table subject-summary">
+              <caption class="sr">Шесть дисциплин ОмГАУ. Повторные записи собраны по названию.</caption>
+              <thead><tr><th scope="col">Дисциплина</th><th scope="col"><abbr title="Зачётные единицы">З. е.</abbr></th><th scope="col">Результаты</th></tr></thead>
+              <tbody id="core-subjects"></tbody>
+            </table>
+            <p class="study-note">Зачётные единицы по предмету сложены. Оценки и зачёты идут в порядке справки.</p>
+            <a class="study-next" href="#grades">Все <span data-transcript-count></span> записей из справки <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </section>
+
+        <section class="study-row language-story">
+          <div class="lesson-copy">
+            <h2>Как я написал книгу по&nbsp;английскому</h2>
+            <p>Потом я увлёкся иностранными языками. Взял, например, простую фразу <span lang="en">I am here</span>. Поменял местами первые два слова и получил вопрос. А сколько таких превращений я могу сделать за десять секунд?</p>
+            <p>Из таких упражнений я собрал книгу <span lang="en">My English Fluency</span>. А в Telegram завёл канал, где разбирал тонкости английской грамматики.</p>
+            <nav class="study-links" aria-label="Книга и канал My English Fluency">
+              <a href="https://drive.google.com/file/d/1H_apxGHpt6S0pO7EcjZ2ZIZWA9kLA1hx/view" target="_blank" rel="noopener noreferrer">Читать книгу в PDF <svg class="icon" aria-hidden="true"><use href="#out" /></svg></a>
+              <a href="https://t.me/myEnglishfluency" target="_blank" rel="noopener noreferrer">Канал в Telegram <svg class="icon" aria-hidden="true"><use href="#out" /></svg></a>
+              <a href="https://t.me/myEnglishfluency/163" target="_blank" rel="noopener noreferrer">Зачем нужен герундий? <svg class="icon" aria-hidden="true"><use href="#out" /></svg></a>
+            </nav>
+          </div>
+          <div class="book-lab">
+            <a class="book-spread" href="#project/english" data-case="english" aria-label="Открыть проект My English Fluency и рассмотреть страницы книги">
+              <img src="assets/cases/book-diary.webp" alt="Дневник прогресса, страница 68" loading="lazy" width="720" height="1280" />
+              <img src="assets/cases/book-drill.webp" alt="Упражнение с фразой I am here, страница 69" loading="lazy" width="720" height="1280" />
+              <span class="round"><svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></span>
+            </a>
+            <div class="book-example">
+              <output id="phrase" lang="en" aria-live="polite" aria-atomic="true">I am here.</output>
+              <div role="group" aria-label="Изменить фразу из книги" id="phrase-mode">
+                <button type="button" aria-pressed="true">Утверждение</button>
+                <button type="button" aria-pressed="false">Вопрос</button>
+                <button type="button" aria-pressed="false">Отрицание</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="study-row admission">
+          <div class="lesson-copy">
+            <h2>Почему я вернулся к&nbsp;инженерии</h2>
+            <p>На канал подписались больше трёх тысяч человек. Мне нравилось разбираться в устройстве языка и объяснять его другим. А когда я задумался, чему хочу посвятить следующие несколько лет, понял, что технические задачи всё-таки люблю больше.</p>
+            <p>Решил поступать на программную инженерию. Сдал ЕГЭ и поступил в ОмГТУ на программу ТОП-ИТ.</p>
+          </div>
+          <section class="exam" aria-labelledby="exam-title">
+            <h3 id="exam-title">Мои результаты ЕГЭ</h3>
+            <dl>
+              <div><dt>Математика</dt><dd>82</dd></div>
+              <div><dt>Информатика</dt><dd>83</dd></div>
+              <div><dt>Русский язык</dt><dd>83</dd></div>
+              <div class="exam-total"><dt>Сумма баллов</dt><dd>248</dd></div>
+            </dl>
+          </section>
+        </section>
+
+        <section class="study-row applied">
+          <div class="lesson-copy">
+            <h2>Программная инженерия</h2>
+            <p>Сейчас я учусь на ТОП-ИТ в ОмГТУ. Изучаю алгоритмы, проектирую программы и учусь работать с ИИ-агентами.</p>
+            <p>Вот где пригодилась математика. Сначала я сделал практикум по методам оптимизации. А на хакатоне нам с командой понадобилось решить, какие этапы обработки заявок стоит автоматизировать, если денег на всё не хватит.</p>
+          </div>
+          <nav class="study-links applied-work" aria-label="От учёбы к практике">
+            <a href="#project/optimization" data-case="optimization">Практикум по оптимизации <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="#project/hack-in-home" data-case="hack-in-home">Задача Альфа-Банка <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="#project/labchik" data-case="labchik">Лабчик и работа с ИИ <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </nav>
+        </section>
+        <a href="#practice" class="study-onward">Технические навыки <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+      </section>
+      <section class="library-page wrap grade-page" id="grades" hidden>
+        <header class="grade-title">
+          <h1 tabindex="-1">Оценки в ОмГАУ</h1>
+          <p>Инженерная геодезия. В справке <span data-subject-count></span> дисциплин. Все <span data-mark-count></span> оценок — «отлично». Средний балл без зачётов — <strong data-average></strong>. На пятом курсе я ушёл из ОмГАУ, программу не завершил.</p>
+        </header>
+        <div class="grade-tools">
+          <label><span class="sr">Найти дисциплину</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+            <input id="grade-search" type="search" placeholder="Найти дисциплину" autocomplete="off" />
+          </label>
+          <div id="grade-filter" role="group" aria-label="Вид результата">
+            <button type="button" data-mark="all" aria-pressed="true">Все</button>
+            <button type="button" data-mark="excellent" aria-pressed="false">Отлично</button>
+            <button type="button" data-mark="pass" aria-pressed="false">Зачёты</button>
+          </div>
+          <p id="grade-count" role="status"></p>
         </div>
+        <p class="study-note">Порядок записей как в справке. З. е. — зачётные единицы. Знак «х» означает, что число не указано.</p>
+        <table class="academic-table full-transcript">
+          <caption class="sr">Учебные результаты в ОмГАУ по справке об обучении</caption>
+          <thead><tr><th scope="col">№</th><th scope="col">Дисциплина</th><th scope="col"><abbr title="Зачётные единицы">З. е.</abbr></th><th scope="col">Результат</th></tr></thead>
+          <tbody id="grade-list"></tbody>
+        </table>
+        <div id="no-grades" hidden>
+          <p>Таких записей нет. Измените запрос или выберите другой результат.</p>
+          <button type="button">Сбросить поиск и фильтр</button>
+        </div>
+        <a href="#education" class="study-onward">От геодезии до ИИ <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
       </section>
       <div class="library-page" id="archive" hidden>
         <section class="section wrap" id="achievements">
@@ -508,7 +553,7 @@
     <template id="about-site">
       <h2 id="panel-title">Как устроен сайт</h2>
       <p>
-        На главной странице можно разобрать прибор AS-01. Его корпус, кабель, крепёж и разъёмы браузер строит
+        Прибор AS-01 на главной раскрывается снизу вверх. В основании — фундаментальные знания, в центре — технические навыки, сверху — управленческий опыт. Корпус, кабель, крепёж и разъёмы браузер строит
         из геометрических фигур. За проекцию отвечает Three.js, за освещение и тени в щелях между деталями —
         два шейдера WebGL.
       </p>

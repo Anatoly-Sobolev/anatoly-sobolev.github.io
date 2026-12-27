@@ -1,8 +1,8 @@
-/* The instrument points to two collections of work and an editorial photo index. */
+/* Reading order follows the instrument from base to lid. */
 @media (min-width:851px) {
   .facet {scroll-margin-top: 30svh;}
-  #engineering {scroll-margin-top: 21svh;}
-  #media-layer {scroll-margin-top: 40svh;}
+  #foundation {scroll-margin-top: 21svh;}
+  #leadership {scroll-margin-top: 40svh;}
 }
 .field-link {
   display: inline-flex;
@@ -22,10 +22,8 @@
   object-fit: cover;
   border-radius: 8px;
 }
-#media-layer .field-link img { object-position: 50% 33%; }
 .field-link .icon { width: 1em; flex: none; transition: transform .25s var(--ease); }
 .field-link:is(:hover,:focus-visible) .icon { transform: translateX(4px); color: var(--orange); }
-#media-layer .field-link:is(:hover,:focus-visible) .icon { transform: translateY(3px); }
 
 /* Front page. One large diptych, three smaller stories. */
 #events .section-head > a { font-size: clamp(15px, 1.28vw, 20px); }
@@ -425,7 +423,7 @@
 @media (prefers-reduced-motion: reduce) {
   .feature-images img,.field-photo img,.field-link .icon,.score-plots dd::after {transition:none;}
 }
-#media {display:block;position:relative;top:-30px;}
+#media, #media-layer {display:block;position:relative;top:-30px;}
 #author-articles {
   display:grid;grid-template-columns:32% minmax(0,1fr);align-items:baseline;gap:6%;
   margin-top:clamp(38px,5vw,82px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,54px);

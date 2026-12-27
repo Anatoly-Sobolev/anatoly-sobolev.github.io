@@ -214,6 +214,10 @@ function startOfPage() {
   window.scrollTo({top:0, behavior:'instant'});
   trackProgress();
 }
+// On a phone the floating shortcut shares the tool row while the device is pinned.
+new IntersectionObserver(([entry]) => {
+  homeTop.classList.toggle('beside-model', entry.intersectionRatio >= .98);
+}, {threshold:[.98]}).observe(instrument);
 for (const button of [homeTop,toTop]) button.onclick = startOfPage;
 $('#leave').onclick = leave;
 
@@ -372,7 +376,7 @@ function archiveJump(section) {
 }
 function showSheet(id, section) {
   const returning = chapter && shelf === id;
-  const fromShortcut = !home.hidden && history.state?.shelfAt != null;
+  const fromShortcut = !returning && history.state?.shelfAt != null;
   if (!home.hidden && !fromShortcut) remember(homePosition);
   clearChapter();
   home.hidden = true;
@@ -385,7 +389,10 @@ function showSheet(id, section) {
   const heading = page.querySelector('h1');
   document.title = heading.textContent.trim() + ' — Анатолий Соболев';
   renderReader(heading.textContent.trim());
-  if (fromShortcut) restore({y:history.state.shelfAt, focus:reader.querySelector('.reader-home')});
+  if (fromShortcut) {
+    const link = Array.from(page.querySelectorAll('a')).find(a => a.href === history.state.shelfLink);
+    restore({y:history.state.shelfAt, focus:link || reader.querySelector('.reader-home')});
+  }
   else if (returning) restore(libraryPosition);
   else {
     startOfPage();
@@ -436,9 +443,14 @@ function leave() {
       syncRoute();
       return;
     }
+    if (!chapter && shelf === 'grades') {
+      history.replaceState(null, '', '#education');
+      syncRoute();
+      return;
+    }
     const destination = chapter.startsWith('event/') || shelf === 'archive' ? '#events'
       : shelf === 'teams' ? '#leadership' : shelf === 'practice' ? '#engineering'
-      : shelf === 'education' ? '#about' : '#projects';
+      : shelf === 'education' ? '#foundation' : '#projects';
     history.replaceState(null, '', destination);
     showIndex();
     $(destination).scrollIntoView({ behavior: 'instant' });
@@ -518,7 +530,7 @@ document.addEventListener('click', (event) => {
   if (link.classList.contains('reader-home')) {
     event.preventDefault();
     if (shelf && !chapter) {
-      history.replaceState({...history.state, shelfAt:scrollY}, '', location.href);
+      history.replaceState({...history.state, shelfAt:scrollY, shelfLink:null}, '', location.href);
     }
     pushReader('#top');
     showIndex(true);
@@ -544,7 +556,14 @@ document.addEventListener('click', (event) => {
     event.preventDefault();
     if (key === 'catalog') showAllProjects();
     link.focus({ preventScroll: true });
-    history.pushState({ portfolio: true, from: 'home' }, '', link.hash);
+    if (shelf === 'grades' && key === 'education' && history.state?.from === key) {
+      history.back();
+      return;
+    }
+    if (shelf && !chapter) {
+      history.replaceState({...history.state, shelfAt:scrollY, shelfLink:link.href}, '', location.href);
+    }
+    history.pushState({ portfolio: true, from: shelf || 'home', nested:!!shelf }, '', link.hash);
     syncRoute();
   }
 });
@@ -554,6 +573,7 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('popstate', syncRoute);
 window.addEventListener('hashchange', syncRoute);
 renderJournal();
+prepareEducation();
 syncRoute();
 
 // Sources and assumptions for all four independent deltas are in docs/optimization.md.

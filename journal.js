@@ -129,7 +129,7 @@ function relatedStories(area) {
 
 function renderPractices() {
   $('#practice').innerHTML = `
-    <header class="field-intro"><h1 tabindex="-1">Инженерия</h1>
+    <header class="field-intro"><h1 tabindex="-1">Технические навыки</h1>
       <p>Проектирую системы с ИИ-агентами. Разделяю задачи, где модели нужно понять человека, и решения, которые можно проверить расчётом.</p></header>
     <div class="field-worklist">
       ${practiceWork('labchik','Hermes Agent · Python и SQLite','Лабчик',
@@ -150,7 +150,7 @@ function renderPractices() {
         'Хочу проверить, поможет ли ИИ куратору выделить задачу заказчика и подготовить вопросы к первой встрече. Внедрение ещё не началось.')}
     </div>${relatedStories('engineering')}`;
   $('#teams').innerHTML = `
-    <header class="field-intro"><h1 tabindex="-1">Управление</h1>
+    <header class="field-intro"><h1 tabindex="-1">Управленческий опыт</h1>
       <p>В «Проектиме» я прошёл путь от разработчика до исполнительного директора. Как тимлид отвечал за архитектуру, распределение работы и общий результат команды.</p></header>
     <div class="field-worklist">
       ${practiceWork('labchik','Исполнительный директор · «Проектим»','Как я работаю с Лабчиком',
