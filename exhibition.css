@@ -222,6 +222,10 @@
     scroll-margin-top: 6px;
   }
 }
+@media (max-width: 850px) {
+  /* The menu opens the first module with its controls. The model scrolls away normally. */
+  #experience { scroll-margin-top: min(320px, 42svh); }
+}
 /* Work selection */
 #projects {
   padding-bottom: clamp(40px, 6vw, 100px);
