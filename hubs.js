@@ -81,6 +81,11 @@ function selectedSources(id,hasMaterials) {
   </section>`;
 }
 
+function reportSection([heading,...parts]) {
+  return `<section class="prose"><h2>${heading}</h2><div>
+    ${parts.map(p=>'<p>'+p+'</p>').join('')}</div></section>`;
+}
+
 function overview(id,hasMaterials) {
   const item = reports[id], event = eventRecord(id), doc = item.document;
   const media = heroArt(id);
@@ -100,7 +105,7 @@ function overview(id,hasMaterials) {
       </div>
     </div></div>${media}
   </header>
-  <div class="wrap report-body">${item.byline ? authorLink(id) : ''}${selectedSources(id,hasMaterials)}${nextStory(id)}</div>`;
+  <div class="wrap report-body">${item.byline ? authorLink(id) : ''}${item.overviewSections?.map(reportSection).join('') || ''}${selectedSources(id,hasMaterials)}${nextStory(id)}</div>`;
 }
 
 // P002, management report. Costs and gains are hypotheses from the team's model.
@@ -227,8 +232,7 @@ function buildExample(item) {
 
 function solutionPage(id) {
   const item = reports[id];
-  const paragraphs = item.chapters.map(([heading,...parts]) => `<section class="prose"><h2>${heading}</h2><div>
-    ${parts.map(p=>'<p>'+p+'</p>').join('')}</div></section>`);
+  const paragraphs = item.chapters.map(reportSection);
   return sectionLead(id,item.headline,item.summary) + paragraphs.shift() +
     (item.scores ? '<section class="score-figure" aria-label="Сравнение проектов по данным четвёртого слайда"></section>' : '') +
     (item.builds ? buildExample(item) : '') +
