@@ -3,11 +3,11 @@ const productMedia = {
   labchik: {
     credit: 'Интерфейс «Проектима» с вымышленными данными',
     frames: [
-      ['lab-worker.png', 'Задача', 'Разработчик видит ближайшую задачу и следующий шаг. Отсюда можно сдать сборку на проверку или попросить о помощи.'],
-      ['lab-review.png', 'Приёмка', 'Та же сборка появляется у меня в сводке. Я могу открыть результат и решить, принять его или вернуть на доработку.'],
-      ['lab-report.png', 'Отчёт', 'В двух задачах участвовали трое. За сборку отвечали разработчик и тестировщик, за макет — дизайнер. В итоге у нас две принятые работы.'],
-      ['lab-sales.png', 'CRM', 'В продажах я смотрю, кому пора позвонить, за какими компаниями ещё не закреплён менеджер и где нужно сверить договор.'],
-      ['lab-agent.png', 'Журнал', 'Здесь я проверяю, ушло ли сообщение от Лабчика. Если подтвердить доставку не получилось, агент не отправит копию автоматически.'],
+      ['lab-worker.png', 'Задача', 'В карточке задачи разработчик сдаёт сборку на проверку или запрашивает помощь.'],
+      ['lab-review.png', 'Приёмка', 'В сводке руководитель может принять сборку или вернуть её на доработку.'],
+      ['lab-report.png', 'Отчёт', 'Разработчик и тестировщик сдали сборку, дизайнер — макет. В отчёте три участника и две принятые работы.'],
+      ['lab-sales.png', 'CRM', 'В разделе продаж видны запланированные звонки, компании без ответственного и договоры на проверке.'],
+      ['lab-agent.png', 'Журнал', 'Журнал показывает статус отправки. При отсутствии подтверждения агент не дублирует сообщение автоматически.'],
     ],
   },
   'hack-in-home': {
@@ -17,7 +17,7 @@ const productMedia = {
     frames: [
       ['process-map.png', 'Карта заявки', 'Из 313 минут работы и ожидания 120 уходят на очередь к руководителю. Это самый длинный оранжевый отрезок.', 'pilot-choice'],
       ['recommendation.png', 'Причина задержки', 'В карточке меры видны исходное время, допущение о сокращении очереди и риск для качества.'],
-      ['optimization.png', 'Выбор мер', 'Аналитик задаёт бюджет в человеко-днях. Программа показывает, что помещается в этот бюджет.'],
+      ['optimization.png', 'Выбор мер', 'Аналитик задаёт бюджет в человеко-днях. Программа подбирает сочетание мер в пределах бюджета.'],
       ['kpi-comparison.png', 'Сравнение сценариев', 'Экран переводит модельный выигрыш в часы и деньги. Это прогноз на учебных данных.'],
     ],
   },
@@ -110,7 +110,7 @@ function frameImage(frame, eager=false) {
   return `<img src="${frameFile(frame[0])}" alt="${frame[1]}" decoding="async" loading="${eager?'eager':'lazy'}">`;
 }
 function cover(id, frame) {
-  if (id === 'labchik') return '<div class="cover case-cover" data-product="labchik" aria-hidden="true"><img src="assets/labchik.svg" alt="" loading="lazy" decoding="async"><img class="cover-mascot" src="assets/labchik/hello.webp" loading="lazy" width="512" height="512" alt=""></div>';
+  if (id === 'labchik') return '<div class="cover case-cover" data-product="labchik" aria-hidden="true"><img src="assets/labchik.svg" alt="" loading="lazy" decoding="async"></div>';
   if (id === 'pilot') return '<div class="cover pilot" aria-hidden="true"><div class="brief-art"><i></i><i></i><i><b>Заявка на проект</b><span></span><span></span><span></span><strong>?</strong></i></div></div>';
   const item = productMedia[id], frames = frame == null ? item.cover || [0] : [frame];
   return `<div class="cover case-cover${frames.length>1?' duo':''}" data-product="${id}" aria-hidden="true">${frames.map(i=>frameImage(item.frames[i])).join('')}</div>`;
@@ -126,7 +126,7 @@ function caseViewer(id) {
   </figure>`;
   if (id === 'labchik') return `
     <figure class="viewer lab-tour" id="app-tour" data-product="labchik" tabindex="-1" aria-labelledby="tour-title">
-      <h2 id="tour-title">Лабчик в телефоне</h2>
+      <h2 id="tour-title">Мобильная панель</h2>
       <div class="tour-scenes" role="group" aria-label="Экраны приложения">
         ${frames.map((frame,i)=>`<button type="button" data-frame="${i}">${frame[1]}${svg('arrow')}</button>`).join('')}
       </div>

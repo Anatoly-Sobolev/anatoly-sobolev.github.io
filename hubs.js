@@ -170,7 +170,7 @@ function renderBudget(root) {
   const fmt = n => n.toLocaleString('ru-RU',{maximumFractionDigits:2});
   const saved = history.state?.budgetTrial;
   let workOnly = saved?.workOnly === true;
-  root.innerHTML = `<div class="trial-top"><h2>Как распределить бюджет?</h2>
+  root.innerHTML = `<div class="trial-top"><h2>Распределение бюджета</h2>
       <p>Другой пример из кейса — подготовка отчёта. Из 680 минут 155 уходят на работу, 525 — на ожидание. Выберите цель и задайте бюджет разработки.</p></div>
     <div class="trial-main"><div class="trial-controls">
       <div role="group" aria-label="Что сократить"><button type="button" data-mode="cycle">Весь цикл</button><button type="button" data-mode="work">Только работу</button></div>

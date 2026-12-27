@@ -1,84 +1,41 @@
-// These diagrams are local, interactive explanations. They never connect to the lab.
-// Local artwork from the laboratory's own Telegram sticker set.
-// Messages illustrate a situation. They are never sourced from a real conversation.
-const labStickers = [
-  ['hello', 'Приветствие', 'Привет! Я Лабчик. Сегодня у нас на проверке новая сборка.'],
-  ['task', 'Задача', 'Нужно проверить форму заявки на телефоне. Возьмёшь?'],
-  ['working', 'В работе', 'Записал, что ты взял задачу. Следующий шаг — собрать версию для проверки.'],
-  ['question', 'Уточнение', 'Вижу «готово». Это про сборку или про макет?'],
-  ['reminder', 'Напоминание', 'До встречи час. Получится показать форму заказчику?'],
-  ['review', 'Проверка', 'Сборка у Анатолия. Теперь ждём его решения.'],
-  ['accepted', 'Приёмка', 'Сборку приняли. Добавил результат в отчёт.'],
-  ['coins', 'Лабкоины', 'Лабкоины за эту задачу появились в твоей истории.'],
-  ['thanks', 'Благодарность', 'Спасибо, что заметил ошибку до встречи с заказчиком!'],
-  ['rest', 'Отдых', 'На сегодня всё. Хорошего вечера!'],
-];
-
-function stickerImage(key, style, eager = false) {
-  return `<img class="${style}" src="assets/labchik/${key}.webp" width="512" height="512"
-    alt="" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
-}
-
-function stickerSection(w) {
-  return `<section class="sticker-story" aria-labelledby="sticker-title">
-    <div><h2 id="sticker-title">${w.chapter}</h2><p>${w.body[0]}</p>
-      <div class="sticker-pack" role="group" aria-label="Примеры сообщений Лабчика">
-        ${labStickers.map(([key,title])=>`<button type="button" aria-label="${title}" aria-controls="sticker-reply">
-          ${stickerImage(key,'sticker-mini')}</button>`).join('')}
-      </div>
-      <p class="sticker-hint">${w.body[1]}</p>
+// The interactive examples run locally and use fictional data.
+function chatExample() {
+  return `<details class="lab-message">
+    <summary>Пример переписки в Telegram</summary>
+    <div class="lab-dialogue">
+      <p><strong>Разработчик</strong>Сборка готова. Форма заявки прошла проверку на телефоне.</p>
+      <p><strong>Лабчик</strong>Статус задачи — «На проверке». Уведомление отправлено руководителю.
+        <img src="assets/labchik/review.webp" alt="" width="44" height="44" loading="lazy"></p>
+      <small>Пример на вымышленных данных.</small>
     </div>
-    <figure class="sticker-stage" id="sticker-reply" aria-live="polite" aria-atomic="true"></figure>
-  </section>`;
-}
-
-function mountStickers(root) {
-  const keys = [...root.querySelectorAll('button')], reply = root.querySelector('.sticker-stage');
-  function choose(i) {
-    keys.forEach((key,n)=>key.setAttribute('aria-pressed',i===n));
-    const [image,title,text] = labStickers[i];
-    reply.innerHTML = `${stickerImage(image,'sticker-large')}
-      <figcaption><strong>Лабчик <span>· ${title}</span></strong>${text}</figcaption>`;
-  }
-  keys.forEach((key,i)=>{
-    key.onclick=()=>choose(i);
-    key.onkeydown=e=>{
-      const delta = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-5, ArrowDown:5}[e.key];
-      if (!delta) return;
-      e.preventDefault();
-      const next = (i+delta+keys.length)%keys.length;
-      keys[next].focus({preventScroll:true});
-      choose(next);
-    };
-  });
-  choose(3);
+  </details>`;
 }
 
 function illustratedStory(w) {
-  if (w.id === 'labchik') return stickerSection(w);
   if (w.id === 'aurora') return `<section class="war-blueprint" aria-labelledby="engine-title">
     <div class="engine-copy">
       <h2 id="engine-title">${w.chapter}</h2><p>${w.body[0]}</p>
-      <details><summary>Как мы работали с ИИ</summary><p>${w.body[1]}</p></details>
+      <details><summary>Роль ИИ в разработке</summary><p>${w.body[1]}</p></details>
     </div>
     ${caseViewer('warPlans')}
   </section>`;
   return `<section class="prose"><h2>${w.chapter || 'Гипотеза'}</h2><div>
     ${w.body.slice(0,2).map(paragraph => `<p>${paragraph}</p>`).join('')}
+    ${w.id === 'labchik' ? chatExample() : ''}
   </div></section>`;
 }
 
 const labModules = [
-  ['Hermes', 'Как работает агент',
-    'Hermes Agent выбирает инструмент под запрос. Нажмите на модуль, чтобы увидеть его задачу.'],
-  ['Telegram', 'Из сообщения в событие',
+  ['Hermes', 'Роль агента',
+    'Hermes Agent разбирает запрос и выбирает инструмент. Выберите модуль на схеме, чтобы увидеть его функции.'],
+  ['Telegram', 'Рабочие чаты',
     'Лабчик связывает сообщение с задачей и сохраняет ссылку на источник.'],
-  ['Реестр', 'Что записывает код в базу',
-    'В SQLite у задачи есть история. Повторный разбор сообщения не создаст вторую сдачу.'],
-  ['CRM', 'Кто ведёт компанию',
-    'Лабчик обновляет досье, сверяя версию. Договор и ответственный остаются прежними.'],
-  ['Сводка', 'Что попадает на телефон',
-    'В панели на React я вижу, кто ждёт решения и где подходит срок.'],
+  ['Реестр', 'История задачи',
+    'В SQLite хранится история изменений. Повторная обработка сообщения не создаёт вторую запись о сдаче.'],
+  ['CRM', 'Сведения о компании',
+    'Перед записью агент сверяет версию карточки. Обновление досье сохраняет условия договора и ответственного менеджера.'],
+  ['Сводка', 'Контроль сроков',
+    'Панель на React показывает ближайшие сроки и работы, которые ждут моего решения.'],
 ];
 
 function labDiagram() {
@@ -89,7 +46,6 @@ function labDiagram() {
         ${['212 116','788 116','212 404','788 404'].map(p =>
           `<path pathLength="100" d="M${p}L500 260"/>`).join('')}
       </svg>
-      <div class="lab-avatar" aria-hidden="true"></div>
       ${labModules.map(([name],i) =>
         `<button type="button" class="module-key" data-node="${i}" aria-pressed="false"><span>${name}</span></button>`).join('')}
     </div>
@@ -101,8 +57,6 @@ function mountLabDiagram(root) {
   const keys = root.querySelectorAll('button'), wires = root.querySelectorAll('path');
   function select(index) {
     const [,title,note] = labModules[index];
-    const pose = ['working','hello','review','task','reminder'][index];
-    root.querySelector('.lab-avatar').innerHTML = stickerImage(pose,'board-sticker',true);
     keys.forEach((key,i) => {
       key.setAttribute('aria-pressed',i===index);
     });
@@ -116,7 +70,7 @@ function mountLabDiagram(root) {
 function labScenarios(root) {
   root.classList.add('lab-scenarios');
   root.innerHTML = `<div class="lab-head">
-      <h2>Ход работы</h2>
+      <h2>Рабочие сценарии</h2>
       <div class="choices" role="group" aria-label="Сценарий Лабчика">
         ${['Задача','CRM','Отчёт'].map(name=>`<button type="button">${name}</button>`).join('')}
       </div>
@@ -125,22 +79,19 @@ function labScenarios(root) {
       <div class="lab-input"></div>
       <div class="lab-output" role="status" aria-atomic="true"></div>
     </div>
-    <div class="lab-foot"><p class="note">Здесь вымышленные данные. Пример работает в браузере.</p>
+    <div class="lab-foot"><p class="note">Интерактивная модель с вымышленными данными.</p>
       <button class="text-link lab-reset" type="button">Начать заново</button>
     </div>
-    <details class="under-hood"><summary>Как панель обменивается данными с базой</summary>
-      <p>Основной реестр хранится локально. На телефоне я открываю мини-приложение в Telegram. Оно получает через FastAPI снимок нужных записей. В него попадают короткие факты и ссылки на сообщения. Вся переписка для этого не нужна.</p>
-      <p>Если я принимаю работу, команда уходит обратно через связующий сервис. Локальный код проверяет права и состояние задачи, записывает действие в историю и возвращает подтверждение. При следующем обновлении в панели виден результат.</p>
+    <details class="under-hood"><summary>Обмен данными между приложением и реестром</summary>
+      <p>Основной реестр хранится локально. Мини-приложение в Telegram получает через FastAPI краткую сводку по задачам со ссылками на исходные сообщения.</p>
+      <p>При приёмке сервис проверяет мои права и текущий статус задачи. После записи в реестр он возвращает подтверждение. Панель показывает результат при следующем обновлении.</p>
     </details>`;
 
   const keys = root.querySelectorAll('.choices button');
   const input = root.querySelector('.lab-input'), output = root.querySelector('.lab-output');
   let current = 0;
-  function heading(title, pose) {
-    return `<div class="state-heading"><strong>${title}</strong>${stickerImage(pose,'state-sticker',true)}</div>`;
-  }
-  function paint(title, steps, active, note, pose) {
-    output.innerHTML = `${heading(title,pose)}
+  function paint(title, steps, active, note) {
+    output.innerHTML = `<strong>${title}</strong>
       <ol>${steps.map((step,i)=>`<li ${i===active?'aria-current="step"':''} class="${i<=active?'reached':''}">${step}</li>`).join('')}</ol>
       <p>${note}</p>`;
   }
@@ -150,32 +101,31 @@ function labScenarios(root) {
     return input.querySelectorAll('button');
   }
   function submission() {
-    const [submit, accept] = controls('Готова новая сборка', 'Что будет, если принять сборку до её сдачи?', ['Сдать работу','Принять работу']);
+    const [submit, accept] = controls('Проверка сборки', 'Сдайте работу от имени разработчика и подтвердите приёмку в роли руководителя.', ['Сдать работу','Принять работу']);
     const stages = ['В работе','На проверке','Принято'];
     let at = 0;
-    function draw(text, pose = ['working','review','accepted'][at]) {
-      paint(stages[at], stages, at, text, pose);
+    function draw(text) {
+      paint(stages[at], stages, at, text);
     }
     submit.onclick = () => {
       if (at === 2) return draw('Задача уже закрыта. Повторно сдавать её не нужно.');
       if (at === 1) return draw('Эта сдача уже есть в истории. Повтор того же сообщения не изменил задачу.');
       at = 1;
-      draw('Разработчик сдал сборку. Код проверил автора. Теперь решение за мной.');
+      draw('Разработчик сдал сборку. Сервис проверил автора сообщения и передал работу руководителю.');
     };
     accept.onclick = () => {
-      if (!at) return draw('Приёмка остановлена. Сначала разработчик должен сдать сборку.', 'question');
+      if (!at) return draw('Приёмка остановлена. Сначала разработчик должен сдать сборку.');
       if (at === 2) return draw('В отчёте по-прежнему один результат. Задача уже принята.');
       at = 2;
-      draw('Я подтвердил приёмку. Два события, один результат в отчёте.');
+      draw('Руководитель подтвердил приёмку. В отчёт добавлена одна работа.');
     };
-    draw('За сборку отвечает разработчик. Закрыть задачу после проверки могу я.');
+    draw('За сборку отвечает разработчик. До сдачи сборки приёмка недоступна.');
   }
   function dossier() {
-    const [edit, save, refresh] = controls('Двое открыли одно досье', 'Лабчик уточняет сведения о компании. Сохраните свою правку раньше него и попробуйте записать его ответ.', ['Изменить досье','Записать ответ','Сверить заново']);
+    const [edit, save, refresh] = controls('Обновление досье компании', 'Измените досье, пока агент готовит обновление. При сохранении система сверит обе версии.', ['Изменить досье','Записать ответ','Сверить заново']);
     let stored = 1, read = 1, saved = false;
     function draw(text, at = 0) {
-      const pose = stored !== read && at === 1 ? 'question' : ['task','review','accepted'][at];
-      paint('Версия в CRM · ' + stored, ['Чтение','Сверка','Запись'], at, text, pose);
+      paint('Версия в CRM · ' + stored, ['Чтение','Сверка','Запись'], at, text);
     }
     edit.onclick = () => {
       stored++;
@@ -193,7 +143,7 @@ function labScenarios(root) {
       saved = false;
       draw('Лабчик получил версию ' + read + '. После сверки с вашими правками обновлённый ответ можно записать.', 1);
     };
-    draw('Оба начали с версии 1. В досье есть сведения о компании и ссылки на источники.');
+    draw('Версия 1 доступна менеджеру и агенту. В досье хранятся сведения о компании и ссылки на источники.');
   }
   function summary() {
     const entries = [
@@ -201,7 +151,7 @@ function labScenarios(root) {
       ['Сборка приложения','Тестировщик',1],
       ['Макет главной','Дизайнер',2],
     ];
-    input.innerHTML = `<h3>Сколько работ принято?</h3>
+    input.innerHTML = `<h3>Принятые работы</h3>
       <p>Выберите, чей вклад учесть за последние 14 дней.</p>
       <fieldset><legend>Участники и их задачи</legend>
         ${entries.map(([task,role])=>`<label><input type="checkbox" checked><span>${role}<small>${task}</small></span></label>`).join('')}
@@ -211,10 +161,10 @@ function labScenarios(root) {
       const selected = entries.filter((_,i)=>boxes[i].checked);
       const n = new Set(selected.map(item=>item[2])).size;
       const result = n+' '+['результатов','результат','результата'][n];
-      output.innerHTML = `${heading(result, n ? 'thanks' : 'rest')}
+      output.innerHTML = `<strong>${result}</strong>
         <div class="lab-tally">${[['Участников',selected.length],['Принято работ',n]].map(([label,num])=>
           `<div><span>${label}</span><b>${num}</b><i style="--units:${num}"></i></div>`).join('')}</div>
-        <p>${selected.length>n?'Над сборкой работали двое. Я вижу вклад каждого, но в отчёте сборка учитывается один раз.':'Отчёт считает уникальные задачи. Выберите разработчика и тестировщика вместе, чтобы проверить подсчёт.'}</p>`;
+        <p>${selected.length>n?'Сборка засчитана один раз. В отчёте отражён вклад разработчика и тестировщика.':'Отчёт учитывает каждую принятую задачу один раз независимо от числа исполнителей.'}</p>`;
     }
     boxes.forEach(box=>box.onchange=count);
     count();
@@ -236,7 +186,7 @@ function optimizationChapter(url) {
       <div class="clock-title"><h2>Секунда под нагрузкой</h2>
         <button type="button" class="run-clock">Показать в движении</button>
       </div>
-      <p class="clock-intro">Я разделил расчёт матча и отрисовку. Прибавьте нагрузку и посмотрите, что обновляется реже.</p>
+      <p class="clock-intro">Измените нагрузку, чтобы сравнить частоту обработки ввода, расчёта матча и отрисовки карты.</p>
       <div class="clock-controls">
         <label for="load-step">Нагрузка <strong id="load-text"></strong></label>
         <input id="load-step" type="range" min="0" max="4" step="1" value="1" aria-describedby="load-explanation">
@@ -252,7 +202,7 @@ function optimizationChapter(url) {
       </div>
       <p id="load-explanation" aria-live="polite"></p>
       <p class="note">Модель при 60 кадрах в секунду. 20 тактов при перегрузке взяты для примера.</p>
-      <details class="render-notes"><summary>Зачем я отделил отрисовку</summary>
+      <details class="render-notes"><summary>Устройство отрисовки</summary>
         <p>Юнит хранится в данных матча. Модуль WorldView рисует видимых юнитов за один проход. На слабом устройстве поле, туман войны и миникарту можно обновлять реже, а камеру и касания — в каждом кадре.</p>
       </details>
     </section>

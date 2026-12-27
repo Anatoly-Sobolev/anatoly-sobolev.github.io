@@ -171,13 +171,6 @@ const exampleActions = {
   'hack-afisha':'Сверить время', hologramma:'Проследить путь истории', english:'Разобрать фразу',
   pilot:'Проверить гипотезу',
 };
-const shortLabel = {
-  optimization: 'Практикум',
-  khlop: 'Мобильная игра',
-  english: 'Образовательный проект',
-  hologramma: 'Мобильное приложение',
-  'hack-afisha': 'Веб-сервис',
-};
 const noMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let chapter = '';
 const reader = $('#reader');
@@ -276,14 +269,14 @@ function showChapter(w) {
       <div class="opener${viewer || lab ? ' case-opening' : ''}"><div class="wrap">
         <div class="headline">
           <h1 tabindex="-1">${w.title || w.name}</h1>
-          <div class="case-context"><span class="mobile-case-name">${lab ? '' : w.name+(war ? '' : ' · ')}</span>${w.status || shortLabel[w.id]}</div>
+          <div class="case-context">${w.status}</div>
           <p>${w.lead || w.intro}</p>
           <div class="case-links">
             <button type="button" class="read-on">${exampleActions[w.id] || 'О проекте'} ${svg('down')}</button>
-            ${lab ? `<button type="button" class="text-link tour-link">Экраны Лабчика ${svg('down')}</button>` : ''}
+            ${lab ? `<button type="button" class="text-link tour-link">Интерфейс ${svg('down')}</button>` : ''}
             ${war ? external(w.links[0]) : ''}
           </div>
-          ${w.projectEvent ? `<a href="${reportRoute(w.projectEvent,'team')}" class="case-team text-link">Как я вёл команду ${svg('arrow')}</a>` : ''}
+          ${w.projectEvent ? `<a href="${reportRoute(w.projectEvent,'team')}" class="case-team text-link">Работа команды ${svg('arrow')}</a>` : ''}
         </div>
         ${illustration}
       </div></div>
@@ -304,10 +297,7 @@ function showChapter(w) {
     <div class="wrap onward">${nextProject(w)}</div>`;
   showReferences(story.querySelector('.result'), w.id);
   experiments[w.id]($('#try'));
-  if (lab) {
-    mountLabDiagram($('#story .lab-diagram'));
-    mountStickers($('#story .sticker-story'));
-  }
+  if (lab) mountLabDiagram($('#story .lab-diagram'));
   if (war) {
     mountViewer('warPlans', $('#story .blueprint-view'));
     mountClockDemo($('#match-clocks'));
@@ -606,7 +596,7 @@ function compareProcesses(root) {
   root.classList.add('process');
   const fmt = (n) => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
   root.innerHTML =
-    '<div class="lab-head"><h2>Где теряется время?</h2><div class="choices" role="group" aria-label="Учебный процесс">' +
+    '<div class="lab-head"><h2>Время обработки заявки</h2><div class="choices" role="group" aria-label="Учебный процесс">' +
     sample.map((s, i) => '<button data-idx="' + i + '">' + s.name + '</button>').join('') +
     '</div></div><div class="analysis"><div class="plot"></div><div class="measures"></div></div><p class="note">Расчёт на один цикл по учебным данным команды. Для очередей предполагаем сокращение ожидания на 20%. Согласование остаётся за человеком. ' +
     external([
@@ -753,7 +743,7 @@ function deliveryPlan(root) {
 // Base mine tier zero, unit yield multiplier. The job changes the resource, not the mine.
 function campReturns(root) {
   root.classList.add('camp');
-  root.innerHTML = `<h2>Что накопится на базе?</h2>
+  root.innerHTML = `<h2>Ресурсы лагеря</h2>
     <p>Задайте поручение для лагеря. При возвращении героя шахта даёт две единицы руды. Рабочие приносят ещё до трёх единиц выбранного ресурса.</p>
     <div class="camp-work"><div>
       <div class="choices" role="group" aria-label="Задание рабочих">${['Руда','Дерево','Провизия','Отдых'].map(label=>`<button>${label}</button>`).join('')}</div>
@@ -791,7 +781,7 @@ function proposal(root) {
       'Задача — бронирование с телефона. Данные о занятости — на бумаге. Неясно, кто будет обновлять расписание и что считать успешной бронью.',
       'Проверить вопросы',
     ],
-    ['Проверка куратора', 'Какие вопросы стоит задать заказчику?', 'Собрать вопросы'],
+    ['Проверка куратора', 'Куратор проверяет список вопросов для встречи с заказчиком.', 'Собрать вопросы'],
   ];
   root.innerHTML =
     '<h2>Заявка на бронирование</h2><p class="note">Вымышленный пример. Черновик подготовлен заранее, данные никуда не отправляются.</p><div class="steps" role="group" aria-label="Этап заявки"></div><div class="paper"></div>';
@@ -1032,18 +1022,18 @@ function lineCheck(root) {
   root.classList.add('app-shots');
   const filled = [3,11,19,24,25,26,27,28,29,30,31,35,43,51,59];
   const frames = [
-    ['Две линии почти готовы','В строке и столбце осталась одна общая пустая клетка. Что случится, если её заполнить?'],
-    ['Один ход, две линии','Я сначала нахожу все заполненные линии. Если сейчас стереть строку, при проверке столбца в нём обнаружится пустая клетка.'],
-    ['15 клеток','В строке восемь клеток, в столбце тоже восемь. Общая клетка всего одна, поэтому я убираю 15 клеток за один проход.'],
+    ['Пересечение линий','Одна пустая клетка на пересечении разделяет две почти заполненные линии.'],
+    ['Один ход, две линии','Алгоритм одновременно отмечает заполненные строку и столбец.'],
+    ['15 клеток','Из двух линий по восемь клеток одна клетка общая. За ход освобождается 15 клеток.'],
   ];
-  exhibitSwitch(root, 'Что исчезнет с поля?', ['До хода','Проверка','Итог'], i => {
+  exhibitSwitch(root, 'Очистка поля', ['До хода','Проверка','Итог'], i => {
     const cells = Array.from({length:64},(_,n)=>{
       const state = !filled.includes(n) ? '' : i===2 ? 'cleared' :
         i===1 ? 'matched' : n===27 ? 'vacant' : 'taken';
       return `<i class="${state}"></i>`;
     }).join('');
     return `<div><strong>${frames[i][0]}</strong><p>${frames[i][1]}</p>
-      <p class="note">Схема проверки поля 8 × 8. Снимки игры — в начале статьи.</p></div>
+      <p class="note">Пример проверки поля 8 × 8.</p></div>
       <div class="matrix-check" aria-hidden="true">${cells}</div>`;
   });
 }
@@ -1064,7 +1054,7 @@ function eventTime(root) {
         'В обоих городах дата совпадает.':'Участнику из Омска нужно сохранить в календаре уже следующий день.'}</p>
       <p class="note">Пример срока регистрации. Передвиньте ползунок и найдите границу суток.</p></div>`;
   }
-  exhibitSwitch(root, 'Когда подать заявку?', ['Омск','Москва'], times);
+  exhibitSwitch(root, 'Срок регистрации', ['Омск','Москва'], times);
   root.insertAdjacentHTML('beforeend', `<div class="deadline-scale">
     <label for="deadline-hour">Время по Москве <b>23:30</b></label>
     <input id="deadline-hour" type="range" min="0" max="47" step="1" value="47">
@@ -1089,7 +1079,7 @@ function attribution(root) {
     ['На проверке','Автор отправил текст на модерацию. В общей ленте история появится после одобрения.', ['Текст','Проверка']],
     ['Анонимная история','Читателю видна история без имени аккаунта. Если в самом рассказе остались личные детали, их по-прежнему можно прочитать.', ['Текст','Отклики']],
   ];
-  exhibitSwitch(root, 'Кто видит историю', ['Личная','На проверке','Публичная'], (i) =>
+  exhibitSwitch(root, 'Видимость записи', ['Личная','На проверке','Публичная'], (i) =>
     `<blockquote><p>«Перед первой защитой я переписал начало выступления пять раз. А на сцене просто показал работающий прототип».</p>
        <span>${states[i][0]}</span></blockquote>
     <div><p>${states[i][1]}</p><ul class="story-fields">${states[i][2].map(label=>`<li>${label}</li>`).join('')}</ul>
@@ -1099,11 +1089,11 @@ function attribution(root) {
 function gerund(root) {
   root.classList.add('grammar');
   const words = [
-    ['music','Я люблю музыку. На вопрос «что я люблю?» отвечает существительное music. А что получится, если поставить на его место действие?'],
-    ['playing','Я люблю играть. В ту же позицию после enjoy я ставлю действие. Беру play, добавляю -ing и получаю playing.'],
-    ['writing','Я люблю писать. У write перед -ing исчезает конечная e. Роль слова в предложении остаётся той же.'],
+    ['music','«Я люблю музыку». После глагола enjoy стоит существительное music.'],
+    ['playing','«Я люблю играть». Для обозначения действия после enjoy используется герундий. К play добавляется окончание -ing.'],
+    ['writing','«Я люблю писать». В глаголе write перед окончанием -ing опускается конечная e.'],
   ];
-  exhibitSwitch(root, 'Что именно я люблю?', ['Музыку','Играть','Писать'], i =>
+  exhibitSwitch(root, 'Герундий после enjoy', ['Музыку','Играть','Писать'], i =>
     `<div lang="en">I enjoy <em>${words[i][0]}</em>.</div><p>${words[i][1]}</p>`);
 }
 
