@@ -4,8 +4,9 @@ const home = $('#home'),
   catalogue = $('#works');
 const homeTitle = document.title;
 const findWork = (id) => (id === pilot.id ? pilot : works.find((w) => w.id === id));
-const featured = ['aurora', 'hack-in-home', 'karfogen'];
-const order = [...featured.map(findWork), ...works.filter((w) => !featured.includes(w.id))];
+// One editorial order for the home page, filtered catalogue and next links.
+const order = works;
+const featured = order.slice(0, 3).map(w => w.id);
 const arrow = '<span class="round">' + svg('arrow') + '</span>';
 const caseLink = (w, style, inner) =>
   '<a class="' + style + '" data-case="' + w.id + '" href="#project/' + w.id + '">' + inner + '</a>';
@@ -151,19 +152,21 @@ function nextProject(w) {
 }
 
 const experiments = {
+  labchik: labScenarios,
   'hack-in-home': compareProcesses,
   aurora: architecture,
   karfogen: agentTrace,
   optimization: deliveryPlan,
   honour: campReturns,
   pilot: proposal,
-  khlop: screenshots,
+  khlop: lineCheck,
   english: gerund,
   hologramma: attribution,
   'hack-afisha': eventTime,
 };
 const exampleActions = {
-  'hack-in-home': 'Сравнить сценарии', aurora: 'Проверить управление', karfogen: 'Рассмотреть деталь',
+  labchik: 'Три сценария',
+  'hack-in-home': 'Сравнить сценарии', aurora: 'Изменить нагрузку', karfogen: 'Рассмотреть деталь',
   optimization: 'Обменять маршруты', honour: 'Рассчитать добычу', khlop: 'Разобрать ход',
   'hack-afisha':'Сверить время', hologramma:'Проследить путь истории', english:'Разобрать фразу',
   pilot:'Проверить гипотезу',
@@ -251,73 +254,60 @@ function openReader(id) {
 function showChapter(w) {
   openReader(w.id);
   renderReader(w.name);
-  const viewer = w.id !== 'pilot';
-  const evidence = w.links.map(external).join('');
+  const viewer = Boolean(productMedia[w.id]);
+  const lab = w.id === 'labchik', war = w.id === 'aurora', plan = w.id === 'pilot';
+  const illustration = lab ? labDiagram() : viewer ? caseViewer(w.id) : cover(w.id);
+  const links = war ? w.links.slice(1) : w.links;
+  const evidence = links.map(external).join('');
+  const facts = plan ? ['Стадия','Контекст','Процесс'] :
+    [lab || war ? 'Лаборатория' : 'Период','Моя роль','Технологии'];
   document.title = w.name + ' — Анатолий Соболев';
-  story.innerHTML =
-    '<article><div class="opener' +
-    (viewer ? ' case-opening' : '') +
-    '"><div class="wrap">' +
-    '<div class="headline"><div class="kicker">' +
-    (w.title ? '<span class="mobile-case-name">' + w.name + '</span>' : '') +
-    (w.status || shortLabel[w.id]) +
-    '</div><h1 tabindex="-1">' +
-    (w.title || w.name) +
-    '</h1><p>' +
-    (w.lead || w.intro) +
-    '</p><button class="read-on">' +
-    (exampleActions[w.id] || 'О проекте') +
-    ' ' +
-    svg('down') +
-    '</button>' +
-    (w.projectEvent ? `<a href="${reportRoute(w.projectEvent,'team')}" class="case-team text-link">Как я вёл команду ${svg('arrow')}</a>` : '') +
-    '</div>' +
-    (viewer ? caseViewer(w.id) : cover(w.id)) +
-    '</div></div>' +
-    '<div class="wrap">' +
-    '<dl class="facts"><div><dt>' +
-    (w.id === 'pilot' ? 'Стадия' : w.id === 'aurora' ? 'Лаборатория' : 'Период') +
-    '</dt><dd>' +
-    w.time +
-    '</dd></div><div><dt>' +
-    (w.id === 'pilot' ? 'Контекст' : 'Моя роль') +
-    '</dt><dd>' +
-    w.role +
-    '</dd></div><div><dt>' +
-    (w.id === 'pilot' ? 'Процесс' : 'Технологии') +
-    '</dt><dd>' +
-    w.tools +
-    '</dd></div></dl>' +
-    '<section class="prose"><h2>' +
-    (w.id === 'pilot' ? 'Гипотеза' : w.body.length > 2 ? 'Задача и моя роль' : 'Задача') +
-    '</h2><div>' +
-    w.body
-      .slice(0, w.body.length > 2 ? 2 : 1)
-      .map((s) => '<p>' + s + '</p>')
-      .join('') +
-    '</div></section>' +
-    (experiments[w.id] ? '<section class="experiment" id="try" tabindex="-1"></section>' : '') +
-    '<section class="prose result"><h2>' +
-    w.body[2] +
-    '</h2><div><p>' +
-    w.body.at(-1) +
-    '</p>' +
-    (evidence
-      ? '<div class="sources">' + evidence + '</div>'
-      : '<button class="text-link propose">Обсудить пилот ' + svg('out') + '</button>') +
-    '</div></section>' + fieldNotes(w) + '</div></article>' +
-    '<div class="wrap onward">' +
-    nextProject(w) + '</div>';
+  story.innerHTML = `
+    <article class="project-story" data-work="${w.id}">
+      <div class="opener${viewer || lab ? ' case-opening' : ''}"><div class="wrap">
+        <div class="headline">
+          <h1 tabindex="-1">${w.title || w.name}</h1>
+          <div class="case-context"><span class="mobile-case-name">${lab ? '' : w.name+' · '}</span>${w.status || shortLabel[w.id]}</div>
+          <p>${w.lead || w.intro}</p>
+          <div class="case-links">
+            <button type="button" class="read-on">${exampleActions[w.id] || 'О проекте'} ${svg('down')}</button>
+            ${lab ? `<button type="button" class="text-link tour-link">Экраны Лабчика ${svg('down')}</button>` : ''}
+            ${war ? external(w.links[0]) : ''}
+          </div>
+          ${w.projectEvent ? `<a href="${reportRoute(w.projectEvent,'team')}" class="case-team text-link">Как я вёл команду ${svg('arrow')}</a>` : ''}
+        </div>
+        ${illustration}
+      </div></div>
+      <div class="wrap">
+        <dl class="facts">${[w.time,w.role,w.tools].map((value,i) =>
+          `<div><dt>${facts[i]}</dt><dd>${value}</dd></div>`).join('')}</dl>
+        <section class="prose"><h2>${w.chapter || 'Гипотеза'}</h2><div>
+          ${w.body.slice(0,2).map(paragraph => `<p>${paragraph}</p>`).join('')}
+        </div></section>
+        <section class="experiment" id="try" tabindex="-1"></section>
+        ${lab ? caseViewer(w.id) : ''}
+        ${war ? optimizationChapter(w.links[0][0]) : ''}
+        <section class="prose result"><h2>${w.body[2]}</h2><div>
+          <p>${w.body.at(-1)}</p>
+          ${evidence ? `<div class="sources">${evidence}</div>` :
+            `<button class="text-link propose">Обсудить пилот ${svg('out')}</button>`}
+        </div></section>${fieldNotes(w)}
+      </div>
+    </article>
+    <div class="wrap onward">${nextProject(w)}</div>`;
   showReferences(story.querySelector('.result'), w.id);
-  if (experiments[w.id]) experiments[w.id]($('#try'));
+  experiments[w.id]($('#try'));
+  if (lab) mountLabDiagram($('#story .lab-diagram'));
+  if (war) mountClockDemo($('#match-clocks'));
   if (viewer) mountViewer(w.id);
   if ($('.propose')) $('.propose').onclick = () => $('#discuss').click();
   if ($('[data-return]')) $('[data-return]').onclick = leave;
-  $('.read-on').onclick = () => {
-    const destination = $('#try') || $('.facts');
+  function jumpToExample(destination) {
     destination.scrollIntoView({ block: 'start', behavior: noMotion.matches ? 'instant' : 'smooth' });
     destination.focus({ preventScroll: true });
-  };
+  }
+  $('.read-on').onclick = () => jumpToExample(war ? $('#match-clocks') : $('#try'));
+  if (lab) $('.tour-link').onclick = () => jumpToExample($('#app-tour'));
   startOfPage();
 }
 // Native anchors move within the main page. The two deeper views retain their
@@ -666,7 +656,7 @@ function compareProcesses(root) {
 function architecture(root) {
   root.classList.add('architecture');
   root.innerHTML =
-    '<div class="lab-head"><h2>Одна команда, два способа ввода</h2><div class="choices" role="group" aria-label="Устройство"><button>Компьютер</button><button>Телефон</button></div></div><div class="pathway" aria-live="polite"></div><p class="note">Упрощённая схема архитектуры. Переключите устройство и проследите, где перестаёт иметь значение, чем игрок отдал команду.</p>';
+    '<div class="lab-head"><h2>Как приказ попадает на экран</h2><div class="choices" role="group" aria-label="Устройство"><button>Компьютер</button><button>Телефон</button></div></div><div class="pathway" aria-live="polite"></div><p class="note">При запуске модуль Match соединяет ввод, ядро и отображение. Для сравнения я добавил мышь. На входе в ядро приказ одинаковый при любом способе ввода.</p>';
   function draw(touch) {
     root.querySelectorAll('.choices button').forEach((b, i) => b.setAttribute('aria-pressed', i === touch));
     root.classList.toggle('touch', !!touch);
@@ -676,18 +666,12 @@ function architecture(root) {
       node(
         'Ввод',
         touch ? 'Касание' : 'Щелчок мыши',
-        touch ? 'Игрок указывает пальцем точку на экране.' : 'Игрок указывает курсором точку на карте.',
+        touch ? 'Учитываем положение и масштаб карты под пальцем.' : 'Переводим положение курсора в координаты карты.',
       ) +
       svg('arrow') +
-      node(
-        'Обработка',
-        'Координаты',
-        touch
-          ? 'Учитываем положение и масштаб карты под пальцем.'
-          : 'Переводим положение курсора в координаты карты.',
-      ) +
+      node('Ядро · Runtime', 'Приказ', 'В очередь попадает команда идти к цели. На следующем такте ядро ищет путь и обновляет состояние отряда.') +
       svg('arrow') +
-      node('Логика игры', 'Перемещение', 'Модель получает цель и проверяет, можно ли до неё добраться.');
+      node('Отображение', 'WorldView', 'Модуль получает изменения из ядра. Он рисует новое положение отряда, когда пора обновить поле.');
   }
   root.querySelectorAll('.choices button').forEach((b, i) => (b.onclick = () => draw(i)));
   coordinates(root);
@@ -991,69 +975,96 @@ function exhibitSwitch(root, heading, labels, render) {
   function set(i) {
     keys.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
     body.innerHTML = render(i);
+
   }
   keys.forEach((b, i) => (b.onclick = () => set(i)));
   set(0);
 }
-function screenshots(root) {
+// Show why row and column detection must see the same board snapshot.
+function lineCheck(root) {
   root.classList.add('app-shots');
-  const scenes = productMedia.khlop.frames.slice(1);
-  exhibitSwitch(root, 'Что меняется после хода', ['Выбор', 'Линия', 'Всё поле'], (i) => {
-    const [,title,note] = scenes[i];
-    return `<div><strong>${title}</strong><p>${note}</p><p class="note">Снимки из разных партий «Хлоп-квадрата!»</p></div>${frameImage(scenes[i],true)}`;
+  const filled = [3,11,19,24,25,26,27,28,29,30,31,35,43,51,59];
+  const frames = [
+    ['Две линии почти готовы','В строке и столбце осталась одна общая пустая клетка. Что случится, если её заполнить?'],
+    ['Один ход, две линии','Я сначала нахожу все заполненные линии. Если сейчас стереть строку, при проверке столбца в нём обнаружится пустая клетка.'],
+    ['15 клеток','В строке восемь клеток, в столбце тоже восемь. Общая клетка всего одна, поэтому я убираю 15 клеток за один проход.'],
+  ];
+  exhibitSwitch(root, 'Что исчезнет с поля?', ['До хода','Проверка','Итог'], i => {
+    const cells = Array.from({length:64},(_,n)=>{
+      const state = !filled.includes(n) ? '' : i===2 ? 'cleared' :
+        i===1 ? 'matched' : n===27 ? 'vacant' : 'taken';
+      return `<i class="${state}"></i>`;
+    }).join('');
+    return `<div><strong>${frames[i][0]}</strong><p>${frames[i][1]}</p>
+      <p class="note">Схема проверки поля 8 × 8. Снимки игры — в начале статьи.</p></div>
+      <div class="matrix-check" aria-hidden="true">${cells}</div>`;
   });
 }
+
 function eventTime(root) {
   root.classList.add('deadline');
-  const date = new Date('2026-12-27T20:30:00Z');
-  exhibitSwitch(root, 'Когда подать заявку?', ['Омск', 'Москва'], (i) => {
-    const fmt = (style) =>
-      new Intl.DateTimeFormat('ru-RU', { timeZone: i ? 'Europe/Moscow' : 'Asia/Omsk', ...style }).format(
-        date,
-      );
-    return (
-      '<div><strong>' +
-      fmt({ hour: '2-digit', minute: '2-digit' }) +
-      '</strong><span>' +
-      fmt({ day: 'numeric', month: 'long' }) +
-      '</span></div><div><p>Регистрация заканчивается в воскресенье вечером по Москве. В Омске уже понедельник. При сохранении в календарь важно учесть и день, и часовой пояс.</p><p class="note">Условный срок регистрации для примера.</p></div>'
-    );
-  });
+  const stamp = new Date('2026-12-27T20:30:00Z');
+  function clock(i) {
+    const fmt = style => new Intl.DateTimeFormat('ru-RU', {
+      timeZone: i ? 'Europe/Moscow' : 'Asia/Omsk', ...style,
+    }).format(stamp);
+    return [fmt({hour:'2-digit',minute:'2-digit'}),fmt({day:'numeric',month:'long'})];
+  }
+  function times(i) {
+    const [hour,day] = clock(i), [other,otherDay] = clock(1-i);
+    return `<div><strong>${hour}</strong><span>${day}</span></div>
+      <div><p>${i?'В Омске':'В Москве'} в этот момент ${other}, ${otherDay}. ${otherDay===day?
+        'В обоих городах дата совпадает.':'Участнику из Омска нужно сохранить в календаре уже следующий день.'}</p>
+      <p class="note">Пример срока регистрации. Передвиньте ползунок и найдите границу суток.</p></div>`;
+  }
+  exhibitSwitch(root, 'Когда подать заявку?', ['Омск','Москва'], times);
+  root.insertAdjacentHTML('beforeend', `<div class="deadline-scale">
+    <label for="deadline-hour">Время по Москве <b>23:30</b></label>
+    <input id="deadline-hour" type="range" min="0" max="47" step="1" value="47">
+  </div>`);
+  const slider = root.querySelector('input');
+  slider.oninput = () => {
+    // Midnight in Moscow falls on the previous UTC date.
+    stamp.setTime(Date.UTC(2026,11,26,21,30*slider.valueAsNumber));
+    const local = clock(1)[0];
+    slider.setAttribute('aria-valuetext',local);
+    root.querySelector('.deadline-scale b').textContent=local;
+    const i = root.querySelector('.choices button:first-child').getAttribute('aria-pressed')==='true'?0:1;
+    root.querySelector('.exhibit-body').innerHTML=times(i);
+  };
+  slider.setAttribute('aria-valuetext',clock(1)[0]);
 }
+
 function attribution(root) {
   root.classList.add('byline');
   const states = [
-    ['Личный архив','История доступна автору и уполномоченному владельцу проекта. В ленте её нет.'],
-    ['На проверке','Автор отправил текст на публикацию. Владелец проверяет его до появления в открытой ленте.'],
-    ['Анонимная история','После одобрения читатели видят текст без имени аккаунта. Личные детали в самом тексте автору стоит проверить заранее.'],
+    ['Личный архив','Черновик доступен автору и уполномоченному владельцу проекта. В ленте его нет.', ['Текст','Имя автора','Правка']],
+    ['На проверке','Автор отправил текст на модерацию. В общей ленте история появится после одобрения.', ['Текст','Проверка']],
+    ['Анонимная история','Читателю видна история без имени аккаунта. Если в самом рассказе остались личные детали, их по-прежнему можно прочитать.', ['Текст','Отклики']],
   ];
   exhibitSwitch(root, 'Кто видит историю', ['Личная','На проверке','Публичная'], (i) =>
-    `<blockquote><p>«Перед первой защитой я переписал начало выступления пять раз. А на сцене просто показал работающий прототип».</p><span>${states[i][0]}</span></blockquote>
-    <div><p>${states[i][1]}</p><p class="note">Пример на вымышленном тексте. Данные никуда не отправляются.</p></div>`);
-}
-function gerund(root) {
-  root.classList.add('grammar');
-  exhibitSwitch(
-    root,
-    'Что именно я люблю?',
-    ['Музыку', 'Играть'],
-    (i) =>
-      '<div lang="en">I enjoy <em>' +
-      (i ? 'playing the piano' : 'music') +
-      '</em>.</div><p>' +
-      (i
-        ? 'Я люблю играть на пианино. Место дополнения теперь занимает действие. Для него после enjoy нужна форма на -ing.'
-        : 'Я люблю музыку. На вопрос «что я люблю?» отвечает существительное music. Попробуйте поставить на его место действие.') +
-      '</p>',
-  );
+    `<blockquote><p>«Перед первой защитой я переписал начало выступления пять раз. А на сцене просто показал работающий прототип».</p>
+       <span>${states[i][0]}</span></blockquote>
+    <div><p>${states[i][1]}</p><ul class="story-fields">${states[i][2].map(label=>`<li>${label}</li>`).join('')}</ul>
+    <p class="note">Пример на вымышленном тексте. Данные никуда не отправляются.</p></div>`);
 }
 
-// Abstract, interactive input diagram. No game assets or gameplay.
+function gerund(root) {
+  root.classList.add('grammar');
+  const words = [
+    ['music','Я люблю музыку. На вопрос «что я люблю?» отвечает существительное music. А что получится, если поставить на его место действие?'],
+    ['playing','Я люблю играть. В ту же позицию после enjoy я ставлю действие. Беру play, добавляю -ing и получаю playing.'],
+    ['writing','Я люблю писать. У write перед -ing исчезает конечная e. Роль слова в предложении остаётся той же.'],
+  ];
+  exhibitSwitch(root, 'Что именно я люблю?', ['Музыку','Играть','Писать'], i =>
+    `<div lang="en">I enjoy <em>${words[i][0]}</em>.</div><p>${words[i][1]}</p>`);
+}
+
 function coordinates(root) {
   const board = document.createElement('div');
   board.className = 'coordinates';
   board.innerHTML =
-    '<button class="plane" aria-label="Указать точку. Используйте стрелки для перемещения"><i></i></button><div><output></output><p>Укажите точку на сетке. В логику игры попадают только координаты цели.</p></div>';
+    '<button class="plane" aria-label="Указать точку. Используйте стрелки для перемещения"><i></i></button><div><output></output><p>Укажите точку на сетке или переместите её стрелками. Эти координаты получит игровое ядро.</p></div>';
   root.querySelector('.pathway').before(board);
   let x = 65,
     y = 39;

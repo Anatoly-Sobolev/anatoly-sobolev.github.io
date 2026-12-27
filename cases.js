@@ -1,5 +1,15 @@
 // Files are local. Images in the event archive are reused without a second copy.
 const productMedia = {
+  labchik: {
+    credit: 'Интерфейс «Проектима» с вымышленными данными',
+    frames: [
+      ['lab-worker.png', 'Задача', 'Разработчик видит ближайшую задачу и следующий шаг. Отсюда можно сдать сборку на проверку или попросить о помощи.'],
+      ['lab-review.png', 'Приёмка', 'Та же сборка появляется у меня в сводке. Я могу открыть результат и решить, принять его или вернуть на доработку.'],
+      ['lab-report.png', 'Отчёт', 'В двух задачах участвовали трое. За сборку отвечали разработчик и тестировщик, за макет — дизайнер. В итоге у нас две принятые работы.'],
+      ['lab-sales.png', 'CRM', 'В продажах я смотрю, кому пора позвонить, за какими компаниями ещё не закреплён менеджер и где нужно сверить договор.'],
+      ['lab-agent.png', 'Журнал', 'Здесь я проверяю, ушло ли сообщение от Лабчика. Если подтвердить доставку не получилось, агент не отправит копию автоматически.'],
+    ],
+  },
   'hack-in-home': {
     credit: 'Прототип FiveDegrees',
     clipTitle: 'Почему изменился приоритет',
@@ -81,17 +91,34 @@ const productMedia = {
   },
 };
 
-const frameFile = key => key.endsWith('.png') ? 'assets/events/'+key : 'assets/cases/'+key+'.webp';
+function frameFile(key) {
+  if (key.startsWith('lab-')) return 'assets/cases/'+key;
+  return key.endsWith('.png') ? 'assets/events/'+key : 'assets/cases/'+key+'.webp';
+}
 function frameImage(frame, eager=false) {
   return `<img src="${frameFile(frame[0])}" alt="${frame[1]}" decoding="async" loading="${eager?'eager':'lazy'}">`;
 }
 function cover(id, frame) {
+  if (id === 'labchik') return '<div class="cover case-cover" data-product="labchik" aria-hidden="true"><img src="assets/labchik.svg" alt="" loading="lazy" decoding="async"></div>';
   if (id === 'pilot') return '<div class="cover pilot" aria-hidden="true"><div class="brief-art"><i></i><i></i><i><b>Заявка на проект</b><span></span><span></span><span></span><strong>?</strong></i></div></div>';
   const item = productMedia[id], frames = frame == null ? item.cover || [0] : [frame];
   return `<div class="cover case-cover${frames.length>1?' duo':''}" data-product="${id}" aria-hidden="true">${frames.map(i=>frameImage(item.frames[i])).join('')}</div>`;
 }
 function caseViewer(id) {
   const {frames,credit} = productMedia[id];
+  if (id === 'labchik') return `
+    <figure class="viewer lab-tour" id="app-tour" data-product="labchik" tabindex="-1" aria-labelledby="tour-title">
+      <h2 id="tour-title">Лабчик в телефоне</h2>
+      <div class="tour-scenes" role="group" aria-label="Экраны приложения">
+        ${frames.map((frame,i)=>`<button type="button" data-frame="${i}">${frame[1]}${svg('arrow')}</button>`).join('')}
+      </div>
+      <div class="tour-stage"><div class="projection"></div></div>
+      <figcaption aria-live="polite" aria-atomic="true"></figcaption>
+      <div class="viewer-bar">
+        <button type="button" class="round" data-skip="-1" aria-label="Предыдущий экран">${svg('back')}</button>
+        <button type="button" class="round" data-skip="1" aria-label="Следующий экран">${svg('arrow')}</button>
+      </div>
+    </figure>`;
   return `<figure class="viewer" data-product="${id}" aria-label="Обзор проекта. ${credit}">
     <div class="projection"></div>
     <div class="viewer-bar">
@@ -189,8 +216,11 @@ function mountViewer(id) {
   root.onkeydown=e=>keys(e,false);
 
   let origin;
-  stage.ontouchstart=e=>{origin=e.touches.length===1 ? e.touches[0] : null};
-  stage.ontouchend=e=>{
+  stage.addEventListener('touchstart', e=>{
+    origin=e.touches.length===1 ? e.touches[0] : null;
+  },{passive:true});
+  stage.addEventListener('touchcancel', ()=>{origin=null});
+  stage.addEventListener('touchend', e=>{
     if (!origin) return;
     const dx=e.changedTouches[0].clientX-origin.clientX, dy=e.changedTouches[0].clientY-origin.clientY;
     if (Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.5) {
@@ -198,6 +228,6 @@ function mountViewer(id) {
       shift(dx<0?1:-1);
     }
     origin=null;
-  };
+  },{passive:false});
   select(0);
 }

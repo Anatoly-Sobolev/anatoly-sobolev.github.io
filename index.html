@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <meta name="site-assets" content="21474cf5ee30b4306640" />
+    <meta name="site-assets" content="836b111d31d1fb2f1538" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f5f5f3" />
@@ -16,7 +16,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:title" content="Анатолий Соболев — инженер и руководитель разработки" />
-    <meta property="og:description" content="Как мы перенесли Warcraft II на ОС «Аврора», как работают ИИ-агенты и как я организую разработку в команде." />
+    <meta property="og:description" content="Как я внедряю ИИ-агента в работу «Проектима» и как мы перенесли Warcraft II на ОС «Аврора». Разборы проектов с интерактивными примерами." />
     <meta property="og:image" content="https://anatoly-sobolev.github.io/assets/portrait.jpg" />
     <meta property="og:image:alt" content="Анатолий Соболев" />
     <link rel="icon" href="assets/as.svg" />
@@ -26,14 +26,16 @@
     <link rel="stylesheet" href="journal.css?v=80487b73bd18" />
     <link rel="stylesheet" href="hubs.css?v=93324c003947" />
     <link rel="stylesheet" href="cases.css?v=0114e47d9baa" />
-    <script defer src="portfolio.js?v=f85facb6cb0b"></script>
+    <link rel="stylesheet" href="engineering.css?v=b65764a9c62d" />
+    <script defer src="portfolio.js?v=9d341987c3db"></script>
     <script defer src="brand/feed.js?v=14da640915cf"></script>
     <script defer src="events.js?v=4f3a971b5174"></script>
-    <script defer src="cases.js?v=de167f88bd65"></script>
-    <script defer src="journal.js?v=96186311267b"></script>
+    <script defer src="cases.js?v=a428acbe7bd9"></script>
+    <script defer src="journal.js?v=82dad0bd6589"></script>
     <script defer src="hubs.js?v=89a182291a25"></script>
     <script defer src="roller.js?v=a578f23fbc5c"></script>
-    <script defer src="exhibition.js?v=8c5ccea626c1"></script>
+    <script defer src="engineering.js?v=dac97de730e2"></script>
+    <script defer src="exhibition.js?v=16b3f67701d8"></script>
     <script defer src="vendor/module.js?v=11145c015208"></script>
   </head>
   <body id="top">
@@ -104,12 +106,12 @@
                 ></a>
               </div>
               <nav id="editorial-start" aria-label="Оглавление">
-                <a href="#project/aurora">
-                  <span aria-hidden="true">01</span> Warcraft II на ОС «Аврора»
+                <a href="#project/labchik">
+                  <span aria-hidden="true">01</span> Лабчик, ИИ-агент «Проектима»
                   <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
                 </a>
-                <a href="#teams">
-                  <span aria-hidden="true">02</span> Управление и команды
+                <a href="#project/aurora">
+                  <span aria-hidden="true">02</span> Warcraft II на ОС «Аврора»
                   <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
                 </a>
                 <a href="#event/sibadi">
@@ -193,9 +195,9 @@
                   Инженерия<i aria-hidden="true"></i>
                 </button>
               </h3>
-              <p>В Karfogen я разработал режим настройки 3D-печати по одному запросу. ИИ-агент разбирает задачу, а выбор параметров можно проверить по правилам в коде.</p>
+              <p>В «Проектиме» я внедряю Лабчика. Это ИИ-агент, который помогает вести задачи и CRM. На примере одной задачи покажу, что я доверил агенту и что проверяет код.</p>
               <a href="#practice" class="field-link">
-                <img src="assets/cases/print-slicer.webp" alt="" loading="lazy" />
+                <img src="assets/labchik.svg" alt="" loading="lazy" />
                 <span>Агентная разработка и алгоритмы</span>
                 <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
               </a>
@@ -354,7 +356,7 @@
         </p>
         <div id="works"></div>
         <a class="plan-row" id="plan" href="#project/pilot" data-case="pilot"
-          ><span>В планах</span><strong>ИИ в работе «Проектима»</strong
+          ><span>В планах</span><strong>Разбор входящих заявок</strong
           ><span
             >Посмотреть сценарий <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></span
         ></a>
