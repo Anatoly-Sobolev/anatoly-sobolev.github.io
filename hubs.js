@@ -86,6 +86,14 @@ function reportSection([heading,...parts]) {
     ${parts.map(p=>'<p>'+p+'</p>').join('')}</div></section>`;
 }
 
+function reportVideoStory(item) {
+  return `<section class="prose"><h2>${item.title}</h2><div>
+    <figure style="margin:0"><img src="${item.image}" width="800" height="450" style="width:100%;height:auto;aspect-ratio:auto" loading="lazy" decoding="async" alt="Докладчик за трибуной в актовом зале СибАДИ"></figure>
+    <p>Тема моего доклада по программе: «${item.topic}».</p>
+    <a class="text-link" href="${item.url}" target="_blank" rel="noopener noreferrer">Смотреть сюжет о конференции ${svg('out')}</a>
+  </div></section>`;
+}
+
 function overview(id,hasMaterials) {
   const item = reports[id], event = eventRecord(id), doc = item.document;
   const media = heroArt(id);
@@ -105,7 +113,7 @@ function overview(id,hasMaterials) {
       </div>
     </div></div>${media}
   </header>
-  <div class="wrap report-body">${item.byline ? authorLink(id) : ''}${item.overviewSections?.map(reportSection).join('') || ''}${selectedSources(id,hasMaterials)}${nextStory(id)}</div>`;
+  <div class="wrap report-body">${item.byline ? authorLink(id) : ''}${item.overviewSections?.map((section,i)=>reportSection(section)+(i===0 && item.videoStory ? reportVideoStory(item.videoStory) : '')).join('') || ''}${selectedSources(id,hasMaterials)}${nextStory(id)}</div>`;
 }
 
 // P002, management report. Costs and gains are hypotheses from the team's model.
