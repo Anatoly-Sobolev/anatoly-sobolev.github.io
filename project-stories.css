@@ -1,11 +1,17 @@
-/* A short transcript illustrates the handoff. The system diagram keeps its original five modules. */
-.lab-message {
-  margin-top:1.55em;
+/* Input, interpretation and storage are distinct responsibilities. */
+.system-layers, .submission-examples dl {margin-top:1.3em;font-size:clamp(16px,1.15vw,20px);}
+.system-layers div,.submission-examples dl div {
+  padding-block:.8em;
+  display:grid;
+  grid-template-columns: minmax(7.6em,30%) 1fr;
+  gap:1.15em;
+  line-height:1.35;
   border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  max-width:42em;
 }
-.lab-message summary {
+.system-layers dt,.submission-examples dt {font-weight:550;letter-spacing:-.02em;}
+.system-layers dd,.submission-examples dd {color:#45484d;text-wrap:pretty;}
+.submission-examples {margin-top:1.3em;border-block:1px solid var(--line);}
+.submission-examples summary {
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -17,8 +23,8 @@
   font-weight:530;
   padding-block:1em;
 }
-.lab-message summary::-webkit-details-marker {display:none}
-.lab-message summary::after {
+.submission-examples summary::-webkit-details-marker {display:none}
+.submission-examples summary::after {
   content:"";
   width:.5em;
   height:.5em;
@@ -28,24 +34,30 @@
   margin-right:.4em;
   flex:none;
 }
-.lab-message[open] summary::after {transform:rotate(225deg)}
-.lab-message summary:hover {color:var(--action)}
-.lab-dialogue {padding-bottom:1.2em}
-.lab-dialogue strong {display:block;font-weight:550;margin-bottom:.3em}
-.lab-dialogue p, .lab-dialogue p+p {
-  position:relative;
-  margin:0 0 .65em;
-  font-size:clamp(16px,1.18vw,20px);
-  line-height:1.4;
-  padding:1em 1.12em;
-  background:#e9e9e6;
-  width:90%;
-  border-radius:var(--frame-radius);
+.submission-examples[open] summary::after {transform:rotate(225deg)}
+.submission-examples summary:hover {color:var(--action)}
+.submission-examples dl {margin-top:0;}
+.submission-examples dl div {grid-template-columns: minmax(8em,42%) 1fr;}
+.submission-examples small {display:block;margin: .3em 0 1.2em; font-size:clamp(14px,1.08vw,18px);color:var(--dim);}
+[data-work="hermes"] .case-opening .wrap {grid-template-columns:minmax(0,39fr) minmax(0,56fr);padding-block:clamp(32px,3.8vw,72px);}
+[data-work="hermes"] .headline h1 {max-width:13ch;line-height:1.04;}
+[data-work="hermes"] .case-links {margin-top:1em;}
+.lab-diagram figcaption {min-height:7.25em}
+@media (max-width:1100px) {
+  .system-layers div {column-gap:.6em;grid-template-columns:7em 1fr;}
 }
-.lab-dialogue p+p {margin-left:auto;background:white;padding-right:4.7em}
-.lab-dialogue small {color:var(--dim);font-size:max(.88em,14px)}
-.lab-dialogue img {position:absolute;top:50%;right:1em;transform:translateY(-50%)}
-.lab-diagram figcaption {min-height:5.5em}
+@media (max-width:850px) {
+  .lab-diagram figcaption {min-height:0;}
+  .system-layers {margin-top:1.1em;}
+  .system-layers div {grid-template-columns:minmax(7.3em,27%) 1fr;gap:.7em;padding-block:.7em;}
+}
+@media (max-width:520px) {
+  .submission-examples dl div {grid-template-columns:1fr;gap:.24em;}
+  .system-layers div {grid-template-columns:7em 1fr;font-size:15px;}
+}
+@media (max-width:365px) {
+  .system-layers div {grid-template-columns:6.7em 1fr;gap:.4em;}
+}
 .war-blueprint {
   display:grid;grid-template-columns:42fr 51fr;gap:7%;align-items:center;
   padding-block:clamp(54px,6.4vw,112px)
@@ -65,9 +77,6 @@
 @media (max-width:850px) {
   .war-blueprint {grid-template-columns:minmax(0,1fr);gap:24px;padding-block:46px}
   .war-blueprint h2 {max-width:24ch;font-size:clamp(30px,5vw,45px)}
-}
-@media (max-width:420px) {
-  .lab-dialogue p, .lab-dialogue p+p {width:100%}
 }
 
 /* Warcraft II. Keep the title in full and treat the source diagrams as technical plates. */

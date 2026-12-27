@@ -152,7 +152,7 @@ function nextProject(w) {
 }
 
 const experiments = {
-  labchik: labScenarios,
+  hermes: labScenarios,
   'hack-in-home': compareProcesses,
   aurora: architecture,
   karfogen: agentTrace,
@@ -164,7 +164,7 @@ const experiments = {
   'hack-afisha': eventTime,
 };
 const exampleActions = {
-  labchik: 'Три сценария',
+  hermes: 'Пример приёмки',
   'hack-in-home': 'Сравнить сценарии', aurora: 'Изменить нагрузку', karfogen: 'Рассмотреть деталь',
   optimization: 'Обменять маршруты', honour: 'Рассчитать добычу', khlop: 'Разобрать ход',
   'hack-afisha':'Сверить время', hologramma:'Проследить путь истории',
@@ -263,7 +263,7 @@ function showChapter(w) {
   }
   renderReader(w.name);
   const viewer = Boolean(productMedia[w.id]);
-  const lab = w.id === 'labchik', war = w.id === 'aurora', plan = w.id === 'pilot';
+  const lab = w.id === 'hermes', war = w.id === 'aurora', plan = w.id === 'pilot';
   const demo = '<section class="experiment" id="try" tabindex="-1"></section>';
   const illustration = plan ? demo : lab ? labDiagram() : caseViewer(w.id);
   const links = war ? w.links.slice(1) : w.links;
@@ -275,8 +275,10 @@ function showChapter(w) {
       <div class="opener case-opening"><div class="wrap">
         <div class="headline">
           <h1 tabindex="-1">${w.title || w.name}</h1>
-          <div class="case-context">${w.status}</div>
+          ${w.status ? `<div class="case-context">${w.status}</div>` : ''}
           <p>${w.lead || w.intro}</p>
+          ${w.layers ? `<dl class="system-layers">${w.layers.map(([layer,action]) =>
+            `<div><dt>${layer}</dt><dd>${action}</dd></div>`).join('')}</dl>` : ''}
           ${plan ? '' : `<div class="case-links">
             <button type="button" class="read-on">${exampleActions[w.id] || 'О проекте'} ${svg('down')}</button>
             ${lab ? `<button type="button" class="text-link tour-link">Интерфейс ${svg('down')}</button>` : ''}
@@ -460,6 +462,8 @@ function restoreReading() {
   scrollTo({top: pos.readingAt, behavior:'instant'});
 }
 function syncRoute() {
+  // Preserve shared links to the original project page.
+  if (location.hash === '#project/labchik') history.replaceState(history.state, '', '#project/hermes');
   const key = location.hash.slice(1);
   if (dialog.open && chapter !== key) dialog.close();
   $('#missing-work').hidden = !history.state?.missingWork;
@@ -699,7 +703,7 @@ function architecture(root) {
         <div><small>WorldView</small><strong>Кадр на экране</strong><p>Отрисовка получает новое положение отряда.</p></div>
       </div>
     </div>
-    <p class="note">Здесь я показываю перевод команды на условной сетке. Способ ввода меняется, приказ для ядра остаётся тем же.</p>`;
+    <p class="note">Касание экрана и щелчок мышью в одной точке сетки передают игровому ядру одинаковые координаты.</p>`;
   const flow = root.querySelector('.pathway');
   const controls = root.querySelectorAll('.choices button');
   function send() {

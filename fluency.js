@@ -78,7 +78,7 @@ function fluencyBook() {
     <h2 id="mef-heading">Первые шаги в английском</h2>
     <figure class="viewer mef-reader" data-product="english" aria-labelledby="mef-heading">
       <div class="mef-index">
-        <p>На 72 страницах я собрал объяснения и упражнения для самостоятельных занятий. По QR-кодам из книги можно перейти к видео, чтобы услышать произношение.</p>
+        <p>В книге 72 страницы с объяснениями и упражнениями для самостоятельных занятий. По QR-кодам из книги можно перейти к видео, чтобы услышать произношение.</p>
         <div class="mef-pages" role="group" aria-label="Развороты книги">
           ${fluencyLessons.map((s,i)=>`<button type="button" data-frame="${2*i}">${s.title}<span>${s.pages}</span></button>`).join('')}
         </div>
@@ -115,13 +115,13 @@ function fluencyReach() {
       <summary>Аудитория и публикации по площадкам ${svg('plus')}</summary>
       <div class="mef-split">
         <div>
-          <p>По моей оценке, суммарная аудитория проекта составляла около 10 тысяч подписок и на пике доходила до 15 тысяч. Один человек мог читать меня на нескольких площадках.</p>
+          <p>По оценке автора, проект собрал около 10 тысяч подписок, а на пике — до 15 тысяч. Один читатель мог быть подписан на несколько площадок.</p>
           <p>На 27 декабря 2026 года на пяти площадках было около ${numbers.format(current)} подписок.</p>
         </div>
         <div><table><caption class="sr">Открытые счётчики на 27 декабря 2026 года</caption>
           <thead><tr><th scope="col">Площадка</th><th scope="col">Подписки</th><th scope="col">Материалы</th></tr></thead>
           <tbody>${rows}</tbody></table>
-          <p class="mef-note">В ${posts} постов входят публикации четырёх площадок, включая повторы. В Telegram я исключил служебные сообщения. Видео и статьи считаю отдельно. В канале есть 47 разных ссылок на Telegraph, часть этих текстов выходила и во ВКонтакте.</p>
+          <p class="mef-note">В ${posts} постов входят публикации четырёх площадок, включая повторы. Служебные сообщения Telegram исключены. Видео и статьи подсчитаны отдельно. В канале есть 47 разных ссылок на Telegraph, часть этих текстов выходила и во ВКонтакте.</p>
         </div>
       </div>
     </details>`;
@@ -132,7 +132,7 @@ function fluencyLibrary() {
     <div class="mef-split">
       <div class="mef-article">
         <h2 id="mef-writing-title">Разборы грамматики</h2>
-        <p>В статье о герундии я показываю, как действие занимает место существительного. В примере <i lang="en">I enjoy music</i> замените «музыку» на «играть» и проследите, как изменится фраза.</p>
+        <p>Пример из статьи о герундии показывает, как действие занимает место существительного. В примере <i lang="en">I enjoy music</i> замените «музыку» на «играть» и проследите, как изменится фраза.</p>
         <div class="mef-links">
           ${external([fluencySources.gerund,'Статья на Пикабу'])}
           ${external(['https://t.me/myEnglishfluency/163','Пост в Telegram'])}
@@ -229,7 +229,7 @@ function showFluency(w) {
     ${fluencyLibrary()}
     ${fluencyVoices()}
     <section class="prose result mef-end"><h2>Открытый архив</h2>
-      <div><p>Книгу можно прочитать целиком без регистрации. В видеокурсе я начинаю с произношения и заканчиваю тем, как говорить о прошлом и будущем с помощью глагола <i lang="en">to be</i>.</p>
+      <div><p>Книгу можно прочитать целиком без регистрации. Курс начинается с произношения. В последних уроках разобраны формы прошедшего и будущего времени глагола <i lang="en">to be</i>.</p>
       <div class="mef-links">${external([book,'Книга · 72 страницы'])}${external([course,'8 уроков на YouTube'])}${more.map(external).join('')}</div></div>
     </section>
   </article><div class="wrap onward">${nextProject(w)}</div>`;

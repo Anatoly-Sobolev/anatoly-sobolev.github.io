@@ -14,10 +14,10 @@
 .project-story .case-team:hover {color:var(--action)}
 .project-story .experiment button {min-height:var(--hit)}
 .project-story .experiment .choices button {min-width:var(--hit)}
-.case-cover[data-product="labchik"] {--matte:#1c1e21}
-.case-cover[data-product="labchik"]:not(.duo) img {width:100%;height:100%;object-fit:cover;filter:none}
-.case-cover[data-product="labchik"].duo {background:#dce1e6;gap:6%}
-.case-cover[data-product="labchik"].duo img {height:91%;border-radius:1.5cqw}
+.case-cover[data-product="hermes"] {--matte:#1c1e21}
+.case-cover[data-product="hermes"]:not(.duo) img {width:100%;height:100%;object-fit:cover;filter:none}
+.case-cover[data-product="hermes"].duo {background:#dce1e6;gap:6%}
+.case-cover[data-product="hermes"].duo img {height:91%;border-radius:1.5cqw}
 
 /* The four controls belong to the nodes in the circuit, including their touch areas. */
 .lab-diagram {margin:0;min-width:0;container-type:inline-size}
@@ -236,7 +236,7 @@
 @media (max-width:470px) {
   .case-links {column-gap:15px}
   .case-links :is(.read-on, .text-link) {font-size:15px}
-  .project-story[data-work="labchik"] .case-links {column-gap:20px}
+  .project-story[data-work="hermes"] .case-links {column-gap:20px}
   .grammar .exhibit-body div {font-size:clamp(35px,10.5vw,47px)}
   :is(.grammar,.app-shots,.byline) .choices {display:flex;max-width:100%;width:100%}
   :is(.grammar,.app-shots,.byline) .choices button {padding:8px 4px;flex:auto;font-size:clamp(13px,3.55vw,16px)}

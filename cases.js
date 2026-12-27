@@ -1,13 +1,13 @@
 // Files are local. Images in the event archive are reused without a second copy.
 const productMedia = {
-  labchik: {
-    credit: 'Интерфейс ИТ-Лаборатории «Проектим» с вымышленными данными',
+  hermes: {
+    credit: 'Демонстрационная версия приложения ИТ‑Лаборатории «Проектим» с вымышленными данными',
     frames: [
-      ['lab-worker.png', 'Задача', 'В карточке задачи разработчик сдаёт сборку на проверку или запрашивает помощь.'],
-      ['lab-review.png', 'Приёмка', 'В сводке руководитель может принять сборку или вернуть её на доработку.'],
-      ['lab-report.png', 'Отчёт', 'Разработчик и тестировщик сдали сборку, дизайнер — макет. В отчёте три участника и две принятые работы.'],
-      ['lab-sales.png', 'CRM', 'В разделе продаж видны запланированные звонки, компании без ответственного и договоры на проверке.'],
-      ['lab-agent.png', 'Журнал', 'Журнал показывает статус отправки. При отсутствии подтверждения агент не дублирует сообщение автоматически.'],
+      ['hermes-worker.png', 'Задача', 'В карточке задачи разработчик сдаёт сборку на проверку или запрашивает помощь.'],
+      ['hermes-review.png', 'Приёмка', 'В сводке руководитель может принять сборку или вернуть её на доработку.'],
+      ['hermes-report.png', 'Отчёт', 'Разработчик и тестировщик сдали сборку, дизайнер — макет. В отчёте три участника и две принятые работы.'],
+      ['hermes-sales.png', 'CRM', 'В разделе продаж видны запланированные звонки, компании без ответственного и договоры на проверке.'],
+      ['hermes-agent.png', 'Журнал', 'Журнал показывает статус отправки. При отсутствии подтверждения агент не дублирует сообщение автоматически.'],
     ],
   },
   'hack-in-home': {
@@ -22,7 +22,7 @@ const productMedia = {
     ],
   },
   warPlans: {
-    credit: 'Схемы из моей статьи на Хабре',
+    credit: 'Схемы из статьи на Хабре',
     frames: [
       ['war-match.jpg', 'Сборка матча', 'Модуль Match соединяет ввод, ядро и отображение. Только ядро меняет ход матча.'],
       ['war-core.jpg', 'Игровое ядро', 'Приказы, расчёт пути, правила боя и ИИ работают с общими данными матча.'],
@@ -31,9 +31,9 @@ const productMedia = {
     ],
   },
   aurora: {
-    credit: 'Из моей статьи на Хабре', cover: [0],
+    credit: 'Из статьи на Хабре', cover: [0],
     clipTitle: 'Обучение жестам на ОС «Аврора»',
-    clipCaption: 'Двойное касание и выделение пехотинцев. Фрагмент из моей статьи на Хабре.',
+    clipCaption: 'Двойное касание и выделение пехотинцев. Фрагмент из статьи на Хабре.',
     frames: [
       ['war-menu', 'Warcraft II на «Авроре»', 'Начало кампании, загрузка и настройки на экране телефона.'],
       ['war-training', 'Обучение жестам', 'Игрок учится выделять пехотинцев двойным касанием.', 'training'],
@@ -96,10 +96,10 @@ const productMedia = {
     credit: 'My English Fluency', paired: true, spreads: true,
     frames: [
       ['book-sounds.jpg', 'Зачем учить транскрипцию · стр. 6', 'С помощью транскрипции можно проверить произношение незнакомого слова по словарю.'],
-      ['book-consonants.jpg', 'Согласные звуки · стр. 7', 'На примере звука [k] я показываю, как родной язык влияет на произношение.'],
+      ['book-consonants.jpg', 'Согласные звуки · стр. 7', 'Пример со звуком [k] показывает, как родной язык влияет на произношение.'],
       ['book-articles.jpg', 'Артикли · стр. 32', 'В английском одно слово может выступать и существительным, и глаголом.'],
       ['book-indefinite.jpg', 'Неопределённый артикль · стр. 33', 'Сравните a drink и to drink. Слово то же, а роль в предложении меняется.'],
-      ['book-negative.jpg', 'Отрицание · стр. 42', 'Чтобы разобраться в отрицании, предлагаю перенести русскую фразу в прошедшее время.'],
+      ['book-negative.jpg', 'Отрицание · стр. 42', 'В этом упражнении нужно перенести русскую фразу в прошедшее время.'],
       ['book-grammar', 'Глагол to be · стр. 43', 'Три столбца показывают, как меняется порядок слов в вопросе, утверждении и отрицании.'],
       ['book-diary', 'Дневник прогресса · стр. 68', 'Читатель отмечает, какие конструкции удалось произнести без ошибок и в заданное время.'],
       ['book-drill', 'Упражнение I am here · стр. 69', 'Одну и ту же фразу нужно произнести с разными местоимениями, а затем поменять время.'],
@@ -108,14 +108,14 @@ const productMedia = {
 };
 
 function frameFile(key) {
-  if (key.endsWith('.jpg') || key.startsWith('lab-')) return 'assets/cases/'+key;
+  if (key.endsWith('.jpg') || key.startsWith('hermes-')) return 'assets/cases/'+key;
   return key.endsWith('.png') ? 'assets/events/'+key : 'assets/cases/'+key+'.webp';
 }
 function frameImage(frame, eager=false) {
   return `<img src="${frameFile(frame[0])}" alt="${frame[1]}" decoding="async" loading="${eager?'eager':'lazy'}">`;
 }
 function cover(id, frame) {
-  if (id === 'labchik' && frame == null) return '<div class="cover case-cover" data-product="labchik" aria-hidden="true"><img src="assets/labchik.svg" alt="" loading="lazy" decoding="async"></div>';
+  if (id === 'hermes' && frame == null) return '<div class="cover case-cover" data-product="hermes" aria-hidden="true"><img src="assets/hermes-system.svg" alt="" loading="lazy" decoding="async"></div>';
   if (id === 'english' && frame == null) return '<div class="cover case-cover" data-product="english" aria-hidden="true"><img src="assets/cases/book-cover.jpg" alt="" loading="lazy" decoding="async"></div>';
   const item = productMedia[id];
   const frames = frame == null ? item.cover || [0] : [frame].flat();
@@ -130,8 +130,8 @@ function caseViewer(id) {
     <div class="projection"></div>
     <figcaption aria-live="polite" aria-atomic="true"></figcaption>
   </figure>`;
-  if (id === 'labchik') return `
-    <figure class="viewer lab-tour" id="app-tour" data-product="labchik" tabindex="-1" aria-labelledby="tour-title">
+  if (id === 'hermes') return `
+    <figure class="viewer lab-tour" id="app-tour" data-product="hermes" tabindex="-1" aria-labelledby="tour-title">
       <h2 id="tour-title">Мобильная панель</h2>
       <div class="tour-scenes" role="group" aria-label="Экраны приложения">
         ${frames.map((frame,i)=>`<button type="button" data-frame="${i}">${frame[1]}${svg('arrow')}</button>`).join('')}
