@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f3" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Анатолий Соболев — инженер-программист и исполнительный директор ИТ-лаборатории «Проектим». ИИ-агенты, архитектура приложений, руководство разработкой и статьи на Хабре."
+    />
+    <title>Анатолий Соболев — ИИ-агенты и руководство разработкой</title>
+    <link rel="canonical" href="https://anatoly-sobolev.github.io/" />
+    <meta property="og:url" content="https://anatoly-sobolev.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:title" content="Анатолий Соболев — инженер и руководитель разработки" />
+    <meta property="og:description" content="Как мы перенесли Warcraft II на ОС «Аврора», как работают ИИ-агенты и как я организую разработку в команде." />
+    <meta property="og:image" content="https://anatoly-sobolev.github.io/assets/portrait.jpg" />
+    <meta property="og:image:alt" content="Анатолий Соболев" />
+    <link rel="icon" href="assets/as.svg" />
+    <link rel="preload" href="assets/as-set0.webp" as="image" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="exhibition.css" />
+    <link rel="stylesheet" href="journal.css" />
+    <link rel="stylesheet" href="hubs.css" />
+    <link rel="stylesheet" href="cases.css" />
+    <script defer src="portfolio.js"></script>
+    <script defer src="brand/feed.js"></script>
+    <script defer src="events.js"></script>
+    <script defer src="cases.js"></script>
+    <script defer src="journal.js"></script>
+    <script defer src="hubs.js"></script>
+    <script defer src="roller.js"></script>
+    <script defer src="exhibition.js"></script>
+    <script defer src="vendor/module.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#projects">К проектам</a>
+    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="as" viewBox="0 0 128 64">
+          <path
+            id="sign"
+            d="M0 60 40 4H59L69 60H49L44 28L33 44H42L44 56H24L21 60ZM122 21H90Q87 21 87 24Q87 26 91 26H104C119 26 123 34 119 45C116 55 108 60 96 60H74L71 43H96Q100 43 100 40Q100 38 96 38H84C70 38 64 31 68 19C71 9 80 4 91 4H128Z"
+          />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+        <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" /></symbol>
+        <symbol id="up" viewBox="0 0 24 24"><path d="M4 3.5h16M12 21V8m-6 6 6-6 6 6" /></symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15" /></symbol>
+        <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7" /></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19" /></symbol>
+        <symbol id="globe" viewBox="0 0 24 24">
+          <path
+            d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c5.8 5.7 5.8 14.3 0 20-5.8-5.7-5.8-14.3 0-20Z"
+          />
+        </symbol>
+        <symbol id="layers" viewBox="0 0 24 24">
+          <path d="m2 6 10-4 10 4-10 4Zm0 6 10 4 10-4M2 18l10 4 10-4" />
+        </symbol>
+        <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3.3 10a8.8 8.8 0 1 1 .9 6.5M3 4v6h6" /></symbol>
+        <symbol id="spin" viewBox="0 0 24 24">
+          <path
+            d="M7 17.5C3.9 16.9 2 15.6 2 14c0-2.2 4.5-4 10-4s10 1.8 10 4c0 1.85-3.3 3.5-8 3.92M16.5 15 13 18l3.5 2.8M12 4v3"
+          />
+        </symbol>
+        <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18" /></symbol>
+        <symbol id="photo" viewBox="0 0 24 24">
+          <path
+            d="M9 5l1-2h4l1 2h4a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3ZM12 8.5a4 4 0 1 0 0 8 4 4 0 1 0 0-8"
+          />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" /></symbol>
+      </defs>
+    </svg>
+    <div id="home">
+      <header class="mast wrap">
+        <a class="logo" href="#top" aria-label="Анатолий Соболев, на главную"
+          ><svg aria-hidden="true"><use href="#as" /></svg
+        ></a>
+        <nav id="links" aria-label="Основная навигация">
+          <a class="view-experience" href="#experience">Опыт</a><a href="#projects">Проекты</a
+          ><a href="#events">События</a><a href="#about">Обо мне</a>
+        </nav>
+        <button class="contact" data-contact>
+          Связаться <svg class="icon"><use href="#out" /></svg>
+        </button>
+        <button class="mobile menu" aria-controls="links" aria-expanded="false" aria-label="Меню">
+          <svg class="icon"><use href="#menu" /></svg>
+        </button>
+      </header>
+      <main>
+        <section class="hero wrap" aria-label="Знакомство и опыт">
+          <div class="opening">
+            <div class="intro">
+              <h1 tabindex="-1">Анатолий<br />Соболев<span>.</span></h1>
+              <p>Разрабатываю ИИ-агентов и&nbsp;руковожу командами. Исполнительный директор ИТ‑лаборатории «Проектим».</p>
+              <div class="actions">
+                <a class="cta" href="#projects"
+                  >Смотреть проекты <svg class="icon" aria-hidden="true"><use href="#down" /></svg
+                ></a>
+              </div>
+            </div>
+            <div class="scroll-invite" aria-hidden="true">
+              <i></i><span>Листайте, чтобы увидеть мой опыт</span>
+            </div>
+          </div>
+          <div class="instrument" aria-label="Интерактивная модель AS-01" role="group">
+            <div
+              id="stage"
+              tabindex="0"
+              role="group"
+              aria-label="Модель AS-01. Используйте стрелки для вращения, Enter для разборки и Home для возврата. При прокрутке корпус раскрывается. Выберите модуль, чтобы перейти к примеру."
+              aria-describedby="hint"
+            >
+              <div class="shadow"></div>
+              <img
+                class="poster"
+                fetchpriority="high"
+                src="assets/as-set0.webp"
+                alt=""
+                width="900"
+                height="900"
+              />
+              <canvas width="640" height="640" aria-hidden="true"></canvas>
+              <button class="pin pin-1" data-layer="0" aria-label="Инженерия" aria-pressed="false">
+                <i></i
+                ><span
+                  ><svg class="icon" aria-hidden="true"><use href="#plus" /></svg></span
+                ><b>Инженерия</b>
+              </button>
+              <button class="pin pin-2" data-layer="1" aria-label="Управление" aria-pressed="false">
+                <i></i
+                ><span
+                  ><svg class="icon" aria-hidden="true"><use href="#plus" /></svg></span
+                ><b>Управление</b>
+              </button>
+              <button class="pin pin-3" data-layer="2" aria-label="События" aria-pressed="false">
+                <i></i
+                ><span
+                  ><svg class="icon" aria-hidden="true"><use href="#plus" /></svg></span
+                ><b>События</b>
+              </button>
+            </div>
+            <div class="model-controls">
+              <div id="hint">
+                <svg class="icon"><use href="#spin" /></svg><span>Тяните, чтобы вращать</span>
+              </div>
+              <button id="explode" aria-pressed="false">
+                <svg class="icon"><use href="#layers" /></svg><span>Разобрать</span>
+              </button>
+              <button id="wire" hidden aria-pressed="false" title="Режим чертежа" aria-label="Режим чертежа">
+                <svg class="icon" viewBox="0 0 24 24">
+                  <path d="m12 2 9 5v10l-9 5-9-5V7Zm9 5-9 5-9-5m9 15V12" />
+                  <path d="M12 2v10L3 17m9-5 9 5" stroke-dasharray="1 3" stroke-width="1" />
+                </svg>
+              </button>
+              <button id="reset" title="Исходный вид" aria-label="Вернуть исходный вид">
+                <svg class="icon"><use href="#reset-icon" /></svg>
+              </button>
+            </div>
+            <div class="sr" id="model-info" aria-live="polite"></div>
+          </div>
+
+          <div class="facets" id="experience">
+            <h2 class="sr">Опыт</h2>
+            <article class="facet" id="engineering" data-step="0">
+              <h3>
+                <button
+                  class="facet-tab"
+                  type="button"
+                  data-layer="0"
+                  aria-pressed="false"
+                  aria-label="Инженерия — показать модуль"
+                >
+                  Инженерия<i aria-hidden="true"></i>
+                </button>
+              </h3>
+              <p>В Karfogen я разработал режим настройки 3D-печати по одному запросу. ИИ-агент разбирает задачу, а выбор параметров можно проверить по правилам в коде.</p>
+              <a href="#practice" class="field-link">
+                <img src="assets/cases/print-slicer.webp" alt="" loading="lazy" />
+                <span>Агентная разработка и алгоритмы</span>
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </a>
+            </article>
+            <article class="facet" id="leadership" data-step="1">
+              <h3>
+                <button
+                  class="facet-tab"
+                  type="button"
+                  data-layer="1"
+                  aria-pressed="false"
+                  aria-label="Управление — показать модуль"
+                >
+                  Управление<i aria-hidden="true"></i>
+                </button>
+              </h3>
+              <p>Как тимлид Warcraft II я разделил работу над логикой и интерфейсом. Команда перенесла 28 миссий на ОС «Аврора» и вышла в финал «ДемоФеста».</p>
+              <a href="#teams" class="field-link">
+                <img src="assets/cases/war-touch.webp" alt="" loading="lazy" />
+                <span>Управление разработкой</span>
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </a>
+            </article>
+            <article class="facet" id="media-layer" data-step="2">
+              <h3>
+                <button
+                  class="facet-tab"
+                  type="button"
+                  data-layer="2"
+                  aria-pressed="false"
+                  aria-label="События — показать модуль"
+                >
+                  События<i aria-hidden="true"></i>
+                </button>
+              </h3>
+              <p>На пленарном заседании СибАДИ я показал, что получилось у восьми команд за восемь недель. В четырёх из них код писал один разработчик с ИИ-агентами.</p>
+              <a href="#events" class="field-link">
+                <img src="assets/sibadi-stage.jpg" alt="" loading="lazy" />
+                <span>Доклады, хакатоны и публикации</span>
+                <svg class="icon" aria-hidden="true"><use href="#down" /></svg>
+              </a>
+            </article>
+          </div>
+        </section>
+        <section class="section wrap" id="projects" aria-labelledby="selected-title">
+          <div class="section-head">
+            <h2 id="selected-title">Проекты</h2>
+            <a class="all-works text-link" href="#catalog"
+              >Все проекты <span id="work-count"></span>
+              <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <div id="featured-work"></div>
+        </section>
+        <section class="section wrap" id="events" aria-labelledby="media-title">
+          <span id="media" aria-hidden="true"></span>
+          <div class="section-head">
+            <h2 id="media-title">События</h2>
+            <a class="text-link" href="#archive">Все события и публикации
+              <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
+          </div>
+          <div id="media-selection"></div>
+          <aside id="author-articles" aria-labelledby="article-title"></aside>
+        </section>
+        <section id="about" class="section wrap">
+          <figure>
+            <img src="assets/portrait.jpg" alt="Портрет Анатолия Соболева" width="640" height="640" />
+          </figure>
+
+          <div class="bio">
+            <h2>Обо мне</h2>
+            <p>
+              Я инженер-программист из Омска. В «Проектиме» начинал разработчиком, затем стал тимлидом.
+              Сейчас я исполнительный директор лаборатории. На Хабре пишу о решениях, которые принимаю вместе с командой.
+            </p>
+            <nav class="profile-index" aria-label="Подробнее обо мне">
+              <a href="#education"
+                >Мой путь и образование <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a href="#archive"
+                >Достижения и фотографии <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg
+              ></a>
+              <a href="#references" hidden
+                >Характеристики от коллег <svg class="icon" aria-hidden="true"><use href="#down" /></svg
+              ></a>
+            </nav>
+            <div class="actions">
+              <button class="cta" data-contact>
+                Связаться <svg class="icon"><use href="#out" /></svg>
+              </button>
+              <a
+                class="text-link"
+                href="https://github.com/Anatoly-Sobolev"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub <svg class="icon"><use href="#out" /></svg
+              ></a>
+            </div>
+          </div>
+        </section>
+        <section id="references" class="section wrap references" aria-labelledby="references-title" hidden></section>
+      </main>
+      <footer class="wrap">
+        <a class="logo" href="#top" aria-label="На главную"
+          ><svg aria-hidden="true"><use href="#as" /></svg
+        ></a>
+        <span>© Анатолий Соболев, 2026</span>
+        <div class="location">
+          <svg class="icon"><use href="#globe" /></svg>Омск, Россия<span></span
+          ><time id="clock" aria-label="Омское время"></time>
+        </div>
+        <button id="colophon" class="text-link">
+          Как устроен сайт <svg class="icon"><use href="#plus" /></svg>
+        </button>
+        <button class="footer-contact text-link" data-contact>
+          Связаться <svg class="icon" aria-hidden="true"><use href="#out" /></svg></button>
+      </footer>
+      <button class="to-top home-top" type="button" data-top aria-label="Наверх" title="В начало страницы" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#up" /></svg>
+      </button>
+    </div>
+    <header class="reader" id="reader" hidden>
+      <div class="wrap">
+        <div class="reader-start">
+          <button type="button" id="leave" aria-label="Назад" title="Назад">
+            <svg class="icon" aria-hidden="true"><use href="#back" /></svg><span>Назад</span>
+          </button>
+          <a class="reader-home" href="#top">
+            <svg aria-hidden="true" viewBox="0 0 128 64"><use href="#as" /></svg>На главную
+          </a>
+        </div>
+        <span id="reader-title"></span>
+        <nav id="event-tabs" aria-label="Страницы события" hidden></nav>
+        <div class="reader-end">
+          <button class="to-top" type="button" data-top aria-label="Наверх" title="В начало страницы" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#up" /></svg><span>Наверх</span>
+          </button>
+          <button id="discuss" data-contact>
+            Связаться <svg class="icon" aria-hidden="true"><use href="#out" /></svg>
+          </button>
+        </div>
+      </div>
+      <i aria-hidden="true" id="read"></i>
+    </header>
+    <main id="library" hidden>
+      <section class="library-page wrap practice-page" id="practice" hidden></section>
+      <section class="library-page wrap practice-page" id="teams" hidden></section>
+      <section class="library-page wrap" id="catalog" hidden>
+        <div class="section-head">
+          <h1 tabindex="-1">Все проекты</h1>
+          <div class="filters" id="work-filter" role="group" aria-label="Область проекта"></div>
+        </div>
+        <p id="missing-work" role="status" hidden>
+          Проект по этой ссылке не найден. Выберите работу из каталога.
+        </p>
+        <div id="works"></div>
+        <a class="plan-row" id="plan" href="#project/pilot" data-case="pilot"
+          ><span>В планах</span><strong>ИИ в работе «Проектима»</strong
+          ><span
+            >Посмотреть сценарий <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></span
+        ></a>
+      </section>
+      <section id="education" class="section library-page education" hidden>
+        <div class="wrap field">
+          <div class="training">
+            <h1 tabindex="-1">Инженерная <br />школа</h1>
+            <div class="course">
+              <h2>Инженерная геодезия</h2>
+              <span>ОмГАУ</span>
+              <p>
+                В геодезии я учился переходить от полевых измерений к чертежу и проверять точность расчётов.
+                Учился на отлично. На пятом курсе ушёл, программу не завершил.
+              </p>
+              <p class="grade">
+                <strong>5,0</strong><span>Средний балл в ОмГАУ<br />по справке с оценками</span>
+              </p>
+            </div>
+            <div class="course">
+              <h2>Программная инженерия</h2>
+              <span>ОмГТУ</span>
+              <p>
+                Сейчас учусь в ОмГТУ. Методы оптимизации из университетского курса пригодились дважды. Сначала
+                я собрал учебный практикум, затем применил их в задаче об автоматизации на хакатоне.
+              </p>
+            </div>
+          </div>
+          <figure class="survey">
+            <canvas
+              width="1120"
+              height="1000"
+              role="img"
+              aria-label="Учебная модель рельефа с горизонталями и линией разреза"
+            ></canvas>
+            <figcaption>
+              <label for="transect">Разрез рельефа</label><output for="transect" id="elevation"></output>
+            </figcaption>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="44"
+              id="transect"
+              aria-label="Положение разреза рельефа"
+            />
+            <small>Учебный рельеф · Передвигайте линию разреза</small>
+          </figure>
+        </div>
+        <div class="wrap prose">
+          <h2>Работа в командах</h2>
+          <div>
+            <p>
+              Мне интересно, что происходит между постановкой задачи и защитой. В одной команде я разбирался,
+              как поделить разработку игры между шестью людьми. В другой — как за одну ночь связать расчёты и
+              интерфейс, чтобы утром аналитик уже мог попробовать прототип.
+            </p>
+            <p>Выступаю на конференциях, пишу о разработке и оцениваю школьные игровые проекты.</p>
+          </div>
+        </div>
+      </section>
+      <div class="library-page" id="archive" hidden>
+        <section class="section wrap" id="achievements">
+          <div class="section-head">
+            <h1 tabindex="-1">События</h1>
+            <nav class="archive-shortcuts" aria-label="В архиве">
+              <a class="text-link" href="#coverage">Публикации <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a>
+              <a class="text-link" href="#photos">Фотоархив <svg class="icon" aria-hidden="true"><use href="#down" /></svg></a>
+            </nav>
+          </div>
+          <p id="missing-event" role="status" hidden>
+            Событие по этой ссылке не найдено. Выберите событие из архива.
+          </p>
+          <div class="filters" id="award-filter" role="group" aria-label="Вид события"></div>
+          <div id="records"></div>
+        </section>
+        <section class="section wrap" id="coverage" aria-labelledby="coverage-title">
+          <h2 id="coverage-title" tabindex="-1">Публикации</h2>
+          <div class="press-list" id="press-index"></div>
+        </section>
+        <section id="photos" class="section">
+          <div class="section-head wrap">
+            <h2 tabindex="-1">Фотоархив</h2>
+            <div class="film-nav">
+              <button class="round" data-dir="-1" aria-label="Предыдущий кадр">
+                <svg class="icon"><use href="#back" /></svg>
+              </button>
+              <button class="round" data-dir="1" aria-label="Следующий кадр">
+                <svg class="icon"><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+          <div id="reel" tabindex="0" role="group" aria-label="Снимки с мероприятий"></div>
+        </section>
+      </div>
+    </main>
+    <main id="story" hidden></main>
+
+    <dialog id="panel" aria-labelledby="panel-title">
+      <button class="dismiss round" aria-label="Закрыть" autofocus>
+        <svg class="icon"><use href="#close" /></svg>
+      </button>
+      <div id="detail"></div>
+    </dialog>
+    <template id="contact-sheet">
+      <h2 id="panel-title">Связаться</h2>
+      <div class="channels">
+        <a href="https://t.me/anatoly_sobolev" target="_blank" rel="noopener noreferrer"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="16" cy="16" r="16" fill="#249cda" />
+            <path
+              fill="#fff"
+              d="M7 15.4 24 8.6q1.15-.4.94 1.15L22 23q-.25 1.72-1.6.79l-6-4.5q-.7-.5.09-1.21l6-5.67q.55-.64-.25-.34l-8.1 5.38q-.5.38-1.42.1L7 16.4q-1.3-.47 0-1Z"
+            /></svg
+          >Telegram</a
+        >
+        <a href="https://vk.ru/anatoly__sobolev" target="_blank" rel="noopener noreferrer"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#07f" />
+            <path
+              fill="#fff"
+              d="M5 10h3.64c.4 5.52 2.67 7.89 4.65 8.36V10h3.38v4.78c1.94-.2 3.99-2.37 4.73-4.78h3.4a9.5 9.5 0 0 1-4.35 5.97A10 10 0 0 1 25.76 22H22a6.48 6.48 0 0 0-5.33-4.38V22h-.43C9.71 22 5.4 17.59 5 10Z"
+            /></svg
+          >ВКонтакте</a
+        >
+        <a
+          href="https://max.ru/u/f9LHodD0cOLHTrl5HtYX_P7KjpTfLYazla6Lyp9f06lYgNqzUj_MkhxDaKs"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <linearGradient id="max-color" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#00b6f2" />
+                <stop offset=".48" stop-color="#255fff" />
+                <stop offset="1" stop-color="#8f24ed" />
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#max-color)" />
+            <path
+              fill="white"
+              fill-rule="evenodd"
+              d="M5.2 15.7C5.2 9.8 10.1 5 16 5s11 5.1 11 11.1S22.2 27 16.3 27c-2.4 0-4.2-.6-5.6-1.5-2.8 1.8-4.9 1.3-4.6-.6.7-3.1-.9-6.1-.9-9.2ZM10 15.7c0 3.5 1.4 6 2 6-.1-.4.2-.9.4-1.2 1.1.9 2.4 1.5 3.9 1.5a6.1 6.1 0 1 0-6.3-6.3Z"
+            /></svg
+          >MAX</a
+        >
+      </div>
+    </template>
+    <template id="about-site">
+      <h2 id="panel-title">Как устроен сайт</h2>
+      <p>
+        На главной странице можно разобрать прибор AS-01. Его корпус, кабель, крепёж и разъёмы браузер строит
+        из геометрических фигур. За проекцию отвечает Three.js, за освещение и тени в щелях между деталями —
+        два шейдера WebGL.
+      </p>
+      <p>
+        Во время вращения модель рисуется с меньшим числом расчётов на пиксель. После остановки чёткость
+        восстанавливается. В покое кадры не пересчитываются.
+      </p>
+      <p>
+        Если WebGL недоступен, останутся четыре ракурса и два варианта сборки. При прокрутке прибор
+        разбирается, а текст рядом указывает на активную часть. Выберите другую тему нажатием на заголовок или
+        модуль. Стрелки вращают прибор, Enter переключает вид, Home возвращает к началу. Кнопка с кубом
+        включает чертёж в 3D-режиме.
+      </p>
+      <a class="text-link" href="#top"
+        >К модели <svg class="icon"><use href="#arrow" /></svg
+      ></a>
+    </template>
+  </body>
+</html>
