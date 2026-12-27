@@ -21,13 +21,24 @@ const productMedia = {
       ['kpi-comparison.png', 'Сравнение сценариев', 'Экран переводит модельный выигрыш в часы и деньги. Это прогноз на учебных данных.'],
     ],
   },
-  aurora: {
-    credit: 'Из моей статьи на Хабре', cover: [1],
+  warPlans: {
+    credit: 'Схемы из моей статьи на Хабре',
     frames: [
-      ['war-training', 'Обучение жестам', 'Игроку предлагают дважды коснуться экрана и выделить пехотинцев. Камера и указатель помогают выполнить первый приказ.', 'training'],
-      ['war-touch', 'Матч на телефоне', 'Карта занимает центр. По бокам остаются мини-карта и команды, до которых можно дотянуться большими пальцами.'],
-      ['war-logic', 'Архитектура матча', 'Касание и сценарий миссии отправляют команды в общее ядро. Наружу возвращаются события и новое состояние мира.'],
-      ['war-menu', 'Выбор режима', 'Из главного меню можно перейти к кампании или загрузить сохранённую игру.'],
+      ['war-match.jpg', 'Сборка матча', 'Модуль Match соединяет ввод, ядро и отображение. Только ядро меняет ход матча.'],
+      ['war-core.jpg', 'Игровое ядро', 'Приказы, расчёт пути, правила боя и ИИ работают с общими данными матча.'],
+      ['war-render.jpg', 'Отрисовка', 'Render Sync передаёт изменения из ядра карте, миникарте, анимации и звуку.'],
+      ['war-debt.jpg', 'Перегрузка', 'За длинный кадр копятся такты. Попытка догнать их все делает следующий кадр ещё длиннее.'],
+    ],
+  },
+  aurora: {
+    credit: 'Из моей статьи на Хабре', cover: [0],
+    clipTitle: 'Обучение жестам на ОС «Аврора»',
+    clipCaption: 'Двойное касание и выделение пехотинцев. Фрагмент из моей статьи на Хабре.',
+    frames: [
+      ['war-menu', 'Warcraft II на «Авроре»', 'Начало кампании, загрузка и настройки на экране телефона.'],
+      ['war-training', 'Обучение жестам', 'Игрок учится выделять пехотинцев двойным касанием.', 'training'],
+      ['war-touch', 'Матч на телефоне', 'Миникарта и команды по краям экрана, под большими пальцами.'],
+      ['war-logic', 'Архитектура матча', 'Касания и сценарий миссии передают команды в одно ядро.'],
     ],
   },
   karfogen: {
@@ -92,20 +103,27 @@ const productMedia = {
 };
 
 function frameFile(key) {
-  if (key.startsWith('lab-')) return 'assets/cases/'+key;
+  if (key.endsWith('.jpg') || key.startsWith('lab-')) return 'assets/cases/'+key;
   return key.endsWith('.png') ? 'assets/events/'+key : 'assets/cases/'+key+'.webp';
 }
 function frameImage(frame, eager=false) {
   return `<img src="${frameFile(frame[0])}" alt="${frame[1]}" decoding="async" loading="${eager?'eager':'lazy'}">`;
 }
 function cover(id, frame) {
-  if (id === 'labchik') return '<div class="cover case-cover" data-product="labchik" aria-hidden="true"><img src="assets/labchik.svg" alt="" loading="lazy" decoding="async"></div>';
+  if (id === 'labchik') return '<div class="cover case-cover" data-product="labchik" aria-hidden="true"><img src="assets/labchik.svg" alt="" loading="lazy" decoding="async"><img class="cover-mascot" src="assets/labchik/hello.webp" loading="lazy" width="512" height="512" alt=""></div>';
   if (id === 'pilot') return '<div class="cover pilot" aria-hidden="true"><div class="brief-art"><i></i><i></i><i><b>Заявка на проект</b><span></span><span></span><span></span><strong>?</strong></i></div></div>';
   const item = productMedia[id], frames = frame == null ? item.cover || [0] : [frame];
   return `<div class="cover case-cover${frames.length>1?' duo':''}" data-product="${id}" aria-hidden="true">${frames.map(i=>frameImage(item.frames[i])).join('')}</div>`;
 }
 function caseViewer(id) {
   const {frames,credit} = productMedia[id];
+  if (id === 'warPlans') return `<figure class="blueprint-view" data-product="warPlans" aria-label="${credit}">
+    <div class="blueprint-keys" role="group" aria-label="Схемы Warcraft II">
+      ${['Матч','Ядро','Отрисовка','Перегрузка'].map((name,i)=>`<button type="button" data-frame="${i}">${name}</button>`).join('')}
+    </div>
+    <div class="projection"></div>
+    <figcaption aria-live="polite" aria-atomic="true"></figcaption>
+  </figure>`;
   if (id === 'labchik') return `
     <figure class="viewer lab-tour" id="app-tour" data-product="labchik" tabindex="-1" aria-labelledby="tour-title">
       <h2 id="tour-title">Лабчик в телефоне</h2>
@@ -136,9 +154,9 @@ function videoFrame(file, name, poster) {
     <source src="assets/cases/${file}.mp4" type="video/mp4">
     <source src="assets/cases/${file}.webm" type="video/webm"></video>`;
 }
-function mountViewer(id) {
+function mountViewer(id, root = document.querySelector('#story .viewer')) {
   const {frames,credit,paired} = productMedia[id];
-  const root = document.querySelector('#story .viewer'), stage = root.querySelector('.projection');
+  const stage = root.querySelector('.projection');
   const thumbs = root.querySelectorAll('[data-frame]');
   let index = 0;
   function play(box) {
@@ -185,13 +203,14 @@ function mountViewer(id) {
   function select(n) {
     index = (n+frames.length)%frames.length;
     const frame = frames[index], [key,title,note,clip] = frame;
+    const previewClip = id === 'aurora' && index === 0;
     const duo = !!paired && key!=='owner';
     const other = frames[index+1] && frames[index+1][0]!=='owner' ? index+1 : index-1;
     stage.classList.toggle('duo',duo);
     const still = i=>`<button type="button" data-zoom="${i}" aria-label="Увеличить. ${frames[i][1]}">${frameImage(frames[i],true)}</button>`;
     stage.innerHTML = `<div class="projection-media">${still(index)}${duo?still(other):''}</div>
       <div class="projection-actions">
-        ${clip?`<button type="button" class="play-clip"><i aria-hidden="true"></i>Смотреть видео</button>`:''}
+        ${clip || previewClip ? `<button type="button" class="play-clip"><i aria-hidden="true"></i>${previewClip ? 'Смотреть обучение' : 'Смотреть видео'}</button>` : ''}
         <button type="button" class="round expand" aria-label="Увеличить текущий кадр">${svg('plus')}</button>
       </div>`;
     stage.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
@@ -200,7 +219,14 @@ function mountViewer(id) {
       enlarge();
     });
     stage.querySelector('.expand').onclick=()=>enlarge();
-    if (clip) stage.querySelector('.play-clip').onclick=()=>enlarge(true);
+    if (clip || previewClip) stage.querySelector('.play-clip').onclick=()=>{
+      if (previewClip) {
+        const videoIndex = frames.findIndex(frame=>frame[3]);
+        select(videoIndex);
+        thumbs[videoIndex].focus({preventScroll:true});
+      }
+      enlarge(true);
+    };
     thumbs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
     root.querySelector('figcaption').innerHTML=`<strong>${title}</strong><span>${note}</span><small>${credit}</small>`;
   }

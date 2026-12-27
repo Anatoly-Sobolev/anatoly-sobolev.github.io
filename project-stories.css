@@ -1,0 +1,194 @@
+/* Лабчик. Original expressions from the team's Telegram sticker pack. */
+.case-cover[data-product="labchik"] {position:relative}
+.case-cover[data-product="labchik"] img.cover-mascot {
+  position:absolute;left:50%;top:38%;translate:-50% -50%;width:auto;height:73%;object-fit:contain;
+  max-width:57%;filter:drop-shadow(0 6px 6px #10101b52)
+}
+.lab-avatar {position:absolute;inset:0;pointer-events:none}
+.lab-avatar .board-sticker {
+  position:absolute;left:50%;top:42%;translate:-50% -50%;width:32%;height:auto;
+  filter:drop-shadow(0 7px 5px #11111b60)
+}
+.lab-diagram figcaption {min-height:5.5em}
+.sticker-story,.war-blueprint {
+  display:grid;grid-template-columns:42fr 51fr;gap:7%;align-items:center;
+  padding-block:clamp(54px,6.4vw,112px)
+}
+.sticker-story h2,.war-blueprint h2 {
+  font-size:clamp(34px,3.55vw,64px);font-weight:550;letter-spacing:-.04em;
+  line-height:1.07;max-width:18ch;text-wrap:balance
+}
+.sticker-story p,.engine-copy p {
+  font-size:clamp(17px,1.42vw,24px);line-height:1.48;letter-spacing:-.023em;
+  max-width:48ch;text-wrap:pretty;margin-top:1.12em
+}
+.sticker-story>div,.engine-copy,.blueprint-view {min-width:0}
+.sticker-pack {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(5px,.75vw,16px);
+  margin-top:clamp(20px,2.4vw,40px);max-width:580px}
+.sticker-pack button {aspect-ratio:1;border-radius:22%;padding:3%;position:relative;
+  transition:background .22s}
+.sticker-pack button:hover {background:#e2e8eb}
+.sticker-pack button[aria-pressed=true] {background:#d2f3f5;box-shadow:inset 0 0 0 2px #007080}
+.sticker-mini {width:100%;height:auto}
+.sticker-story .sticker-hint {font-size:var(--ui);color:var(--dim);margin-top:1em}
+.sticker-stage {
+  width:100%;container-type:inline-size;isolation:isolate;position:relative;overflow:hidden;
+  background:#ceebea;border-radius:var(--frame-radius);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding-block:clamp(30px,3vw,60px)
+}
+.sticker-stage::before,.sticker-stage::after {
+  content:'';position:absolute;z-index:-1;top:38%;left:50%;translate:-50% -50%;
+  width:74%;aspect-ratio:1;border-radius:50%;border:1px solid #78bfc0
+}
+.sticker-stage::after {width:105%;border-color:#9dd6d5}
+.sticker-large {width:50%;max-width:360px;height:auto;filter:drop-shadow(0 12px 14px #23545b27);margin-bottom:3%}
+.sticker-stage figcaption {
+  position:relative;background:#fff;color:var(--ink);border-radius:16px;
+  padding:1.05em 1.28em;box-shadow:0 6px 18px #204a4714;font-size:clamp(16px,3.4cqw,22px);
+  width:82%;min-height:8.1em;line-height:1.4;text-wrap:pretty
+}
+.sticker-stage figcaption::before {content:'';position:absolute;bottom:100%;left:50%;translate:-50% 1px;
+  border-bottom:13px solid white;border-inline:13px solid transparent}
+.sticker-stage figcaption strong {display:block;color:#036774;font-size:.9em;font-weight:600;margin-bottom:.3em}
+.sticker-stage figcaption strong span {color:var(--dim);font-weight:440}
+.state-heading {display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;
+  margin-block:-.8em -.55em}
+.state-heading strong {font-weight:550;font-size:clamp(24px,2.18vw,41px);line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+.state-sticker {width:clamp(88px,9vw,145px);height:auto;flex-shrink:0}
+.lab-output ol {margin:clamp(18px,1.8vw,33px) 0 .4em}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes sticker-in {
+    from {opacity:.25;transform:translateY(7%) scale(.78) rotate(-8deg)}
+    62% {transform:translateY(-1%) scale(1.035) rotate(2deg)}
+    to {opacity:1;transform:none}
+  }
+  .state-sticker,.board-sticker,.sticker-large {animation:sticker-in .44s ease-out}
+  .sticker-stage figcaption {animation:frame-in .36s var(--ease)}
+  .sticker-mini {transition:transform .28s var(--ease)}
+  .sticker-pack button:hover img {transform:rotate(-6deg) scale(1.11)}
+}
+@media (max-width:940px) {
+  .sticker-story,.war-blueprint {gap:4%}
+  .sticker-stage figcaption {width:90%;font-size:16px}
+}
+@media (max-width:780px) {
+  .sticker-story,.war-blueprint {grid-template-columns:minmax(0,1fr);gap:24px;padding-block:46px}
+  .sticker-story h2,.war-blueprint h2 {max-width:24ch;font-size:clamp(30px,5vw,45px)}
+  .sticker-pack {max-width:410px;gap:8px}
+  .sticker-stage {align-items:center;justify-content:flex-start;flex-direction:row;gap:3%;padding:24px 4%}
+  .sticker-large {width:34%;margin:0;max-width:190px}
+  .sticker-stage figcaption {width:auto;flex:auto;min-height:8.8em;padding:1em;display:flex;flex-direction:column;justify-content:center}
+  .sticker-stage figcaption::before {border:10px solid transparent;border-right-color:white;
+    left:auto;right:100%;top:50%;bottom:auto;translate:1px -50%}
+  .sticker-stage::before,.sticker-stage::after {left:20%;top:50%}
+  .sticker-story .sticker-hint {font-size:14px}
+}
+@media (max-width:460px) {
+  .sticker-pack {gap:6px}
+  .sticker-story .sticker-stage {margin:0;width:100%;padding-block:20px}
+  .sticker-stage figcaption {font-size:15px;min-height:11em;padding:.9em}
+  .sticker-stage figcaption strong span {display:none}
+  .lab-avatar .board-sticker {width:33%;top:44%}
+  .state-sticker {width:78px}
+}
+@media (max-width:365px) {
+  .sticker-stage figcaption {min-height:12.4em;font-size:14px}
+  .state-sticker {width:67px}
+}
+
+/* Warcraft II. Keep the title in full and treat the source diagrams as technical plates. */
+.case-cover[data-product="aurora"] {background:#777985}
+.case-cover[data-product="aurora"] img {object-fit:cover}
+.viewer[data-product="aurora"] .projection {aspect-ratio:1386/633}
+.viewer[data-product="aurora"] .projection:has([src*="war-logic"]) {background:white}
+.viewer[data-product="aurora"] .projection-actions {inset:auto 10px 10px}
+.blueprint-view {--matte:white}
+.blueprint-keys {display:flex;align-items:center;width:100%;margin-bottom:16px;justify-content:space-between;
+  border-bottom:1px solid var(--line);gap:8px;flex-wrap:wrap}
+.blueprint-keys button {height:var(--hit);font-size:clamp(15px,1.3vw,21px);line-height:1;font-weight:510;
+  color:var(--dim);border-bottom:2px solid transparent;padding-inline:.15em}
+.blueprint-keys button:hover,.blueprint-keys button[aria-pressed=true] {color:var(--action)}
+.blueprint-keys button[aria-pressed=true] {border-color:var(--orange)}
+.blueprint-view .projection {aspect-ratio:1.55}
+.blueprint-view .projection img {width:100%;height:100%;filter:none}
+.blueprint-view figcaption {min-height:6.7em;margin-top:16px;font-size:clamp(16px,1.22vw,20px);line-height:1.4}
+.blueprint-view figcaption>* {display:block}
+.blueprint-view figcaption strong {font-weight:560;font-size:1.15em;margin-bottom:.3em}
+.blueprint-view figcaption span {color:var(--dim)}
+.blueprint-view figcaption small {font-size:.87em;color:var(--dim);margin-top:.45em}
+.engine-copy details,.render-notes {margin-top:1.4em}
+.engine-copy summary,.render-notes summary {width:fit-content;cursor:pointer;min-height:var(--hit);
+  line-height:1.5;padding:.5em 0;font-weight:525;font-size:clamp(16px,1.25vw,21px)}
+.engine-copy summary:hover {color:var(--action)}
+.render-notes summary:hover {color:#ff9968}
+.engine-copy details p,.render-notes p {margin-top:.4em;font-size:clamp(16px,1.26vw,20px)}
+.architecture .coordinates {grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:6%;margin-bottom:1.4em}
+.architecture .plane {display:block;width:100%;aspect-ratio:1400/639;max-width:none;border-radius:10px;isolation:isolate;
+  background:#24262d}
+.plane img {width:100%;height:100%;object-fit:cover;position:absolute;inset:0;z-index:-1}
+.architecture .plane::before,.architecture .plane::after {background:#ff935a}
+.architecture .plane i {border-color:white;box-shadow:0 0 0 5px #ff5b24a3}
+.architecture .plane:focus-visible {outline-offset:3px}
+.target-readout {display:flex;align-items:center;gap:6%;justify-content:space-between;margin-top:1.3em}
+.target-readout output {font-size:clamp(21px,2.1vw,36px);word-spacing:.06em;letter-spacing:-.03em}
+.target-readout p {font-size:clamp(15px,1.16vw,19px);line-height:1.35;max-width:29ch;margin:0}
+.architecture .pathway {display:block;position:relative;padding-left:28px}
+.architecture .pathway>div {position:relative;padding:0 0 24px;border:0}
+.architecture .pathway>div:not(:last-child)::after {content:'';position:absolute;top:11px;left:-23px;
+  height:100%;width:2px;background:#839ca8}
+.architecture .pathway>div:last-child {padding-bottom:0}
+.architecture .pathway>div::before {content:'';position:absolute;z-index:1;left:-28px;top:6px;
+  width:12px;height:12px;border-radius:50%;background:#c7410a;outline:4px solid #d5e4ec}
+.architecture .pathway small {margin:0 0 4px;font-size:var(--ui)}
+.architecture .pathway strong {font-size:clamp(20px,1.8vw,33px);letter-spacing:-.028em}
+.architecture .pathway p {max-width:38ch;line-height:1.35;margin:.38em 0 0;color:#303d44}
+.architecture .note {max-width:70ch;margin:0;color:#425460}
+.architecture + .match-clocks {margin-top:clamp(26px,4vw,82px)}
+.match-clocks .clock-intro {margin-top:1em;max-width:59ch;color:#e3e4e6}
+.match-clocks .clock-controls {margin-block:1.7em 1.15em}
+.match-clocks #load-explanation {min-height:0}
+.sampling {margin:1em 0 2.2em;display:grid;gap:14px}
+.sampling>div {display:flex;align-items:center;gap:12px;padding-right:10px;color:#fefefe}
+.sampling>div:last-child {color:#ff905b}
+.sampling span {width:6.2em;font-size:clamp(15px,1.25vw,20px)}
+.sampling i {flex:auto;height:2px;display:block;background:transparent;position:relative;
+  transform:translateX(var(--position));width:0}
+.sampling b {display:block;border-radius:50%;position:absolute;left:0;top:50%;width:16px;height:16px;
+  transform:translate(-50%,-50%);background:currentColor}
+.sampling>div {position:relative}
+.sampling>div::before {content:'';position:absolute;height:2px;background:#535962;left:calc(6.2em + 12px);
+  right:10px;top:50%;font-size:clamp(15px,1.25vw,20px)}
+@media (max-width:1000px) {
+  .architecture .coordinates {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:4%}
+  .target-readout {display:grid;gap:10px}
+  .target-readout p {max-width:100%}
+}
+@media (max-width:850px) {
+  .architecture .coordinates {grid-template-columns:minmax(0,1fr);gap:26px}
+  .architecture .pathway>div {padding-bottom:16px}
+  .architecture .pathway p {max-width:100%}
+  .architecture .lab-head {gap:16px}
+  .target-readout {margin-top:16px}
+  .blueprint-keys {gap:6px}
+  .blueprint-keys button {font-size:clamp(14px,3.8vw,17px)}
+  .blueprint-view figcaption {min-height:0}
+}
+@media (max-width:600px) {
+  .viewer[data-product="aurora"] .projection {background:#20212a}
+  .viewer[data-product="aurora"] .projection-actions {inset:auto 7px 7px}
+  .viewer[data-product="aurora"] .projection-actions .play-clip {
+    font-size:0;width:var(--hit);height:var(--hit);padding:0;gap:0;justify-content:center
+  }
+  .viewer[data-product="aurora"] .play-clip i {translate:4px 0}
+  .architecture + .match-clocks {margin-top:0}
+  .sampling {margin-bottom:1.4em}
+}
+@media (max-width:355px) {
+  .blueprint-keys {gap:2px}
+  .blueprint-keys button {font-size:13px;letter-spacing:-.03em;min-width:44px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .sampling {display:none}
+  .architecture .plane i,.architecture .plane::before,.architecture .plane::after {transition:none}
+}

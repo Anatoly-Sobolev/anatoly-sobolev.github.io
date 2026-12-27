@@ -238,7 +238,12 @@ new ResizeObserver(() => {
   if (!reader.hidden) document.body.style.setProperty('--bar-height', reader.offsetHeight + 'px');
 }).observe(reader);
 
+function releaseDiagrams() {
+  story.querySelector('#match-clocks')?.cleanup?.();
+}
+
 function openReader(id) {
+  releaseDiagrams();
   if (!chapter) {
     // When Back undoes the Home shortcut, keep the original launching screen.
     if (!home.hidden && history.state?.readingAt != null) shelf = history.state.originShelf || '';
@@ -267,7 +272,7 @@ function showChapter(w) {
       <div class="opener${viewer || lab ? ' case-opening' : ''}"><div class="wrap">
         <div class="headline">
           <h1 tabindex="-1">${w.title || w.name}</h1>
-          <div class="case-context"><span class="mobile-case-name">${lab ? '' : w.name+' · '}</span>${w.status || shortLabel[w.id]}</div>
+          <div class="case-context"><span class="mobile-case-name">${lab ? '' : w.name+(war ? '' : ' · ')}</span>${w.status || shortLabel[w.id]}</div>
           <p>${w.lead || w.intro}</p>
           <div class="case-links">
             <button type="button" class="read-on">${exampleActions[w.id] || 'О проекте'} ${svg('down')}</button>
@@ -281,9 +286,7 @@ function showChapter(w) {
       <div class="wrap">
         <dl class="facts">${[w.time,w.role,w.tools].map((value,i) =>
           `<div><dt>${facts[i]}</dt><dd>${value}</dd></div>`).join('')}</dl>
-        <section class="prose"><h2>${w.chapter || 'Гипотеза'}</h2><div>
-          ${w.body.slice(0,2).map(paragraph => `<p>${paragraph}</p>`).join('')}
-        </div></section>
+        ${illustratedStory(w)}
         <section class="experiment" id="try" tabindex="-1"></section>
         ${lab ? caseViewer(w.id) : ''}
         ${war ? optimizationChapter(w.links[0][0]) : ''}
@@ -297,8 +300,14 @@ function showChapter(w) {
     <div class="wrap onward">${nextProject(w)}</div>`;
   showReferences(story.querySelector('.result'), w.id);
   experiments[w.id]($('#try'));
-  if (lab) mountLabDiagram($('#story .lab-diagram'));
-  if (war) mountClockDemo($('#match-clocks'));
+  if (lab) {
+    mountLabDiagram($('#story .lab-diagram'));
+    mountStickers($('#story .sticker-story'));
+  }
+  if (war) {
+    mountViewer('warPlans', $('#story .blueprint-view'));
+    mountClockDemo($('#match-clocks'));
+  }
   if (viewer) mountViewer(w.id);
   if ($('.propose')) $('.propose').onclick = () => $('#discuss').click();
   if ($('[data-return]')) $('[data-return]').onclick = leave;
@@ -337,6 +346,7 @@ function restore(position) {
   });
 }
 function clearChapter() {
+  releaseDiagrams();
   chapter = '';
   dialog.onkeydown = null;
   story.hidden = true;
@@ -655,26 +665,43 @@ function compareProcesses(root) {
 
 function architecture(root) {
   root.classList.add('architecture');
-  root.innerHTML =
-    '<div class="lab-head"><h2>Как приказ попадает на экран</h2><div class="choices" role="group" aria-label="Устройство"><button>Компьютер</button><button>Телефон</button></div></div><div class="pathway" aria-live="polite"></div><p class="note">При запуске модуль Match соединяет ввод, ядро и отображение. Для сравнения я добавил мышь. На входе в ядро приказ одинаковый при любом способе ввода.</p>';
-  function draw(touch) {
-    root.querySelectorAll('.choices button').forEach((b, i) => b.setAttribute('aria-pressed', i === touch));
-    root.classList.toggle('touch', !!touch);
-    const node = (n, caption, description) =>
-      '<div><small>' + n + '</small><strong>' + caption + '</strong><p>' + description + '</p></div>';
-    root.querySelector('.pathway').innerHTML =
-      node(
-        'Ввод',
-        touch ? 'Касание' : 'Щелчок мыши',
-        touch ? 'Учитываем положение и масштаб карты под пальцем.' : 'Переводим положение курсора в координаты карты.',
-      ) +
-      svg('arrow') +
-      node('Ядро · Runtime', 'Приказ', 'В очередь попадает команда идти к цели. На следующем такте ядро ищет путь и обновляет состояние отряда.') +
-      svg('arrow') +
-      node('Отображение', 'WorldView', 'Модуль получает изменения из ядра. Он рисует новое положение отряда, когда пора обновить поле.');
+  root.innerHTML = `<div class="lab-head"><h2>Путь одного приказа</h2>
+      <div class="choices" role="group" aria-label="Устройство"><button>Компьютер</button><button>Телефон</button></div>
+    </div>
+    <div class="coordinates">
+      <div class="map-input">
+        <button type="button" class="plane" aria-label="Указать точку. Используйте стрелки для перемещения">
+          <img src="assets/cases/war-touch.webp" alt="" width="1400" height="639" loading="lazy"><i></i>
+        </button>
+        <div class="target-readout"><output></output><p>Укажите цель на снимке или сдвиньте метку стрелками.</p></div>
+      </div>
+      <div class="pathway" aria-live="polite">
+        <div><small>Ввод</small><strong></strong><p></p></div>
+        <div><small>Runtime</small><strong>Приказ в очереди</strong><p>На следующем такте ядро ищет путь к цели.</p></div>
+        <div><small>WorldView</small><strong>Кадр на экране</strong><p>Отрисовка получает новое положение отряда.</p></div>
+      </div>
+    </div>
+    <p class="note">Здесь я показываю перевод команды на условной сетке. Способ ввода меняется, приказ для ядра остаётся тем же.</p>`;
+  const flow = root.querySelector('.pathway');
+  const controls = root.querySelectorAll('.choices button');
+  function send() {
+    if (noMotion.matches) return;
+    flow.getAnimations({subtree:true}).forEach(a=>a.cancel());
+    flow.querySelectorAll('div').forEach((el,i)=>{
+      el.animate([{color:'var(--action)'},{color:'var(--action)',offset:.65},{color:'var(--ink)'}],
+        {duration:520, delay:i*280, easing:'ease-out'});
+      el.animate([{transform:'scale(.64)'},{transform:'scale(1.48)',offset:.4},{transform:'scale(1)'}],
+        {pseudoElement:'::before',duration:510,delay:i*280,easing:'ease-out'});
+    });
   }
-  root.querySelectorAll('.choices button').forEach((b, i) => (b.onclick = () => draw(i)));
-  coordinates(root);
+  function draw(touch) {
+    controls.forEach((b,i)=>b.setAttribute('aria-pressed',i===touch));
+    root.classList.toggle('touch',!!touch);
+    flow.querySelector('strong').textContent=touch?'Касание':'Щелчок мыши';
+    flow.querySelector('p').textContent=touch?'Учитываем положение и масштаб карты под пальцем.':'Переводим положение курсора в координаты карты.';
+  }
+  controls.forEach((b,i)=>b.onclick=()=>{draw(i);send()});
+  coordinates(root,send);
   draw(1);
 }
 
@@ -1060,12 +1087,8 @@ function gerund(root) {
     `<div lang="en">I enjoy <em>${words[i][0]}</em>.</div><p>${words[i][1]}</p>`);
 }
 
-function coordinates(root) {
-  const board = document.createElement('div');
-  board.className = 'coordinates';
-  board.innerHTML =
-    '<button class="plane" aria-label="Указать точку. Используйте стрелки для перемещения"><i></i></button><div><output></output><p>Укажите точку на сетке или переместите её стрелками. Эти координаты получит игровое ядро.</p></div>';
-  root.querySelector('.pathway').before(board);
+function coordinates(root,send) {
+  const board = root.querySelector('.coordinates');
   let x = 65,
     y = 39;
   const plane = board.querySelector('.plane');
@@ -1087,6 +1110,7 @@ function coordinates(root) {
       y = Math.round(((e.clientY - b.top) * 100) / b.height);
     }
     draw();
+    send();
   };
   plane.onkeydown = (e) => {
     if (!['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
@@ -1094,6 +1118,7 @@ function coordinates(root) {
     x += e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
     y += e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
     draw();
+    send();
   };
   draw();
 }
