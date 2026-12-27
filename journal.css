@@ -53,6 +53,11 @@
 .paired img:first-child { width: calc(35% - 2px); object-position: 50% 34%; }
 .paired img:nth-child(2) { width: calc(65% - 3px); left: auto; }
 .front-story .feature-images { aspect-ratio: 1.77; }
+/* Keep everyone in group portraits. */
+#records .event-thumb:has(img[src$="/fivedegrees.jpg"]),
+.feature-link .feature-images:has(img[src$="/fivedegrees.jpg"]),
+.field-work .field-photo:has(img[src$="/fivedegrees.jpg"]) {aspect-ratio:4/3;}
+#records .event-thumb:has(img[src$="/roundtable.jpg"]) {aspect-ratio:16/9;}
 .front-story .feature-caption {
   display: flex;
   gap: 16px;
@@ -140,6 +145,8 @@
   text-wrap: balance;
 }
 .field-work h2 { margin-block: .3em .42em; }
+.field-work figure {min-width:0;}
+.field-work figcaption {color:var(--dim);margin-top:.7em;font-size:clamp(14px,1.08vw,18px);line-height:1.4;}
 .field-work .text-link { margin-top: 1.4em; font-size: clamp(16px, 1.2vw, 20px); }
 .field-work[data-case="pilot"] .field-role { color: #a1380f; }
 .field-news {
@@ -153,8 +160,7 @@
 .field-news .feature-link:first-child { border-top:0; padding-top:0; }
 .field-news .feature-link:last-child { padding-bottom:0; }
 .field-news .feature-images { aspect-ratio: 1.55; }
-.feature-list img[src*="sibadi-stage"], #reel img[src*="sibadi-stage"],
-#records .subject img[src*="sibadi-stage"] { object-position: 50% 25%; }
+.feature-list img[src*="sibadi-stage"], #reel img[src*="sibadi-stage"] { object-position: 50% 25%; }
 
 /* Index by event and by publication. */
 .archive-shortcuts { display:flex; gap:clamp(20px, 2.8vw, 52px); align-items:center; flex-wrap:wrap; }
@@ -163,15 +169,6 @@
 #coverage, #photos { scroll-margin-top:72px; }
 #archive h2[tabindex="-1"] { outline:none; }
 #coverage h2 { font-size:clamp(36px,5.25vw,90px); }
-#records .subject:has(img) {
-  display: grid;
-  grid-template-columns: clamp(88px, 8.7vw, 160px) 1fr;
-  align-items: center;
-  gap: clamp(15px, 2vw, 32px);
-}
-#records .subject img {
-  width: 100%; aspect-ratio: 1.42; object-fit:cover; object-position:50% 36%; border-radius:10px;
-}
 .record-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
 #coverage h2, .report-press h2 { margin-bottom: clamp(28px, 3.2vw, 60px); }
 .press-list a {
@@ -402,8 +399,7 @@
   .paired img:nth-child(2) {width:calc(62% - 2px);}
   .field-link img {width:60px;}
   .field-link {font-size:15px;}
-  #records .subject:has(img) {grid-template-columns:minmax(0,1fr);}
-  #records .subject img {width:104px;aspect-ratio:1.6;}
+
   .press-list a {grid-template-columns:minmax(0,1fr) auto; gap:7px 14px;}
   .press-list a > span {display:flex;flex-wrap:wrap;gap:5px 12px;align-items:baseline;color:var(--dim);font-size:14px;}
    .press-list strong {grid-column:1;font-size:19px;line-height:1.32;text-wrap:pretty;}

@@ -169,7 +169,6 @@ const exampleActions = {
   'hack-in-home': 'Сравнить сценарии', aurora: 'Изменить нагрузку', karfogen: 'Рассмотреть деталь',
   optimization: 'Обменять маршруты', honour: 'Рассчитать добычу', khlop: 'Разобрать ход',
   'hack-afisha':'Сверить время', hologramma:'Проследить путь истории', english:'Разобрать фразу',
-  pilot:'Проверить гипотезу',
 };
 const noMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let chapter = '';
@@ -258,7 +257,8 @@ function showChapter(w) {
   renderReader(w.name);
   const viewer = Boolean(productMedia[w.id]);
   const lab = w.id === 'labchik', war = w.id === 'aurora', plan = w.id === 'pilot';
-  const illustration = lab ? labDiagram() : viewer ? caseViewer(w.id) : cover(w.id);
+  const demo = '<section class="experiment" id="try" tabindex="-1"></section>';
+  const illustration = plan ? demo : lab ? labDiagram() : caseViewer(w.id);
   const links = war ? w.links.slice(1) : w.links;
   const evidence = links.map(external).join('');
   const facts = plan ? ['Стадия','Контекст','Процесс'] :
@@ -266,16 +266,16 @@ function showChapter(w) {
   document.title = w.name + ' — Анатолий Соболев';
   story.innerHTML = `
     <article class="project-story" data-work="${w.id}">
-      <div class="opener${viewer || lab ? ' case-opening' : ''}"><div class="wrap">
+      <div class="opener case-opening"><div class="wrap">
         <div class="headline">
           <h1 tabindex="-1">${w.title || w.name}</h1>
           <div class="case-context">${w.status}</div>
           <p>${w.lead || w.intro}</p>
-          <div class="case-links">
+          ${plan ? '' : `<div class="case-links">
             <button type="button" class="read-on">${exampleActions[w.id] || 'О проекте'} ${svg('down')}</button>
             ${lab ? `<button type="button" class="text-link tour-link">Интерфейс ${svg('down')}</button>` : ''}
             ${war ? external(w.links[0]) : ''}
-          </div>
+          </div>`}
           ${w.projectEvent ? `<a href="${reportRoute(w.projectEvent,'team')}" class="case-team text-link">Работа команды ${svg('arrow')}</a>` : ''}
         </div>
         ${illustration}
@@ -284,7 +284,7 @@ function showChapter(w) {
         <dl class="facts">${[w.time,w.role,w.tools].map((value,i) =>
           `<div><dt>${facts[i]}</dt><dd>${value}</dd></div>`).join('')}</dl>
         ${illustratedStory(w)}
-        <section class="experiment" id="try" tabindex="-1"></section>
+        ${plan ? '' : demo}
         ${lab ? caseViewer(w.id) : ''}
         ${war ? optimizationChapter(w.links[0][0]) : ''}
         <section class="prose result"><h2>${w.body[2]}</h2><div>
@@ -309,7 +309,7 @@ function showChapter(w) {
     destination.scrollIntoView({ block: 'start', behavior: noMotion.matches ? 'instant' : 'smooth' });
     destination.focus({ preventScroll: true });
   }
-  $('.read-on').onclick = () => jumpToExample(war ? $('#match-clocks') : $('#try'));
+  if (!plan) $('.read-on').onclick = () => jumpToExample(war ? $('#match-clocks') : $('#try'));
   if (lab) $('.tour-link').onclick = () => jumpToExample($('#app-tour'));
   startOfPage();
 }
@@ -317,8 +317,7 @@ function showChapter(w) {
 // own focus and scroll positions, including a case reached through the catalogue.
 const homePosition = { y: 0, focus: null },
   libraryPosition = { y: 0, focus: null };
-let shelf = '',
-  surveyed = false;
+let shelf = '';
 function remember(position) {
   position.y = scrollY;
   position.focus = document.activeElement;
@@ -373,7 +372,6 @@ function showSheet(id, section) {
   $('.skip').hidden = true;
   library.hidden = false;
   shelf = id;
-  if (id === 'education') prepareSurvey();
   for (const el of sheets) el.hidden = el.id !== id;
   const page = document.getElementById(id);
   const heading = page.querySelector('h1');
@@ -777,14 +775,14 @@ function proposal(root) {
       'Посмотреть черновик',
     ],
     [
-      'Черновик помощника',
+      'Разбор ИИ',
       'Задача — бронирование с телефона. Данные о занятости — на бумаге. Неясно, кто будет обновлять расписание и что считать успешной бронью.',
       'Проверить вопросы',
     ],
-    ['Проверка куратора', 'Куратор проверяет список вопросов для встречи с заказчиком.', 'Собрать вопросы'],
+    ['Проверка', 'Куратор проверяет список вопросов для встречи с заказчиком.', 'Собрать вопросы'],
   ];
   root.innerHTML =
-    '<h2>Заявка на бронирование</h2><p class="note">Вымышленный пример. Черновик подготовлен заранее, данные никуда не отправляются.</p><div class="steps" role="group" aria-label="Этап заявки"></div><div class="paper"></div>';
+    '<h2>Заявка на бронирование</h2><p class="note">Вымышленный пример. Разбор подготовлен заранее.</p><div class="steps" role="group" aria-label="Этап заявки"></div><div class="paper"></div>';
   const area = root.querySelector('.paper'),
     nav = root.querySelector('.steps');
   nav.innerHTML = stages.map((s, i) => '<button>' + (i + 1) + '. ' + s[0] + '</button>').join('');
@@ -829,172 +827,6 @@ function proposal(root) {
   }
   nav.querySelectorAll('button').forEach((b, i) => (b.onclick = () => step(i)));
   step(0);
-}
-
-// Synthetic terrain. Cache the isolines and redraw only the moving section and its profile.
-function survey() {
-  const screen = $('.survey canvas'),
-    slider = $('#transect'),
-    output = $('#elevation');
-  const width = screen.width,
-    height = 670,
-    ctx = screen.getContext('2d');
-  const plate = document.createElement('canvas');
-  plate.width = width;
-  plate.height = height;
-  const pen = plate.getContext('2d');
-  function hill(x, y, cx, cy, dx, dy) {
-    return Math.exp(-(((x - cx) / dx) ** 2 + ((y - cy) / dy) ** 2));
-  }
-  function level(x, y) {
-    x = x / width;
-    y = y / height;
-    const u = x + 0.036 * Math.sin(y * 12 + x * 9) + 0.01 * Math.sin(y * 27 - x * 17);
-    const v = y + 0.075 * Math.sin(x * 11 - y * 2) + 0.02 * Math.sin(x * 20 + y * 17);
-    return (
-      85 +
-      92 * hill(u, v, 0.28, 0.24, 0.25, 0.3) +
-      102 * hill(u, v, 0.74, 0.72, 0.21, 0.33) +
-      47 * hill(u, v, 0.4, 0.89, 0.16, 0.29) +
-      60 * hill(u, v, 0.94, 0.13, 0.23, 0.44) -
-      25 * hill(u, v, 0.08, 0.7, 0.18, 0.28)
-    );
-  }
-  function line(c, x, y, u, v) {
-    c.beginPath();
-    c.moveTo(x, y);
-    c.lineTo(u, v);
-    c.stroke();
-  }
-  const spacing = 5,
-    z = [];
-  for (let y = 0; y <= height; y += spacing) {
-    z.push([]);
-    for (let x = 0; x <= width; x += spacing) z.at(-1).push(level(x, y));
-  }
-  // Linear edge intersections of successive contour levels in the sampled height field.
-  for (let h = 60; h <= 205; h += 4) {
-    pen.beginPath();
-    for (let j = 0; j < z.length - 1; j++) {
-      for (let i = 0; i < z[j].length - 1; i++) {
-        const a = z[j][i],
-          b = z[j][i + 1],
-          c = z[j + 1][i + 1],
-          d = z[j + 1][i];
-        if (h <= Math.min(a, b, c, d) || h > Math.max(a, b, c, d)) continue;
-        const x = i * spacing,
-          y = j * spacing;
-        const cross = [];
-        if (a < h !== b < h) cross.push([x + (spacing * (h - a)) / (b - a), y]);
-        if (b < h !== c < h) cross.push([x + spacing, y + (spacing * (h - b)) / (c - b)]);
-        if (c < h !== d < h) cross.push([x + (spacing * (h - d)) / (c - d), y + spacing]);
-        if (d < h !== a < h) cross.push([x, y + (spacing * (h - a)) / (d - a)]);
-        for (let k = 0; k < cross.length; k += 2) {
-          pen.moveTo(...cross[k]);
-          pen.lineTo(...cross[k + 1]);
-        }
-      }
-    }
-    pen.lineWidth = h % 20 === 0 ? 2.3 : 1.15;
-    pen.strokeStyle = h % 20 === 0 ? '#dce4da' : '#9da7a4';
-    pen.stroke();
-  }
-  pen.strokeStyle = '#ffffff9a';
-  pen.lineWidth = 1.5;
-  for (let x = 80; x < width; x += 160)
-    for (let y = 82; y < height; y += 160) {
-      line(pen, x - 7, y, x + 7, y);
-      line(pen, x, y - 7, x, y + 7);
-    }
-  for (const [x, y] of [
-    [288, 154],
-    [841, 475],
-    [149, 482],
-    [980, 126],
-  ]) {
-    pen.fillStyle = '#212524';
-    pen.fillRect(x - 9, y - 22, 100, 44);
-    pen.fillStyle = '#ebede7';
-    pen.beginPath();
-    pen.arc(x, y, 5, 0, Math.PI * 2);
-    pen.fill();
-    pen.font = '500 23px Golos, sans-serif';
-    pen.fillText(level(x, y).toFixed(1).replace('.', ','), x + 14, y + 8);
-  }
-  function profile() {
-    const cut = 37 + (Number(slider.value) / 100) * (height - 74);
-    ctx.fillStyle = '#212524';
-    ctx.fillRect(0, 0, width, screen.height);
-    ctx.drawImage(plate, 0, 0);
-    const accent = '#ff6833';
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = accent;
-    line(ctx, 0, cut, width, cut);
-    ctx.font = '600 25px Golos, sans-serif';
-    ctx.textAlign = 'center';
-    for (const [x, name] of [
-      [36, 'А'],
-      [width - 36, 'Б'],
-    ]) {
-      ctx.fillStyle = accent;
-      ctx.beginPath();
-      ctx.arc(x, cut, 25, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#16171b';
-      ctx.fillText(name, x, cut + 8);
-    }
-    ctx.strokeStyle = '#525855';
-    ctx.lineWidth = 1.3;
-    for (let gy = 722; gy <= 938; gy += 54) line(ctx, 35, gy, width - 35, gy);
-    for (let gx = 35; gx < width - 34; gx += 105) line(ctx, gx, 722, gx, 938);
-    let hi = -Infinity,
-      lo = Infinity;
-    ctx.beginPath();
-    for (let x = 0; x <= width; x += 2) {
-      const v = level(x, cut);
-      hi = Math.max(v, hi);
-      lo = Math.min(v, lo);
-      ctx.lineTo(35 + (x * (width - 70)) / width, 938 - (v - 50) * 1.44);
-    }
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 4;
-    ctx.stroke();
-    ctx.lineTo(width - 35, 938);
-    ctx.lineTo(35, 938);
-    ctx.closePath();
-    const wash = ctx.createLinearGradient(0, 740, 0, 950);
-    wash.addColorStop(0, '#ff642daa');
-    wash.addColorStop(1, '#ff57220a');
-    ctx.fillStyle = wash;
-    ctx.fill();
-    ctx.fillStyle = '#d2d7d4';
-    ctx.fillText('А', 35, 978);
-    ctx.fillText('Б', width - 35, 978);
-    ctx.fillText('Перепад высот  ' + (Math.round(hi) - Math.round(lo)) + ' м', width / 2, 978);
-    output.textContent = Math.round(lo) + ' – ' + Math.round(hi) + ' м';
-  }
-  function drag(e) {
-    const bounds = screen.getBoundingClientRect();
-    const y = ((e.clientY - bounds.top) * screen.height) / bounds.height;
-    slider.value = String(Math.round(((y - 37) / (height - 74)) * 100));
-    profile();
-  }
-  screen.onpointerdown = (e) => {
-    if (e.button !== 0) return;
-    screen.setPointerCapture(e.pointerId);
-    drag(e);
-  };
-  screen.onpointermove = (e) => {
-    if (screen.hasPointerCapture(e.pointerId)) drag(e);
-  };
-  slider.oninput = profile;
-  profile();
-}
-function prepareSurvey() {
-  if (!surveyed) {
-    surveyed = true;
-    document.fonts.ready.then(survey);
-  }
 }
 
 // Short exhibits below the lead stories use local material, without remote previews.

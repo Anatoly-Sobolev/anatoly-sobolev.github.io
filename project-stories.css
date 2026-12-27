@@ -73,6 +73,14 @@
 /* Warcraft II. Keep the title in full and treat the source diagrams as technical plates. */
 .case-cover[data-product="aurora"] {background:#777985}
 .case-cover[data-product="aurora"] img {object-fit:cover}
+.case-cover.frame-preview[data-product="aurora"] {background:#101010;aspect-ratio:1400/639}
+.case-cover.frame-preview[data-product="aurora"] img {object-fit:contain}
+#practice .frame-preview[data-product="aurora"] {background:#fff;aspect-ratio:1.72}
+:is(.event-thumb,.feature-images):has(img[src$="/war-touch.webp"]) {aspect-ratio:1400/639;background:#101010}
+:is(.event-thumb,.feature-images) img[src$="/war-touch.webp"] {object-fit:contain}
+@media (hover:hover) {
+  :is(a,.field-work):hover .frame-preview img {transform:none}
+}
 .viewer[data-product="aurora"] .projection {aspect-ratio:1386/633}
 .viewer[data-product="aurora"] .projection:has([src*="war-logic"]) {background:white}
 .viewer[data-product="aurora"] .projection-actions {inset:auto 10px 10px}

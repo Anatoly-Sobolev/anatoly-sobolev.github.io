@@ -15,55 +15,13 @@ function eventSections(id) {
   return pages;
 }
 
-// Small axonometric illustrations for events without a cleared photograph.
+// A project screen, a document or a model can illustrate an event without a photograph.
 function eventArt(id) {
   const {art, document:doc, example} = reports[id];
   if (art === 'project') return frameImage(productMedia[example?.project || eventRecord(id).project].frames[example?.frame ?? 0]);
   if (doc) return `<img src="assets/events/${doc.file}.jpg" alt="${doc.title}" loading="lazy">`;
   if (art === 'bolt') return '<img src="assets/events/karfogen-bolt.png" alt="Модель болта М8 в STE Slicer" loading="lazy">';
-  const block = (x,y,w,d,h,color = '#fbfbf9',side = '#bbc0c5',front = '#d9dcdf') =>
-    `<g transform="translate(${x} ${y})">
-      <path d="M0 0l${w} ${w/2}v${h}l-${w} -${w/2}Z" fill="${front}"/>
-      <path d="M${w} ${w/2}l${d} -${d/2}v${h}l-${d} ${d/2}Z" fill="${side}"/>
-      <path d="M0 0l${d} -${d/2} ${w} ${w/2} -${d} ${d/2}Z" fill="${color}"/></g>`;
-  const orange = ['#ff641c','#ce3500','#f0490c'], black = ['#393b3e','#181a1d','#27292e'];
-  const plane = (x,y,content) => `<g transform="matrix(1 .5 1 -.5 ${x} ${y})">${content}</g>`;
-  const stairs = Array.from({length:8},(_,i) => block(115+i*39,315-i*34,86,39,12+i*14.5,...(i === 7 ? orange : []))).join('');
-  const key = (x,y,col) => block(x,y,45,45,12,...col);
-  const plots = {
-    jury: stairs + '<path d="M447 80V22h-3v58Z" fill="#222"/><path d="m446 22 52 21-52 7Z" fill="#ff5014" stroke="none"/>',
-    demo: [0,1,2].map((v) => {
-      const x=84+v*108, y=182+v*54;
-      return block(x,y,95,124,49,...(v===1 ? orange : [])) +
-        block(x+96,y-143,95,15,95,...(v===1 ? orange : [])) +
-        `<g transform="matrix(1 .5 0 1 ${x+96} ${y-143})" stroke="none" fill="${v===1 ? 'white' : '#242527'}">
-          <rect x="14" y="16" width="31" height="27"/><rect x="14" y="57" width="63" height="5"/><rect x="14" y="68" width="46" height="3"/></g>` +
-        block(x+56,y-36,42,38,12,...black);
-    }).join(''),
-    ux: block(82,245,143,324,20,...black) + plane(82,245,
-      `<rect x="7" y="7" width="129" height="310" rx="8" fill="#fafafa"/>
-       <rect x="20" y="25" width="103" height="30" rx="6" fill="#ff5014" stroke="none"/>
-       <path d="M22 215H73M22 204H119M22 193H98M22 123H112M22 112H80M22 101H109" stroke="#424444" stroke-width="4"/>
-       <path d="M21 300H57" stroke="#222" stroke-width="6"/><circle cx="112" cy="298" r="7" fill="#ff5014"/>`)
-       + block(196,172,140,100,6) + plane(196,172,'<circle cx="70" cy="50" r="32" fill="#ff5014" stroke="none"/><path d="M63 65V35L82 50Z" fill="white" stroke="none"/>'),
-    game: block(100,196,200,200,25,...black) + block(100,185,200,200,20) +
-      key(148,185,black) + key(248,135,black) + key(198,160,black) + key(248,185,black) + key(148,135,black) +
-      block(371,183,42,42,21,...orange) + block(425,156,42,42,21,...orange),
-    mvp: block(100,200,200,200,14,...black) +
-      block(128,197,122,120,40) + block(254,134,48,120,40,...orange) +
-      block(251,257,125,48,40) + block(378,194,44,48,40) +
-      plane(128,197,'<circle cx="60" cy="60" r="36" fill="#222"/><path d="M47 40V80L80 60Z" fill="#fff" stroke="none"/>'),
-    idea: block(90,198,200,210,14) + block(90,170,200,210,4,...black) +
-      block(90,140,200,210,4) +
-      plane(90,140,'<path d="M45 42H146V154H48V44M45 42L146 154M45 154L146 42" stroke="#babec3" fill="none" stroke-width="2"/><circle cx="45" cy="42" r="9" fill="#222"/><circle cx="146" cy="154" r="9" fill="#222"/><circle cx="45" cy="154" r="9" fill="#222"/><circle cx="146" cy="42" r="9" fill="#222"/>') +
-      block(234,84,55,55,55,...orange),
-    note: block(115,220,146,224,40) + block(115,192,146,224,4,...orange) +
-      block(115,160,146,224,4) + plane(115,160,'<path d="M24 175H84M24 140H120M24 110H98M24 80H118" stroke-width="7" stroke="#202122"/>'),
-  };
-  return `<svg class="event-art" viewBox="0 0 600 400" aria-hidden="true">
-    <g fill="#242527" opacity=".12"><ellipse cx="314" cy="314" rx="188" ry="25"/></g>
-    <g stroke="#666b72" stroke-width=".95" stroke-linejoin="round">${plots[art] || plots.note}</g>
-  </svg>`;
+  return '';
 }
 
 function heroArt(id) {
@@ -78,9 +36,7 @@ function heroArt(id) {
     ${eventArt(id)}<span class="round">${svg('plus')}</span></button><figcaption>${item.document.caption}</figcaption></figure>`;
   if (item.art === 'bolt') return `<figure><button class="journal-photo component-image" data-component aria-label="Увеличить модель">${eventArt(id)}
     <span class="round">${svg('plus')}</span></button><figcaption>Модель болта M8 в STE Slicer · Кадр из презентации Karfogen</figcaption></figure>`;
-  const captions = {mvp:'Первый рабочий сценарий',idea:'Проработка идеи проекта',jury:'Восемь недель работы над игрой', game:'Управление в игре', ux:'Прототипирование мобильного интерфейса',
-    demo:'Стендовая защита проектов'};
-  return `<figure><div class="art-plate">${eventArt(id)}</div><figcaption>Иллюстрация${captions[item.art] ? ' · ' + captions[item.art] : ''}</figcaption></figure>`;
+  return '';
 }
 
 function documentControls(doc) {
@@ -127,9 +83,14 @@ function selectedSources(id,hasMaterials) {
 
 function overview(id,hasMaterials) {
   const item = reports[id], event = eventRecord(id), doc = item.document;
-  return `<header class="report-hero wrap">
-    <div class="report-lead"><div class="field-role">${item.label} <span class="feature-date">${event.date}</span></div>
-      <h1 tabindex="-1">${item.title}</h1><p>${item.lead}</p>
+  const media = heroArt(id);
+  return `<header class="report-hero wrap${media ? '' : ' report-brief'}">
+    <div class="report-lead"><div class="report-heading">
+      <div class="field-role">${item.label} <span class="feature-date">${event.date}</span></div>
+      <h1 tabindex="-1">${item.title}</h1>
+    </div>
+    <div class="report-summary">
+      <p>${item.lead}</p>
       <div class="report-role"><strong>${item.role}</strong>${item.place ? '<span>'+item.place+'</span>' : ''}
         ${item.endorsement ? '<a href="'+item.endorsement+'" target="_blank" rel="noopener noreferrer">«ОС Аврора» о моей роли '+svg('out')+'</a>' : ''}</div>
       <div class="hub-actions">
@@ -137,7 +98,7 @@ function overview(id,hasMaterials) {
         ${item.talk ? `<a class="text-link" href="${reportRoute(id,'materials')}">Тема и источники ${svg('arrow')}</a>` : ''}
         ${doc ? `<button class="paper-button" data-document aria-label="Открыть документ. ${doc.title}"><img src="assets/events/${doc.file}.jpg" alt="">${doc.short} ${svg('plus')}</button>` : ''}
       </div>
-    </div>${heroArt(id)}
+    </div></div>${media}
   </header>
   <div class="wrap report-body">${item.byline ? authorLink(id) : ''}${selectedSources(id,hasMaterials)}${nextStory(id)}</div>`;
 }

@@ -10,7 +10,15 @@
   column-gap: clamp(44px, 6vw, 105px);
   align-items: center;
 }
-.learning-intro .survey {width: 100%; max-width: 650px; justify-self: center;}
+.subject-summary caption {
+  text-align: left;
+  text-wrap: balance;
+  font-size: clamp(23px, 2vw, 34px);
+  font-weight: 560;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  padding-bottom: .65em;
+}
 .lesson-copy h1, .lesson-copy h2, .grade-title h1, .practice-page .field-intro h1 {
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -61,7 +69,7 @@
   line-height: 1;
   font-weight: 575;
 }
-.record-link span {flex: 1;}
+.record-link > span {flex: 1;}
 .record-link small {
   display: block;
   margin-top: .32em;
@@ -84,8 +92,6 @@
 .study-links a:last-child {border-bottom: 1px solid var(--line);}
 .applied-work {margin-top: 0; font-size: clamp(18px, 1.65vw, 26px);}
 .applied-work a {padding-block: 1.15em;}
-.study-next {display: inline-block; font-weight: 550; margin-top: 14px; padding-block: .65em; color: var(--action);}
-.study-next .icon {display: inline-block; vertical-align: middle; margin-left: .55em;}
 /* The two facing pages contain the progress diary and the actual drill. */
 .language-story {grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);}
 .book-lab {
@@ -215,7 +221,7 @@
 }
 @media (max-width: 850px) {
   .learning-intro, .study-row, .grade-title {grid-template-columns: minmax(0,1fr); gap: 28px;}
-  .study .survey, .book-lab {max-width: 590px;}
+  .book-lab {max-width: 590px;}
   .practice-page .field-intro h1 {font-size: min(8.65vw, 58px);}
   .study h1, .grade-page h1 {font-size: clamp(37px, 9.3vw, 64px);}
   .study h2, .study-onward {font-size: clamp(30px, 7.3vw, 46px);}

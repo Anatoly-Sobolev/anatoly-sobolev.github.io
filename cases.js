@@ -93,11 +93,11 @@ const productMedia = {
     ],
   },
   english: {
-    credit: 'Страницы My English Fluency', cover: [0,1], paired: true,
+    credit: 'Страницы My English Fluency', cover: [0,2], paired: true,
     frames: [
-      ['book-grammar', 'Страница 43', 'Утверждение, отрицание и вопрос стоят рядом. Читатель видит, где меняется порядок слов.'],
-      ['book-diary', 'Страница 68', 'В дневнике читатель отмечает, какие конструкции уже повторил и сколько раз.'],
-      ['book-drill', 'Страница 69', 'Упражнение начинается с короткой фразы I am here. Дальше нужно изменить лицо, время и форму высказывания.'],
+      ['book-grammar', 'Формы глагола to be · стр. 43', 'Утверждение, отрицание и вопрос стоят рядом. Читатель видит, где меняется порядок слов.'],
+      ['book-diary', 'Дневник прогресса · стр. 68', 'В дневнике читатель отмечает, какие конструкции уже повторил и сколько раз.'],
+      ['book-drill', 'Упражнение I am here · стр. 69', 'Упражнение начинается с короткой фразы I am here. Дальше нужно изменить лицо, время и форму высказывания.'],
     ],
   },
 };
@@ -110,10 +110,10 @@ function frameImage(frame, eager=false) {
   return `<img src="${frameFile(frame[0])}" alt="${frame[1]}" decoding="async" loading="${eager?'eager':'lazy'}">`;
 }
 function cover(id, frame) {
-  if (id === 'labchik') return '<div class="cover case-cover" data-product="labchik" aria-hidden="true"><img src="assets/labchik.svg" alt="" loading="lazy" decoding="async"></div>';
-  if (id === 'pilot') return '<div class="cover pilot" aria-hidden="true"><div class="brief-art"><i></i><i></i><i><b>Заявка на проект</b><span></span><span></span><span></span><strong>?</strong></i></div></div>';
-  const item = productMedia[id], frames = frame == null ? item.cover || [0] : [frame];
-  return `<div class="cover case-cover${frames.length>1?' duo':''}" data-product="${id}" aria-hidden="true">${frames.map(i=>frameImage(item.frames[i])).join('')}</div>`;
+  if (id === 'labchik' && frame == null) return '<div class="cover case-cover" data-product="labchik" aria-hidden="true"><img src="assets/labchik.svg" alt="" loading="lazy" decoding="async"></div>';
+  const item = productMedia[id];
+  const frames = frame == null ? item.cover || [0] : [frame].flat();
+  return `<div class="cover case-cover${frames.length>1?' duo':''}${frame != null ? ' frame-preview' : ''}" data-product="${id}" aria-hidden="true">${frames.map(i=>frameImage(item.frames[i])).join('')}</div>`;
 }
 function caseViewer(id) {
   const {frames,credit} = productMedia[id];
@@ -205,7 +205,8 @@ function mountViewer(id, root = document.querySelector('#story .viewer')) {
     const frame = frames[index], [key,title,note,clip] = frame;
     const previewClip = id === 'aurora' && index === 0;
     const duo = !!paired && key!=='owner';
-    const other = frames[index+1] && frames[index+1][0]!=='owner' ? index+1 : index-1;
+    const other = key === 'book-grammar' ? 2 :
+      frames[index+1] && frames[index+1][0]!=='owner' ? index+1 : index-1;
     stage.classList.toggle('duo',duo);
     const still = i=>`<button type="button" data-zoom="${i}" aria-label="Увеличить. ${frames[i][1]}">${frameImage(frames[i],true)}</button>`;
     stage.innerHTML = `<div class="projection-media">${still(index)}${duo?still(other):''}</div>

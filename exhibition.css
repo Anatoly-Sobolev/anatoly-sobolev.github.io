@@ -491,24 +491,6 @@
     border-top: 1px solid var(--line);
   }
 }
-.survey canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  touch-action: pan-x pinch-zoom;
-  cursor: ns-resize;
-  background: #212524;
-  border-radius: 13px;
-}
-.survey figcaption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: clamp(18px, 1.5vw, 26px);
-  font-weight: 525;
-  margin: 19px 0 3px;
-}
-.survey output,
 .minimum b,
 .process {
   font-variant-numeric: tabular-nums;
@@ -520,11 +502,6 @@ input[type='range'] {
   margin: 8px 0;
   height: 22px;
 }
-.survey small {
-  display: block;
-  color: var(--dim);
-  font-size: clamp(14px, 1.05vw, 17px);
-}
 
 #achievements {
   padding-top: 0;
@@ -535,15 +512,6 @@ input[type='range'] {
   .minimum {
     grid-template-columns: 100%;
     gap: 30px;
-  }
-
-  .survey {
-    max-width: 620px;
-  }
-}
-@media (max-width: 650px) {
-  .survey figcaption {
-    font-size: 17px;
   }
 }
 
@@ -1035,59 +1003,25 @@ html:has(#reader:not([hidden])) {scroll-padding-top:0;}
   font-size: 18px;
   font-weight: 535;
 }
-.brief-art,
-.brief-art i {
-  position: absolute;
-  inset: 0;
-}
-.pilot {
-  background: #2c2d30;
-}
-.brief-art {
-  inset: 13% 22%;
-}
-.brief-art i {
-  background: #edece9;
-  box-shadow: 0 2cqw 6cqw #0004;
-  transform: rotate(-14deg);
-  border-radius: 1cqw;
-}
-.brief-art i + i {
-  background: #f5571e;
-  transform: rotate(11deg);
-}
-.brief-art i:last-child {
-  background: #fff;
-  transform: rotate(-3deg);
-  padding: 6cqw 5cqw;
-  font-size: 4.7cqw;
-  font-style: normal;
-  line-height: 1.1;
-  letter-spacing: -0.054em;
-}
-.brief-art span {
-  display: block;
-  margin-top: 3.5cqw;
-  height: 1.3cqw;
-  background: #c7c6c3;
-}
-.brief-art span + span {
-  width: 70%;
-}
-.brief-art strong {
-  line-height: 1;
-  display: block;
-  font-size: 22cqw;
-  font-weight: 520;
-  color: var(--orange);
-  margin-top: 4cqw;
-}
-.proposal {
+.opener .proposal {
   background: #e8e8e5;
+  padding: clamp(20px, 2.45vw, 42px);
+  min-width: 0;
+}
+.proposal h2 {
+  font-size: clamp(26px, 2.35vw, 42px);
+  max-width: 100%;
 }
 .proposal .note {
-  margin: 1em 0 2em;
+  margin: .85em 0 1.3em;
+  color: #51555a;
 }
+.proposal .paper {padding: clamp(18px, 2.1vw, 38px);}
+.proposal .paper p, .proposal li {font-size: clamp(17px, 1.32vw, 22px);}
+.proposal .paper ol {padding-inline-start: 1.35em;}
+.proposal .paper li {margin-top: .6em;}
+.proposal .steps {gap: 4px clamp(14px, 1.7vw, 28px);font-size: clamp(15px, 1.17vw, 20px);}
+.proposal .steps button:not([aria-pressed=true]) {color: #51555a;}
 .steps {
   display: flex;
   flex-wrap: wrap;
@@ -1153,9 +1087,6 @@ html:has(#reader:not([hidden])) {scroll-padding-top:0;}
   }
   .opener .cover {
     aspect-ratio: 1.6;
-  }
-  .opener .pilot {
-    aspect-ratio: 1.12;
   }
   .headline h1,
   .cinematic h1 {
@@ -1302,10 +1233,10 @@ html:has(#reader:not([hidden])) {scroll-padding-top:0;}
     font-size: 15px;
     gap: 10px;
   }
-  .steps {
-    display: grid;
-    gap: 0;
-    justify-items: start;
+  .proposal .steps {
+    gap: 4px 10px;
+    justify-content: space-between;
+    font-size: clamp(14px, 3.8vw, 16px);
   }
   .steps button {
     padding: 6px 0;

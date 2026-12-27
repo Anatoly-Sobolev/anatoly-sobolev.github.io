@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
   <head>
-    <meta name="site-assets" content="a28baeab5af663fa904a" />
+    <meta name="site-assets" content="d75d2095df25154936d4" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f5f5f3" />
@@ -22,23 +22,23 @@
     <link rel="icon" href="assets/as.svg" />
     <link rel="preload" href="assets/as-set0.webp" as="image" />
     <link rel="stylesheet" href="site.css?v=4c80afdecec0" />
-    <link rel="stylesheet" href="exhibition.css?v=c5f735112989" />
-    <link rel="stylesheet" href="journal.css?v=7674c1b5a084" />
-    <link rel="stylesheet" href="hubs.css?v=93324c003947" />
+    <link rel="stylesheet" href="exhibition.css?v=adee51c65436" />
+    <link rel="stylesheet" href="journal.css?v=e90a6959b3bc" />
+    <link rel="stylesheet" href="hubs.css?v=b05efc6f2802" />
     <link rel="stylesheet" href="cases.css?v=0114e47d9baa" />
-    <link rel="stylesheet" href="engineering.css?v=438bf83520f5" />
-    <link rel="stylesheet" href="project-stories.css?v=daafd82e8c27" />
-    <link rel="stylesheet" href="education.css?v=a20f0c848e47" />
+    <link rel="stylesheet" href="engineering.css?v=c09b0f240deb" />
+    <link rel="stylesheet" href="project-stories.css?v=558db80def84" />
+    <link rel="stylesheet" href="education.css?v=08e7291c4f8a" />
     <script defer src="portfolio.js?v=fcdfa69149cf"></script>
     <script defer src="brand/feed.js?v=14da640915cf"></script>
-    <script defer src="events.js?v=d6813ee96f79"></script>
-    <script defer src="cases.js?v=ae19b5664db6"></script>
-    <script defer src="journal.js?v=70d441f8fde0"></script>
-    <script defer src="hubs.js?v=d1594c9e10d6"></script>
+    <script defer src="events.js?v=11efa55116db"></script>
+    <script defer src="cases.js?v=44d45f59b016"></script>
+    <script defer src="journal.js?v=a42aaa9c11cf"></script>
+    <script defer src="hubs.js?v=42805c01379c"></script>
     <script defer src="roller.js?v=a578f23fbc5c"></script>
     <script defer src="engineering.js?v=142537ac92c3"></script>
     <script defer src="education.js?v=ade4ece3d6f4"></script>
-    <script defer src="exhibition.js?v=5932482ca626"></script>
+    <script defer src="exhibition.js?v=d95084c2ac23"></script>
     <script defer src="vendor/module.js?v=b1af321b40df"></script>
   </head>
   <body id="top">
@@ -124,7 +124,7 @@
               </nav>
             </div>
             <div class="scroll-invite" aria-hidden="true">
-              <i></i><span>Прокрутите, чтобы разобрать модель</span>
+              <i></i><span>Прокрутите, чтобы увидеть три уровня опыта</span>
             </div>
           </div>
           <div class="instrument" aria-label="Интерактивная модель AS-01" role="group">
@@ -132,7 +132,7 @@
               id="stage"
               tabindex="0"
               role="group"
-              aria-label="Модель AS-01. Используйте стрелки для вращения, Enter для разборки и Home для возврата. При прокрутке модель раскрывается от основания к верхнему модулю. Выберите модуль, чтобы перейти к примеру."
+              aria-label="Модель AS-01. Три модуля показывают образование, технические навыки и опыт управления. Используйте стрелки для вращения, Enter для разборки и Home для возврата. При прокрутке модель раскрывается от основания к верхнему модулю. Выберите модуль, чтобы перейти к примеру."
               aria-describedby="hint"
             >
               <div class="shadow"></div>
@@ -341,41 +341,23 @@
         <div class="learning-intro">
           <div class="lesson-copy">
             <h1 tabindex="-1">От геодезии до&nbsp;ИИ</h1>
-            <p>Моя инженерная подготовка началась в ОмГАУ. Я изучал инженерную геодезию, математику, физику и теорию вероятностей. На практике учился рассчитывать координаты по результатам полевых измерений и оценивать погрешность.</p>
-            <p>На пятом курсе я ушёл из ОмГАУ, не завершив обучение. По всем дисциплинам с оценкой у меня «отлично».</p>
+            <p>В ОмГАУ я изучал инженерную геодезию. По результатам полевых измерений учился рассчитывать координаты и оценивать погрешность. Для этого нужны были математика, физика и теория вероятностей.</p>
+            <p>На пятом курсе я ушёл из ОмГАУ, не завершив обучение. В справке <b data-mark-count></b> оценок «отлично» и <b data-pass-count></b> зачётов.</p>
             <a class="record-link" href="#grades">
               <strong data-average></strong>
-              <span>Средний балл в ОмГАУ<small>Открыть все оценки</small></span>
+              <span>Средний балл в ОмГАУ<small>Все <span data-transcript-count></span> записей из справки</small></span>
               <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
             </a>
           </div>
-          <figure class="survey">
-            <canvas width="1120" height="1000" role="img"
-              aria-label="Учебная модель рельефа. На карте отмечена линия АБ, под ней профиль высот."></canvas>
-            <figcaption>
-              <label for="transect">Разрез рельефа</label><output for="transect" id="elevation"></output>
-            </figcaption>
-            <input type="range" min="0" max="100" value="44" id="transect" aria-label="Положение разреза рельефа" />
-            <small>Передвиньте линию АБ и сравните высоты на учебной карте.</small>
-          </figure>
-        </div>
-
-        <section class="study-row study-results">
-          <div class="lesson-copy">
-            <h2>Математика и&nbsp;геодезия</h2>
-            <p>В ОмГАУ я изучал математическую обработку измерений и моделирование пространственных данных. Для расчёта координат важно учитывать точность каждого измерения. Более точным наблюдениям придают больший вес.</p>
-            <p>В средний балл вошли <b data-mark-count></b> оценок. Ещё <b data-pass-count></b> зачётов указаны отдельно.</p>
-          </div>
           <div class="study-extract">
             <table class="academic-table subject-summary">
-              <caption class="sr">Шесть дисциплин ОмГАУ. Повторные записи собраны по названию.</caption>
+              <caption>Математика, физика и геодезия</caption>
               <thead><tr><th scope="col">Дисциплина</th><th scope="col"><abbr title="Зачётные единицы">З. е.</abbr></th><th scope="col">Результаты</th></tr></thead>
               <tbody id="core-subjects"></tbody>
             </table>
-            <p class="study-note">Зачётные единицы по предмету сложены. Оценки и зачёты идут в порядке справки.</p>
-            <a class="study-next" href="#grades">Все <span data-transcript-count></span> записей из справки <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <p class="study-note">Шесть дисциплин из справки ОмГАУ. Зачётные единицы по каждому предмету суммированы. В средний балл входят только оценки.</p>
           </div>
-        </section>
+        </div>
 
         <section class="study-row language-story">
           <div class="lesson-copy">
