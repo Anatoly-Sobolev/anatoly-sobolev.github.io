@@ -3,6 +3,9 @@
 !/.gitignore
 !/.gitattributes
 !/.nojekyll
+!/CNAME
+!/robots.txt
+!/sitemap.xml
 !/*.html
 !/*.css
 !/*.js
