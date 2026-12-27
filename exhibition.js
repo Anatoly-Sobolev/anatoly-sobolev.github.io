@@ -207,7 +207,7 @@ function startOfPage() {
   window.scrollTo({top:0, behavior:'instant'});
   trackProgress();
 }
-// On a phone the floating shortcut shares the tool row while the device is pinned.
+// Keep the back-to-top shortcut beside the pinned model on small screens.
 new IntersectionObserver(([entry]) => {
   homeTop.classList.toggle('beside-model', entry.intersectionRatio >= .98);
 }, {threshold:[.98]}).observe(instrument);
@@ -384,7 +384,7 @@ function showSheet(id, section) {
   const page = document.getElementById(id);
   const heading = page.querySelector('h1');
   document.title = heading.textContent.trim() + ' — Анатолий Соболев';
-  renderReader(heading.textContent.trim());
+  renderReader(heading.textContent.trim(), archivePages.has(id) ? archiveTabs(id) : '', 'Разделы архива');
   if (fromShortcut) {
     const link = Array.from(page.querySelectorAll('a')).find(a => a.href === history.state.shelfLink);
     restore({y:history.state.shelfAt, focus:link || reader.querySelector('.reader-home')});
@@ -392,7 +392,7 @@ function showSheet(id, section) {
   else if (returning) restore(libraryPosition);
   else {
     startOfPage();
-    if (['photos', 'coverage', 'study-it'].includes(section)) jumpToSection(section);
+    if (section === 'study-it') jumpToSection(section);
   }
 }
 function enter(w, trigger) {
@@ -444,7 +444,7 @@ function leave() {
       syncRoute();
       return;
     }
-    const destination = chapter.startsWith('event/') || shelf === 'archive' ? '#events'
+    const destination = chapter.startsWith('event/') || archivePages.has(shelf) ? '#events'
       : shelf === 'teams' ? '#leadership' : shelf === 'practice' ? '#engineering'
       : shelf === 'education' ? '#foundation' : '#projects';
     history.replaceState(null, '', destination);
@@ -498,7 +498,7 @@ function syncRoute() {
     $('#missing-work').hidden = false;
     return;
   }
-  const id = ['photos', 'coverage', 'achievements'].includes(key) ? 'archive'
+  const id = key === 'achievements' ? 'archive'
     : key === 'study-it' ? 'education' : key;
   if (sheets.some((el) => el.id === id)) {
     if (chapter || shelf !== id) showSheet(id, key);
@@ -538,7 +538,15 @@ document.addEventListener('click', (event) => {
     showIndex(true);
     return;
   }
-  if (link.matches('.study-shortcut') || link.closest('.archive-shortcuts')) {
+  if (link.hasAttribute('data-archive')) {
+    event.preventDefault();
+    if (key === shelf) return startOfPage();
+    const { shelfAt, shelfLink, ...state } = history.state || {};
+    history.replaceState(state, '', link.hash);
+    syncRoute();
+    return;
+  }
+  if (link.matches('.study-shortcut')) {
     event.preventDefault();
     history.replaceState(history.state, '', link.hash);
     jumpToSection(key);

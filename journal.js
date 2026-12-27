@@ -89,17 +89,7 @@ function renderJournal() {
     '<div class="feature-list">' + more.map((id) => featureLink(id)).join('') + '</div>';
   $('#author-articles').innerHTML = '<h3 id="article-title">Статьи на Хабре</h3><div>' +
     awards.filter(({id})=>reports[id].byline).map(({id})=>authorLink(id)).join('') + '</div>';
-  const press = new Map();
-  for (const event of awards) {
-    const item = reports[event.id];
-    if (event.link) press.set(event.link, [event.link, event.source, item.source, item.published]);
-    for (const entry of item.links) {
-      if (!['Код и проверка','Итоги и документы','По теме доклада','Пример из проекта'].includes(entry[4])) press.set(entry[0], entry);
-    }
-  }
-  const articles = [...press.values()];
-  $('#press-index').innerHTML = pressLinks(articles.slice(0,6)) + (articles.length > 6 ?
-    `<details class="more-press"><summary>Ещё публикации (${articles.length - 6}) ${svg('plus')}</summary>${pressLinks(articles.slice(6))}</details>` : '');
+  renderArchive();
   filters('#award-filter', [...new Set(awards.map((a) => a.category))], (tag) => {
     $('#records').innerHTML = awards.filter((a) => !tag || a.category === tag).map((a) => {
       const file = reports[a.id].photos[0];
@@ -156,9 +146,9 @@ function renderPractices() {
     </div>${relatedStories('engineering')}`;
   $('#teams').innerHTML = `
     <header class="field-intro"><h1 tabindex="-1">Управленческий опыт</h1>
-      <p>Я исполнительный директор ИТ‑Лаборатории «Проектим». Руковожу тремя отделами, координирую работу проектных команд и представляю Лабораторию на встречах с партнёрами.</p></header>
+      <p>Опыт исполнительного директора ИТ‑Лаборатории «Проектим» включает управление тремя отделами, координацию проектных команд и переговоры с партнёрами.</p></header>
     <div class="field-worklist">
-      ${practiceWork('hermes','Исполнительный директор','Работа трёх отделов',
+      ${practiceWork('hermes','ИТ‑Лаборатория «Проектим»','Работа трёх отделов',
         'В системе на базе Hermes Agent руководитель видит просроченные задачи и работы на проверке по трём отделам. В сводке можно принять результат или вернуть его на доработку. В отчёте за 14 дней виден вклад каждого сотрудника.',
         {frame:[1,2],caption:'Сводка руководителя и отчёт на демонстрационных данных'})}
     </div>

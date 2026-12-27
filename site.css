@@ -145,7 +145,8 @@ img {
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: clamp(26px, 3vw, 56px);
+  gap: clamp(16px, 2.25vw, 44px);
+  white-space: nowrap;
 }
 .mast nav :is(a, button) {
   position: relative;
@@ -169,8 +170,6 @@ img {
 .contact,
 .cta,
 .profile-link,
-.model-controls button,
-#hint,
 .location {
   display: inline-flex;
   align-items: center;
@@ -193,8 +192,7 @@ img {
   height: 18px;
   stroke-width: 2;
 }
-.contact:hover,
-.model-controls button:hover {
+.contact:hover {
   background: var(--ink);
   color: white;
   border-color: var(--ink);
@@ -330,7 +328,7 @@ h1 span {
 }
 .instrument {
   display: grid;
-  grid-template-rows: 1fr 54px;
+  grid-template-rows: minmax(0, 1fr);
   grid-area: 1/2/3/3;
   height: clamp(552px, calc(100svh - var(--head)), 1050px);
   padding-bottom: clamp(25px, 4.2svh, 65px);
@@ -503,53 +501,6 @@ h1 span {
   opacity: 0;
   pointer-events: none;
 }
-.model-controls {
-  grid-area: 2/1;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 14px;
-  font-weight: 510;
-  z-index: 3;
-}
-.model-controls button {
-  border: 1px solid #c9c9c6;
-  border-radius: 40px;
-  height: 44px;
-  background: var(--bg);
-  transition:
-    background 0.25s,
-    border-color 0.25s,
-    color 0.25s;
-}
-#hint {
-  gap: 9px;
-  color: var(--dim);
-  margin-right: 16px;
-  font-weight: 410;
-}
-#hint .icon {
-  width: 24px;
-  height: 24px;
-}
-#explode {
-  width: 143px;
-  gap: 9px;
-}
-#reset {
-  width: 44px;
-}
-#reset .icon {
-  transition: transform 0.45s var(--ease);
-}
-#reset:hover .icon {
-  transform: rotate(-90deg);
-}
-.open #explode {
-  background: var(--ink);
-  color: white;
-  border-color: var(--ink);
-}
 @media (max-width: 1100px) {
   :root {
     --gap: 5vw;
@@ -570,15 +521,6 @@ h1 span {
   }
   #stage {
     width: 103%;
-  }
-  .model-controls {
-    font-size: 13px;
-  }
-  #hint {
-    margin-right: 6px;
-  }
-  #explode {
-    width: 116px;
   }
 }
 
@@ -669,24 +611,12 @@ h1 span {
   }
   .instrument {
     height: min(320px, 42svh);
-    grid-template-rows: minmax(0, 1fr) auto;
-    row-gap: 8px;
     padding: 8px 0 0;
   }
   #stage {
     width: auto;
-    height: 100%;
+    height: min(100%, 88vw);
     margin: 0;
-  }
-  .model-controls {
-    gap: 8px;
-    font-size: 13px;
-  }
-  #hint {
-    gap: 6px;
-    white-space: normal;
-    line-height: 1.2;
-    max-width: 135px;
   }
   .pin span {
     width: 34px;
@@ -711,13 +641,6 @@ h1 span {
   }
   .intro p {
     font-size: 16px;
-  }
-  #hint .icon {
-    display: none;
-  }
-  #hint {
-    max-width: 81px;
-    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1457,7 +1380,7 @@ dialog::backdrop {
   #photos .section-head {
     gap: 12px;
   }
-  #photos .section-head h2 {
+  #photos .section-head h1 {
     font-size: clamp(31px, 9vw, 45px);
   }
   .film-nav {
@@ -1485,15 +1408,4 @@ dialog::backdrop {
   bottom: 50%;
   left: auto;
   right: calc(100% + 5px);
-}
-#wire {
-  width: 44px;
-}
-#wire[hidden] {
-  display: none;
-}
-#wire[aria-pressed='true'] {
-  color: var(--orange);
-  background: var(--ink);
-  border-color: var(--ink);
 }
