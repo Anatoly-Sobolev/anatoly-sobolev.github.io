@@ -150,39 +150,45 @@ function renderPractices() {
         'Реализовал сохранение заданий между запусками игры и подготовил мобильные сборки для двух платформ.')}
       ${practiceWork('khlop','Опубликовано в RuStore','Хлоп-квадрат!',
         'Придумал механику головоломки, реализовал её на Godot и выпустил игру для Android.')}
-      ${caseLink(pilot, 'field-work', `<div><span class="field-role">В планах · «Проектим»</span><h2>ИИ для разбора заявок</h2></div>
+      ${caseLink(pilot, 'field-work', `<div><span class="field-role">В планах · ИТ‑Лаборатория «Проектим»</span><h2>ИИ для разбора заявок</h2></div>
         <div><p>Предложил сравнить ручной разбор заявок и подготовку с ИИ по двум показателям — времени работы куратора и числу пропущенных требований.</p>
         <span class="text-link">Разобрать пример заявки ${svg('arrow')}</span></div>`)}
     </div>${relatedStories('engineering')}`;
   $('#teams').innerHTML = `
     <header class="field-intro"><h1 tabindex="-1">Управленческий опыт</h1>
-      <p>В ИТ-лаборатории «Проектим» я координирую работу команд и представляю лабораторию на встречах с партнёрами. В роли тимлида отвечал за архитектуру, распределение задач и выпуск сборок.</p></header>
+      <p>Я исполнительный директор ИТ‑Лаборатории «Проектим». Руковожу тремя отделами, координирую работу проектных команд и представляю Лабораторию на встречах с партнёрами.</p></header>
     <div class="field-worklist">
-      ${practiceWork('labchik','Исполнительный директор · «Проектим»','Контроль задач в «Проектиме»',
-        'Внедрил Лабчика в работу лаборатории. С его помощью я отслеживаю задержки, принимаю результаты и проверяю вклад участников за две недели.',
+      ${practiceWork('labchik','Исполнительный директор','Работа трёх отделов',
+        'Чтобы видеть сроки и загрузку команд, я внедрил Лабчика. В сводке вижу задержки, принимаю работу или возвращаю её на доработку. В отчёте за две недели проверяю вклад каждого участника.',
         {frame:[1,2],caption:'Сводка руководителя и отчёт на демонстрационных данных'})}
-      <div class="field-work leader-proof">
-        <figure>${cover('aurora',1)}<figcaption>Обучение жестам. Управление можно было проверять отдельно от игрового ядра.</figcaption></figure>
-        <div><span class="field-role">Тимлид · Финал «ДемоФеста»</span><h2>Команда Warcraft II</h2>
-          <p>Организовал параллельную работу над игровым ядром и сенсорным интерфейсом. Команда из шести человек перенесла 28 миссий и вышла в финал «ДемоФеста».</p>
-          <div class="lead-choices"><a class="text-link" href="#event/warcraft/team">Роли в команде ${svg('arrow')}</a>
-          ${caseLink(findWork('aurora'),'text-link','Проект Warcraft II '+svg('arrow'))}</div></div>
+    </div>
+    <section class="team-projects" aria-labelledby="team-projects-title">
+      <h2 id="team-projects-title">Руководство разработкой</h2>
+      ${teamProject('aurora','Тимлид · 6 человек','Warcraft II на ОС «Аврора»',
+        'Разделил работу над игровым ядром и сенсорным интерфейсом. За два с половиной месяца мы перенесли 28 миссий и вышли в финал «ДемоФеста».',
+        cover('aurora',1), 'Обучение жестам в мобильной версии', 'warcraft/team','Роли в команде')}
+      ${teamProject('hologramma','Тимлид и разработчик','Голограмма',
+        'Руководил разработкой приложения для личных историй. Мы описали 64 сценария и представили приложение на Большом демо Лаборатории. Сам отвечал за интерфейс, вход через VK ID и анонимную публикацию.',
+        cover('hologramma'), 'Карта историй и лента читателя', 'big-demo','Большое демо')}
+      ${teamProject('hack-in-home','Тимлид и капитан · 5 человек','FiveDegrees',
+        'На хакатоне Hack iN Home в МГТУ «СТАНКИН» распределил задачи и объединил работу команды в один прототип. За ночь мы собрали AI Process Architect и заняли второе место в кейсе Альфа-Банка.',
+        '<div class="field-photo">'+mediaImage('fivedegrees')+'</div>', 'Команда FiveDegrees в ОмГТУ', 'hack-in-home/team','Роли в команде')}
+    </section>
+    <section class="field-news"><h2>Выступления и встречи</h2><div class="feature-list">
+      ${['round-table','gamejam','sibadi'].map(id=>featureLink(id)).join('')}
+    </div></section>`;
+}
+
+function teamProject(id,role,title,description,visual,caption,eventPath,eventLabel) {
+  return `<article class="field-work leader-proof">
+    <figure>${visual}<figcaption>${caption}</figcaption></figure>
+    <div><div class="field-role">${role}</div><h3>${title}</h3><p>${description}</p>
+      <div class="lead-choices">
+        ${caseLink(findWork(id),'text-link','О проекте<span class="sr"> '+title+'</span> '+svg('arrow'))}
+        <a class="text-link" href="#event/${eventPath}">${eventLabel}<span class="sr"> ${title}</span> ${svg('arrow')}</a>
       </div>
-      <a class="field-work" href="#event/round-table">
-        <div class="field-photo">${mediaImage('roundtable')}</div>
-        <div><span class="field-role">Исполнительный директор</span><h2>ИТ-лаборатория «Проектим»</h2>
-        <p>На круглом столе в «Школе 21» вместе с руководителем производства представил наш опыт работы со студенческими командами и заказчиками.</p>
-        <span class="text-link">Круглый стол в Омске ${svg('arrow')}</span></div>
-      </a>
-      <a class="field-work" href="#event/gamejam">
-        <div class="field-photo">${mediaImage('jam-talk')}</div>
-        <div><span class="field-role">Сотрудничество с партнёрами</span><h2>Чемпионат GameJam</h2>
-          <p>На открытии чемпионата от имени «Проектима» представил участникам задание АНО «ИТ-лифт» по разработке мобильной головоломки для ОС «Аврора».</p>
-          <span class="text-link">Кейс и публикация партнёра ${svg('arrow')}</span></div>
-      </a>
-      ${practiceWork('hack-in-home','Капитан · 5 человек','FiveDegrees',
-        'Распределил задачи между участниками, выбрал методы оптимизации и связал модули в рабочий прототип. Команда получила второе место в кейсе Альфа-Банка.',{photo:'fivedegrees'})}
-    </div>${relatedStories('teams')}`;
+    </div>
+  </article>`;
 }
 
 function fieldNotes(w) {

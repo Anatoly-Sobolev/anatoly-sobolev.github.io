@@ -1,7 +1,7 @@
 // Files are local. Images in the event archive are reused without a second copy.
 const productMedia = {
   labchik: {
-    credit: 'Интерфейс «Проектима» с вымышленными данными',
+    credit: 'Интерфейс ИТ-Лаборатории «Проектим» с вымышленными данными',
     frames: [
       ['lab-worker.png', 'Задача', 'В карточке задачи разработчик сдаёт сборку на проверку или запрашивает помощь.'],
       ['lab-review.png', 'Приёмка', 'В сводке руководитель может принять сборку или вернуть её на доработку.'],

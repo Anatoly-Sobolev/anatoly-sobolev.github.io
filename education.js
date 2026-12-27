@@ -71,7 +71,7 @@ function prepareEducation() {
     if (grade !== null) marks.push(grade);
     const row = document.createElement('tr');
     row.innerHTML = `<td>${index + 1}</td><th scope="row">${course}</th>
-      <td>${credits ?? '<span aria-label="Не указано">х</span>'}</td>
+      <td>${credits ?? '<span aria-label="Не указано">—</span>'}</td>
       <td>${grade === null ? result(grade) : '<strong>'+result(grade)+'</strong>'}</td>`;
     return {row, grade, course:course.toLowerCase().replaceAll('ё', 'е')};
   });
@@ -81,20 +81,25 @@ function prepareEducation() {
   for (const el of document.querySelectorAll('[data-transcript-count]')) el.textContent = lines.length;
   for (const el of document.querySelectorAll('[data-mark-count]')) el.textContent = marks.length;
   for (const el of document.querySelectorAll('[data-pass-count]')) el.textContent = lines.length - marks.length;
-  document.querySelector('[data-subject-count]').textContent = subjects.size;
+  for (const el of document.querySelectorAll('[data-subject-count]')) el.textContent = subjects.size;
 
+  // Group the results by assessment type here. The full transcript retains
+  // the official course titles, original order and credit units for each entry.
   const core = [
-    'Математика', 'Физика', 'Геодезия',
-    'Теория вероятностей и математическая статистика',
-    'Теория математической обработки геодезических измерений',
-    'Математическое моделирование геопространственных данных',
+    ['Математика'], ['Физика'], ['Геодезия'],
+    ['Теория вероятностей и математическая статистика', 'Теория вероятностей и статистика'],
+    ['Теория математической обработки геодезических измерений', 'Обработка геодезических измерений'],
+    ['Математическое моделирование геопространственных данных', 'Моделирование геоданных'],
   ];
-  document.querySelector('#core-subjects').innerHTML = core.map(course => {
+  const passed = `<span class="sr">Зачтено</span><svg class="pass-mark icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 12.5 5 5 10-11"/></svg>`;
+  const absent = '<span class="sr">Нет записи</span><span class="no-pass" aria-hidden="true">—</span>';
+  document.querySelector('#core-subjects').innerHTML = core.map(([course, name=course]) => {
     const records = subjects.get(course);
-    const units = records.reduce((sum, item) => sum + item.credits, 0);
-    const results = records.map(({grade}) => grade ?? 'зачёт');
-    return `<tr><th scope="row">${course}</th><td>${units}</td>
-      <td>${results.map(value => value === 'зачёт' ? '<span class="pass">зачёт</span>' : '<span>'+value+'</span>').join(' ')}</td></tr>`;
+    const grades = records.filter(record => record.grade !== null);
+    const results = grades.map(({grade}) => '<span>'+grade+'</span>').join(' ');
+    return `<tr><th scope="row" title="${course}">${name}</th>
+      <td><div class="subject-marks">${results}</div></td>
+      <td>${records.length > grades.length ? passed : absent}</td></tr>`;
   }).join('');
 
   const list = document.querySelector('#grade-list');

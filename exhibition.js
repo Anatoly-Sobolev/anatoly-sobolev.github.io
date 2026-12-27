@@ -262,7 +262,7 @@ function showChapter(w) {
   const links = war ? w.links.slice(1) : w.links;
   const evidence = links.map(external).join('');
   const facts = plan ? ['Стадия','Контекст','Процесс'] :
-    [lab || war ? 'Лаборатория' : 'Период','Моя роль','Технологии'];
+    [w.timeLabel || 'Период','Моя роль','Технологии'];
   document.title = w.name + ' — Анатолий Соболев';
   story.innerHTML = `
     <article class="project-story" data-work="${w.id}">
